@@ -1,3 +1,5 @@
+> Implementation note (2026-12-01): this document includes planned product behavior. Current scope and evidence are in docs/engineering/STATUS.md and TEST_REPORT.md; see ADRs 0002–0004 for the PPO baseline.
+
 # Use Cases
 
 > **Location:** `docs/software/1-problem-space/use-cases.md` · **Status:** Draft v0.1 · **Date:** 28 November 2026

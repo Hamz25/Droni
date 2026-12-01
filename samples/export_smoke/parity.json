@@ -1,0 +1,6 @@
+{
+  "probes": 130,
+  "numpy_max_abs_error": 7.450580596923828e-09,
+  "tolerance": 2e-05,
+  "onnx_max_abs_error": 8.381903171539307e-09
+}

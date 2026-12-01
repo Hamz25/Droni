@@ -1,0 +1,19 @@
+{
+  "obs_dim": 24,
+  "act_dim": 4,
+  "hidden": [
+    64,
+    64
+  ],
+  "lr": 0.0003,
+  "gamma": 0.99,
+  "lam": 0.95,
+  "clip": 0.2,
+  "epochs": 1,
+  "batch_size": 16,
+  "vf_coef": 0.5,
+  "ent_coef": 0.0,
+  "max_grad_norm": 0.5,
+  "init_log_std": -0.5,
+  "seed": 7
+}

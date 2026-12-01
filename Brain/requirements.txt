@@ -1,0 +1,12 @@
+# Baseline: Linux, CPython 3.11. ARM installation must be checked on the actual Pi.
+tensorflow==2.16.2
+numpy==1.26.4
+scipy==1.13.1
+gymnasium==0.29.1
+pybullet==3.2.7
+transforms3d==0.4.2
+matplotlib==3.9.4
+pillow==11.1.0
+pytest==8.3.5
+# The pinned simulator uses pkg_resources.
+setuptools==75.8.2

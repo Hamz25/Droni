@@ -1,0 +1,20 @@
+name: CPU verification
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: Brain/requirements*.txt
+      - run: python -m pip install -r Brain/requirements-export.txt
+      - run: bash scripts/install_simulator.sh
+      - run: python -m pytest -q
+      - run: python Brain/src/train.py --config Brain/config/smoke.json --steps 64 --out runs/ci
+      - run: python Brain/src/train.py --config Brain/config/smoke.json --steps 96 --out runs/ci --resume
+      - run: python Brain/src/evaluate.py --run runs/ci --report runs/ci/test.json
+      - run: python Brain/src/export.py --run runs/ci --out exports/ci --onnx

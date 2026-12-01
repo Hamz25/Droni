@@ -1,0 +1,56 @@
+{
+  "bundle_schema": 1,
+  "env_schema": "droni-state24-tanh4-v2",
+  "action": "tanh4_direction_abs_speed",
+  "obs_dim": 24,
+  "act_dim": 4,
+  "layers": 3,
+  "generation": "g000001-s0000000032-0da03cfd",
+  "environment": {
+    "n_obstacles": 1,
+    "ctrl_freq": 30,
+    "pyb_freq": 240,
+    "episode_len_sec": 1.0,
+    "speed_limit": 1.0
+  },
+  "validation": {
+    "episodes": [
+      {
+        "seed": 100000,
+        "success": false,
+        "crashed": false,
+        "collision": false,
+        "timeout": true,
+        "return_": -0.16103859636211418,
+        "path_m": 0.03384343333040031,
+        "duration_s": 1.0333333333333334
+      },
+      {
+        "seed": 100001,
+        "success": false,
+        "crashed": false,
+        "collision": false,
+        "timeout": true,
+        "return_": -0.0896163290561274,
+        "path_m": 0.023603373748348398,
+        "duration_s": 1.0333333333333334
+      }
+    ],
+    "n": 2,
+    "success_rate": 0.0,
+    "crash_rate": 0.0,
+    "mean_return": -0.1253274627091208,
+    "total_path_m": 0.057446807078748705,
+    "collisions": 0,
+    "collisions_per_100m": 0.0,
+    "success_ci95": [
+      0,
+      0.6576280471103807
+    ]
+  },
+  "flight_qualified": false,
+  "sha256": {
+    "policy.npz": "e37a751edcd02e5b6685a5e2d13b0e61444c7b8ebc798a1bc5e51352591b014b",
+    "policy.onnx": "9317abd9ee1453138fb16aa0ba4ccbfc92a22412384653c1e700cc71ef4372be"
+  }
+}

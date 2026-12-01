@@ -1,3 +1,3 @@
-# System Context
+# System context
 
-A simple diagram showing the software as one box, and what it talks to from the outside - the drone hardware, maybe a ground control app, the operator.
+Researcher trains/evaluates Droni on the Ubuntu server. Operator observes and, after future hardware verification, supervises the drone. Brain proposes navigation setpoints. Flight controller stabilizes and accepts independent pilot mode changes. Sensors supply position/attitude/ranges. A physical flight-link adapter and mission supervisor are pending. See [architecture diagrams](../../engineering/ARCHITECTURE.md).

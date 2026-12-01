@@ -1,0 +1,3 @@
+# Ubuntu x86_64 training; host NVIDIA driver is installed separately.
+-r requirements.txt
+tensorflow[and-cuda]==2.16.2

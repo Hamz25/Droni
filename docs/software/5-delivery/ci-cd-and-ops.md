@@ -1,3 +1,4 @@
-# CI/CD and Operations
+# CI and operations
+Use scripts/install_simulator.sh and `python -m pytest -q` in a clean Python 3.11 environment. CI tests CPU behavior and smoke training, not Pi timings or flight hardware. Keep large training outputs out of Git; archive important runs separately. The .github/workflows/test.yml workflow in M3 captures these checks.
 
-Notes on automatic checks that run every time you push code, and how you will keep an eye on the software once it is running on the drone.
+Source and config fingerprints protect continuation. Upgrade dependencies in a new branch/run, repeat restore/export tests and compare held-out behavior. Never automatically deploy a new best checkpoint to a vehicle. Training CI and flight release are separate decisions.

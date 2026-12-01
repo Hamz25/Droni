@@ -1,0 +1,2 @@
+# Pi inference only: no TensorFlow, PyBullet or CUDA required.
+numpy==1.26.4

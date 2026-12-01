@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant T as Trainer
+    participant E as Environment
+    participant A as PPOAgent
+    participant V as Validator
+    participant S as Store
+    loop Until step budget or stop
+        T->>E: Collect rollout
+        E-->>T: Observations and rewards
+        T->>A: Optimize PPO batch
+        T->>V: Evaluate fixed seeds when due
+        V-->>T: Metrics and rank
+        T->>S: Stage full generation
+        S->>S: Rename then atomically replace catalog
+        S-->>T: Committed latest and best
+    end

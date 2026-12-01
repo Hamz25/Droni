@@ -1,3 +1,5 @@
+> Current delivery: see [engineering status](../engineering/STATUS.md) and [test evidence](../engineering/TEST_REPORT.md). Original checklists below include future work.
+
 # Hardware Docs
 
 This is where we write down the plan and the decisions for the physical drone - not the parts themselves (those live in `Body/`), but the thinking behind them. Read **[methodology.md](methodology.md)** once for the why. This page is the quick index of what's where.

@@ -1,0 +1,25 @@
+classDiagram
+    class PPOAgent {
+        +act(observation, deterministic)
+        +update(batch)
+        +save(directory)
+        +load(directory)
+    }
+    class CheckpointStore {
+        +commit(agent, state, score)
+        +resolve(selector)
+    }
+    class GoToTargetAviary {
+        +reset(seed)
+        +step(action)
+    }
+    class Policy {
+        +predict(observation)
+    }
+    class SafetyGate {
+        +check(action, telemetry, now)
+    }
+    CheckpointStore --> PPOAgent : persists
+    PPOAgent --> GoToTargetAviary : trained using
+    PPOAgent ..> Policy : exports weights
+    SafetyGate --> Policy : checks proposed action

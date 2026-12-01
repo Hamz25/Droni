@@ -1,0 +1,8 @@
+{
+  "machine": "x86_64",
+  "iterations": 2000,
+  "p50_ms": 0.009474,
+  "p95_ms": 0.015603,
+  "p99_ms": 0.022998599999999998,
+  "scope": "actor only; excludes sensors and flight link"
+}

@@ -1,3 +1,5 @@
+> Current delivery: see [engineering status](../engineering/STATUS.md) and [test evidence](../engineering/TEST_REPORT.md). Original checklists below include future work.
+
 # Software Docs
 
 This is where we write down the plan and the decisions behind `Brain/` - not the code itself, but the thinking behind it. Read **[methodology.md](methodology.md)** once for the why. This page is the quick index of what's where.

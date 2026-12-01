@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "seed": 7,
+  "rollout": 32,
+  "eval_every": 1,
+  "validation_seeds": [
+    100000,
+    100001
+  ],
+  "test_seeds": [
+    200000,
+    200001
+  ],
+  "keep_last": 2,
+  "keep_best": 1,
+  "threads": 2,
+  "agent": {
+    "hidden": [
+      64,
+      64
+    ],
+    "lr": 0.0003,
+    "epochs": 1,
+    "batch_size": 16
+  },
+  "environment": {
+    "n_obstacles": 1,
+    "ctrl_freq": 30,
+    "pyb_freq": 240,
+    "episode_len_sec": 1.0,
+    "speed_limit": 1.0
+  }
+}

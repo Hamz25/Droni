@@ -1,0 +1,7 @@
+flowchart TD
+    S["Ubuntu training server"] -->|versioned export| C["Pi 5: policy and future supervisor"]
+    R["Position, attitude and range sensors"] --> C
+    C -->|bounded velocity setpoints| F["Flight controller: PX4 or ArduPilot"]
+    RC["Pilot RC receiver"] --> F
+    F --> E["ESCs and motors"]
+    F -->|telemetry| C

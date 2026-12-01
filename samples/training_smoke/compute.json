@@ -1,0 +1,9 @@
+{
+  "requested": "cpu",
+  "selected": "cpu",
+  "tensorflow": "2.16.2",
+  "machine": "x86_64",
+  "threads": 2,
+  "cuda_visible_devices": "-1",
+  "probe_device": "/job:localhost/replica:0/task:0/device:CPU:0"
+}

@@ -1,0 +1,103 @@
+{
+  "generation": 1,
+  "steps": 32,
+  "episodes": 1,
+  "scenario_rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 202649823521392248019888743452465977457,
+      "inc": 261136684632268670825940853076396136793
+    },
+    "has_uint32": 0,
+    "uinteger": 2684764585
+  },
+  "env_schema": "droni-state24-tanh4-v2",
+  "validation": {
+    "episodes": [
+      {
+        "seed": 100000,
+        "success": false,
+        "crashed": false,
+        "collision": false,
+        "timeout": true,
+        "return_": -0.16103859636211418,
+        "path_m": 0.03384343333040031,
+        "duration_s": 1.0333333333333334
+      },
+      {
+        "seed": 100001,
+        "success": false,
+        "crashed": false,
+        "collision": false,
+        "timeout": true,
+        "return_": -0.0896163290561274,
+        "path_m": 0.023603373748348398,
+        "duration_s": 1.0333333333333334
+      }
+    ],
+    "n": 2,
+    "success_rate": 0.0,
+    "crash_rate": 0.0,
+    "mean_return": -0.1253274627091208,
+    "total_path_m": 0.057446807078748705,
+    "collisions": 0,
+    "collisions_per_100m": 0.0,
+    "success_ci95": [
+      0,
+      0.6576280471103807
+    ]
+  },
+  "statistics": {
+    "policy_loss": -0.003129720687866211,
+    "value_loss": 0.11477361619472504,
+    "approx_kl": 0.0005789734423160553
+  },
+  "provenance": {
+    "config": {
+      "schema": 1,
+      "seed": 7,
+      "rollout": 32,
+      "eval_every": 1,
+      "validation_seeds": [
+        100000,
+        100001
+      ],
+      "test_seeds": [
+        200000,
+        200001
+      ],
+      "keep_last": 2,
+      "keep_best": 1,
+      "threads": 2,
+      "agent": {
+        "hidden": [
+          64,
+          64
+        ],
+        "lr": 0.0003,
+        "epochs": 1,
+        "batch_size": 16
+      },
+      "environment": {
+        "n_obstacles": 1,
+        "ctrl_freq": 30,
+        "pyb_freq": 240,
+        "episode_len_sec": 1.0,
+        "speed_limit": 1.0
+      }
+    },
+    "env_schema": "droni-state24-tanh4-v2",
+    "simulator_revision": "3d7b12edd4915a27e6cec9f2c0eb4b5479f7735e",
+    "source_sha256": "3a8d978c91280634e00c6a53cec444d2f8298842b985752a6f128be9c553eaae",
+    "compute_device": "cpu"
+  },
+  "compute": {
+    "requested": "cpu",
+    "selected": "cpu",
+    "tensorflow": "2.16.2",
+    "machine": "x86_64",
+    "threads": 2,
+    "cuda_visible_devices": "-1",
+    "probe_device": "/job:localhost/replica:0/task:0/device:CPU:0"
+  }
+}

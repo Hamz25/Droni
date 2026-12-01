@@ -1,3 +1,5 @@
+> Implementation note (2026-12-01): this document includes planned product behavior. Current scope and evidence are in docs/engineering/STATUS.md and TEST_REPORT.md; see ADRs 0002–0004 for the PPO baseline.
+
 # Autonomous Drone Roadmap
 
 This document describes the roadmap of the Autonomous Drone project, from the first research notes to a drone that performs a real task, such as watering or fertilizing plants.

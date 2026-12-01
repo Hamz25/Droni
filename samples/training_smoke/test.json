@@ -1,0 +1,41 @@
+{
+  "generation": "g000001-s0000000032-0da03cfd",
+  "split": "test",
+  "env_schema": "droni-state24-tanh4-v2",
+  "metrics": {
+    "episodes": [
+      {
+        "seed": 200000,
+        "success": false,
+        "crashed": false,
+        "collision": false,
+        "timeout": true,
+        "return_": -0.10383164703777413,
+        "path_m": 0.02071781202359382,
+        "duration_s": 1.0333333333333334
+      },
+      {
+        "seed": 200001,
+        "success": false,
+        "crashed": false,
+        "collision": false,
+        "timeout": true,
+        "return_": -0.14253866087791223,
+        "path_m": 0.027610308479741802,
+        "duration_s": 1.0333333333333334
+      }
+    ],
+    "n": 2,
+    "success_rate": 0.0,
+    "crash_rate": 0.0,
+    "mean_return": -0.12318515395784319,
+    "total_path_m": 0.048328120503335625,
+    "collisions": 0,
+    "collisions_per_100m": 0.0,
+    "success_ci95": [
+      0,
+      0.6576280471103807
+    ]
+  },
+  "flight_qualified": false
+}

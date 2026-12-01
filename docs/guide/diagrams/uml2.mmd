@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Collecting
+    Collecting --> Updating
+    Updating --> Validating: evaluation due
+    Updating --> Staging: otherwise
+    Validating --> Staging
+    Staging --> Committed: complete files and catalog
+    Staging --> Abandoned: process dies before commit
+    Committed --> Collecting: more steps
+    Committed --> [*]: stopped or budget reached

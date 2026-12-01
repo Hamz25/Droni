@@ -1,0 +1,849 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Droni: a sourced engineering guide to server drone-navigation training, checkpoints, inference and real-drone integration."><title>Droni M4 — Ubuntu server to Pi companion</title><style>
+:root{--ink:#172e42;--muted:#526a7c;--paper:#f5f7fa;--nav:#10283c;--blue:#276bba;--line:#dbe4ec;--mint:#e1f4eb;--gold:#edb44f}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}aside{width:274px;position:fixed;inset:0 auto 0 0;background:var(--nav);color:#eaf1f8;padding:30px 22px;overflow:auto;z-index:5}.brand{font-size:30px;font-weight:800;letter-spacing:5px}.brand-dot{color:#7acdad}.aside-caption{color:#a7bfd1;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:8px 0 24px}#search{width:100%;padding:11px 12px;border:1px solid #416079;background:#19364d;color:white;border-radius:8px;font:inherit;font-size:14px}#search::placeholder{color:#abc0d0}nav{margin:20px -8px}nav a{display:flex;gap:12px;text-decoration:none;color:#d4e1eb;font-size:13px;font-weight:550;padding:9px 10px;border-radius:7px;line-height:1.5}nav a span{color:#88a7bf;font-size:11px;padding-top:2px}nav a:hover,nav a.active{background:#23435b;color:white}progress{width:100%;height:7px;accent-color:#77d6b1}.progress-text{font-size:12px;color:#b1c7d7}main{margin-left:274px;padding:38px 44px 70px;max-width:1560px}.hero{position:relative;background:var(--nav);color:#fff;border-radius:18px;padding:44px 46px;overflow:hidden}.hero:after{content:"";position:absolute;right:-80px;top:-90px;width:330px;height:330px;border:1px solid #35516b;border-radius:50%;box-shadow:0 0 0 48px #ffffff04,0 0 0 100px #ffffff03;pointer-events:none}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#9be0c3}.hero h1{font-size:clamp(30px,3.8vw,52px);line-height:1.13;max-width:700px;letter-spacing:-1.6px;margin:16px 0}.hero p{max-width:650px;color:#cfdeea;font-size:17px;line-height:1.7}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.hero-meta span{padding:5px 11px;font-size:12px;border:1px solid #426078;border-radius:30px;color:#e4edf4}.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.card{padding:22px;border:1px solid var(--line);border-radius:12px;background:white}.card b{display:block;font-size:20px}.card span{font-size:13px;color:var(--muted)}.notice{border-left:4px solid var(--gold);background:#fff5df;padding:17px 22px;border-radius:8px;font-size:14px}.toolbar{display:flex;justify-content:space-between;align-items:center;margin:26px 0;color:var(--muted);gap:15px}.toolbar span{font-size:13px}.chapter{background:white;border:1px solid var(--line);border-radius:14px;margin:24px 0;padding:34px 38px;box-shadow:0 4px 16px #16334c04;scroll-margin-top:24px}.chapter-number{font-size:11px;letter-spacing:2px;font-weight:750;color:var(--blue);margin-bottom:8px}.chapter h1{font-size:29px;letter-spacing:-.7px;line-height:1.3;margin:10px 0 25px}.chapter h2{font-size:22px;line-height:1.4;margin:35px 0 14px}.chapter h3{font-size:18px;line-height:1.4}.chapter p{margin:14px 0}.chapter ul,.chapter ol{padding-left:23px}.chapter li{margin:6px 0}.chapter strong{color:#132d43}code{font:13px/1.6 monospace,SFMono-Regular,Consolas,monospace;background:#eff3f7;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{position:relative;background:#112c41;color:#dfebf6;padding:22px 20px;overflow:auto;border-radius:10px;font-size:13px;line-height:1.75;white-space:pre}pre code{background:none;color:inherit;padding:0;white-space:pre}.copy{position:absolute;right:9px;top:8px;font-size:10px;padding:4px 9px;background:#31516b;border-color:#58758b}.table-wrap{overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6}th{background:#eaf0f6;color:#233f55;font-weight:700;text-align:left}th,td{padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line);min-width:100px}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbfd}.uml{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fcfdff;overflow:auto}.uml img{display:block;width:100%;min-width:420px;max-height:850px;object-fit:contain}figcaption{font-size:12px;color:var(--muted);margin:14px 0}.uml details{font-size:12px}.lab{background:#f0f7fd;border:1px solid #c8dff0;padding:25px;border-radius:12px;margin:26px 0}.lab-title h3{margin:8px 0 15px}.tag{display:inline-block;font-size:10px;font-weight:750;letter-spacing:1.4px;color:#2268a7}.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.slider-row{margin:15px 0}.slider-row label{display:flex;justify-content:space-between;font-size:14px;font-weight:650}.slider-row input{width:100%;accent-color:var(--blue)}#velocityPlot{width:100%;max-height:240px}output{display:block;font-family:monospace,monospace;font-size:13px;line-height:2}.small{font-size:12px;color:var(--muted)}button{cursor:pointer;background:var(--blue);border:1px solid var(--blue);border-radius:7px;color:white;font:600 13px/1.4 Arial;padding:10px 15px}button:hover{filter:brightness(.93)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f3b84e;outline-offset:3px}button.quiet{background:white;color:var(--blue)}button:disabled{opacity:.5;cursor:default}#quiz{display:flex;flex-direction:column;align-items:start;gap:8px}#quizFeedback{min-height:28px;font-weight:600}.read-check{display:block;border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:13px;color:var(--muted)}.read-check input{accent-color:var(--blue);margin-right:7px}.adr{border:1px solid var(--line);border-radius:10px;padding:15px 20px;margin-top:14px}summary{cursor:pointer;font-weight:650}footer{font-size:12px;color:var(--muted);text-align:center;margin:35px}.badge{display:inline-block;background:var(--mint);color:#166849;padding:2px 8px;border-radius:20px;font-size:11px;margin:2px}.badge.latest{background:#e8efff;color:#285b9e}#noResults{display:none;padding:30px;text-align:center}.skip{position:absolute;left:-9999px}.skip:focus{left:290px;top:10px;z-index:10;background:white;padding:10px}blockquote{margin:20px 0;padding:10px 18px;border-left:3px solid #a7bfd1;background:#f4f7fa}.chapter[hidden]{display:none}
+@media(max-width:1000px){aside{width:230px;padding:25px 16px}main{margin-left:230px;padding:25px}.chapter{padding:28px}.hero{padding:32px}.intro-grid{gap:10px}.card{padding:16px}.card b{font-size:17px}}
+@media(max-width:700px){aside{position:relative;width:auto;padding:20px}.brand{font-size:23px}.aside-caption{margin:4px 0 14px}nav{display:flex;overflow:auto;margin:14px 0 0;padding-bottom:5px}nav a{flex-shrink:0;white-space:nowrap}progress,.progress-text{display:none}main{margin:0;padding:18px}.hero{padding:28px 24px}.hero h1{font-size:34px}.hero p{font-size:15px}.hero-meta{gap:6px}.intro-grid{grid-template-columns:1fr}.card{display:flex;align-items:center;justify-content:space-between;gap:15px}.chapter{padding:24px 20px}.chapter h1{font-size:26px}.chapter h2{font-size:20px}.lab-grid{grid-template-columns:1fr}.lab{padding:18px}.toolbar{align-items:flex-start}.uml{padding:10px}.uml img{min-width:550px}.skip:focus{left:10px}.table-wrap table{min-width:600px}}
+@media print{aside,.toolbar,.read-check,.copy,.lab button,.skip{display:none!important}main{margin:0;padding:0;max-width:none}.hero{background:white;color:#172e42;padding:15px;border-bottom:2px solid #172e42}.hero p,.eyebrow,.hero-meta span{color:#172e42}.hero:after{display:none}.chapter,.chapter[hidden]{display:block!important;border:0;padding:0;box-shadow:none;break-before:page}.chapter:first-of-type{break-before:auto}.uml{break-inside:avoid}.uml img{min-width:0;max-height:650px}.table-wrap{overflow:visible}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f6;color:#10283c}.intro-grid{display:none}.lab{break-inside:avoid}a{color:#172e42;text-decoration:none}}
+</style></head><body><a class="skip" href="#main">Skip to guide</a><aside><div class="brand">DRONI<span class="brand-dot">.</span></div><div class="aside-caption">Engineering field guide</div><label class="small" for="search" style="color:#c3d6e4">Find a topic</label><input type="search" id="search" placeholder="Search checkpoints, sensors…"><nav aria-label="Guide chapters"><a href="#start" data-nav="start"><span>01</span>Start here</a><a href="#mechanics" data-nav="mechanics"><span>02</span>How learning works</a><a href="#architecture" data-nav="architecture"><span>03</span>Architecture &amp; UML</a><a href="#pi" data-nav="pi"><span>04</span>Train on Ubuntu</a><a href="#checkpoints" data-nav="checkpoints"><span>05</span>Latest &amp; best</a><a href="#contract" data-nav="contract"><span>06</span>Sensors &amp; actions</a><a href="#export" data-nav="export"><span>07</span>Export &amp; shadow</a><a href="#flight" data-nav="flight"><span>08</span>Real-drone path</a><a href="#engineering" data-nav="engineering"><span>09</span>Engineering &amp; tests</a><a href="#evidence" data-nav="evidence"><span>10</span>Evidence &amp; limits</a><a href="#decisions" data-nav="decisions"><span>11</span>Decisions to make</a><a href="#sources" data-nav="sources"><span>12</span>Sources</a></nav><progress id="readProgress" max="12" value="0" aria-label="Reading progress"></progress><div class="progress-text" id="readCount"></div><p class="progress-text">Edition M4 · 1 Dec 2026<br>Progress stays in this browser.</p></aside><main id="main"><header class="hero"><div class="eyebrow">SIMULATION → LEARNING → VERIFIED INTEGRATION</div><h1>Understand the brain.<br>Build the evidence.<br>Then prepare for flight.</h1><p>Your practical guide to Droni: how the code learns, how to train on your Ubuntu server and run inference on your Raspberry Pi, which generations to keep, and what must happen before an exported model controls a real drone.</p><div class="hero-meta"><span>Ubuntu · Ryzen 5 · GTX 1660 Super</span><span>Pi 5 companion · 4 GB</span><span>TensorFlow PPO</span><span>24 inputs · 4 outputs</span><span>Offline guide</span></div></header><div class="intro-grid"><div class="card"><b>M1 · Design</b><span>Audit · Requirements · UML</span></div><div class="card"><b>M2 · Train</b><span>Resume · Validate · Preserve</span></div><div class="card"><b>M4 · Server → Pi</b><span>Cumulative M1–M3 · Train · Transfer</span></div></div><div class="notice"><strong>Know the boundary.</strong> The delivered code trains simulated navigation and runs offline inference. The Pi companion is selected; the flight controller, sensors and airframe are undecided. Included model files are tiny smoke-test artifacts, not a flight-ready policy.</div><div class="toolbar"><span id="filterStatus">12 chapters · works offline · sources included</span><button class="quiet" type="button" id="printGuide">Print / save PDF</button></div><noscript><p class="notice">The full guide and UML diagrams work without JavaScript. Search, interactive labs and reading progress require JavaScript.</p></noscript><p id="noResults" role="status">No chapters match. Try a broader term.</p><section class="chapter" id="start" data-title="Start here"><div class="chapter-number">CHAPTER 01</div><h1>Delivery status — 1 December 2026</h1>
+<p>This delivery has four cumulative software milestones. These are <strong>not</strong> claims that the six original flight-roadmap stages are complete.</p>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Scope</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 Engineering baseline</td>
+<td>Audit, requirements, UML and decisions</td>
+<td>Beta behavior and gaps are explicit; requirements map to planned checks</td>
+</tr>
+<tr>
+<td>M2 Training lifecycle</td>
+<td>Pi profile, corrected simulation, resumable generations and independent validation</td>
+<td>Automated checks plus short training/resume/evaluation smoke run</td>
+</tr>
+<tr>
+<td>M3 Deployment preparation and teaching</td>
+<td>Portable inference, observation contract, shadow runtime, deployment runbook and standalone HTML</td>
+<td>Export parity and fault tests; no actual flight claimed</td>
+</tr>
+<tr>
+<td>M4 Server training and Pi companion</td>
+<td>Explicit CPU/GPU selection, Ubuntu runbook, lightweight companion ZIP</td>
+<td>CPU regression and export/package checks; physical GPU/Pi tests pending</td>
+</tr>
+</tbody>
+</table>
+<p>Confirmed hardware: Ubuntu Server with Ryzen 5 3500X, GTX 1660 Super and 10GB RAM is the training server. Raspberry Pi 5 with 4GB RAM is the companion computer. Flight controller, sensors and airframe remain undecided. Server GPU execution and Pi inference performance require local hardware verification.</p>
+<p>Implemented scope: simulated point-to-point navigation from an airborne start using 24 state/range values and 4 bounded action values. Excluded from current implementation: camera perception, expert demonstrations, agriculture, payload control, takeoff/landing, native PX4/ArduPilot execution, real sensors, calibrated vehicle dynamics and flight release. Original documents remain as historical/product direction; this status and ADRs distinguish current code from proposed scope.</p>
+<p>A generation means one PPO rollout plus optimization update, not a genetic-algorithm generation. A checkpoint is a saved training state. Best means best observed validation ranking within one run; it does not mean safe to fly.</p><label class="read-check"><input type="checkbox" data-read="start"> Mark this chapter as read</label></section><section class="chapter" id="mechanics" data-title="How learning works"><div class="chapter-number">CHAPTER 02</div><h1>How Droni works</h1>
+<h2>Three different jobs</h2>
+<p><strong>Training</strong> changes network weights from simulated experience. <strong>Evaluation</strong> runs a frozen policy in separate worlds and measures it. <strong>Inference</strong> only computes actions from observations; the drone does not learn during inference. A best checkpoint is a selection result, not a flight authorization.</p>
+<p>The current mission is deliberately narrow: begin airborne, move toward a sampled target, avoid cylindrical pillars, and stop the episode on success, crash or timeout. This release does not launch a drone from the ground, process images, recognize plants, or land. The original mission vision still includes those tasks, but each requires its own components and evidence.</p>
+<h2>One decision</h2>
+<p>The environment produces 24 numbers. Three describe goal minus position; three are linear velocity; three are roll/pitch/yaw; three are angular velocity; four remember the previous executed action; eight describe horizontal range measurements. RunningMeanStd subtracts a learned mean, divides by standard deviation and clips each normalized value to [-10,10]. These exact statistics travel with the model.</p>
+<p>Both the server and Pi profiles' actor is Dense(24,64) → tanh → Dense(64,64) → tanh → Dense(64,4) → final tanh. The critic has the same hidden layers and one scalar output without the final tanh. The critic estimates return for training; it is unnecessary in a deployment export. The actor has 6,020 parameters and the critic 5,825 in this profile. These counts do not estimate simulator or TensorFlow RAM.</p>
+<p>The four actor outputs are [dx,dy,dz,s]. The first three form a direction; their length is normalized. Speed is abs(s) times the configured limit. A negative s does not reverse motion. A zero direction produces zero velocity. During training we sample a Gaussian latent and execute tanh(latent). The PPO likelihood is evaluated on the same latent; the tanh Jacobian cancels in the ratio. This differs from the original beta's clipped Gaussian and deliberately uses a new environment/policy schema.</p>
+<p>The simulator's PID converts desired velocity to rotor commands for the Crazyflie CF2X dynamics. This is not a real PX4 flight stack. Sending the policy directly to motors would violate the design.</p>
+<h2>Learning cycle</h2>
+<ol>
+<li>Freeze observation-normalization statistics for the rollout.</li>
+<li>Collect observations, Gaussian latents, old log probabilities, rewards, values and episode boundaries.</li>
+<li>Estimate advantages using GAE. True termination ends future reward. Timeout bootstraps the final observation's value, then ends the trace so the next episode cannot leak backward.</li>
+<li>Optimize shuffled minibatches for the configured PPO epochs. Clipping limits how far a probability ratio can move in the objective; it does not guarantee safe motion.</li>
+<li>Update normalization with the raw observations collected in that rollout.</li>
+<li>On the configured schedule, evaluate deterministic actions on fixed validation seeds with normalization frozen.</li>
+<li>Commit a generation and update latest/best. Repeat until the absolute step budget is met or a graceful stop is requested.</li>
+</ol>
+<p><a href="https://arxiv.org/abs/1707.06347">PPO source</a> · <a href="https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/">Gymnasium termination/truncation</a>.</p>
+<h2>Reward in this code</h2>
+<p>Reward = 5 × distance improvement − 0.005 time cost − 0.01 × (abs(roll)+abs(pitch)). When the closest normalized range is below 0.25, add a proximity penalty up to 0.1. Add 10 for safe goal arrival; subtract 10 for a crash. Success threshold is 0.25m. A crash includes obstacle contact, leaving the arena/altitude bounds, or roll/pitch above 1 radian. Crash overrides a simultaneous arrival.</p>
+<p>This reward is a design choice. It can have loopholes. Return, success, collisions, timeouts and path length must be inspected together. Tuning reward changes the experiment and requires a new run. Training has no smooth-action penalty despite last_action being observed; memory alone does not enforce smoothness.</p>
+<h2>Read the code in this order</h2>
+<p>config.py → drone_env.py → ppo_tf.py → evaluation.py → checkpoints.py → train.py → policy.py → export.py → safety.py → shadow.py. Each file has one main responsibility. tests/test_training.py verifies learning/persistence behavior; tests/test_runtime.py verifies exported inference and contract rejection.</p>
+<h2>Terms</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Episode</td>
+<td>One simulated attempt, ending in success, crash or timeout</td>
+</tr>
+<tr>
+<td>Rollout</td>
+<td>Fixed-size batch of interactions, possibly crossing episodes</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>One optimization pass over a rollout</td>
+</tr>
+<tr>
+<td>Generation</td>
+<td>One rollout and its PPO update, then a checkpoint</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>A learned weight or bias</td>
+</tr>
+<tr>
+<td>Hyperparameter</td>
+<td>A chosen setting such as learning rate or rollout size</td>
+</tr>
+<tr>
+<td>Actor</td>
+<td>Maps observations to action distribution or deterministic mean action</td>
+</tr>
+<tr>
+<td>Critic</td>
+<td>Predicts discounted future return during training</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Worlds used to select best checkpoints</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Worlds reserved for final evaluation, never checkpoint selection</td>
+</tr>
+<tr>
+<td>SITL</td>
+<td>Real flight-stack software running against a simulator</td>
+</tr>
+<tr>
+<td>Shadow mode</td>
+<td>Compute and log decisions without controlling a vehicle</td>
+</tr>
+</tbody>
+</table>
+<p>In M4, compute.py configures the selected TensorFlow device before any model is constructed. scripts/package_companion.py assembles the inference-only transfer ZIP. Training runs on Ubuntu; the Pi uses the portable actor without the training stack.</p><div class="lab"><span class="tag">CHECK YOUR UNDERSTANDING</span><h3>What does a “best” checkpoint prove?</h3><div id="quiz"><button type="button" data-correct="false">The model can safely fly any drone</button><button type="button" data-correct="true">It ranks best on this run’s validation suite</button><button type="button" data-correct="false">It passed the final hardware tests</button></div><p id="quizFeedback" aria-live="polite"></p></div><label class="read-check"><input type="checkbox" data-read="mechanics"> Mark this chapter as read</label></section><section class="chapter" id="architecture" data-title="Architecture &amp; UML"><div class="chapter-number">CHAPTER 03</div><h1>Architecture and UML</h1>
+<p>The existing Brain/Body boundary is retained. Training, persistence, simulation, evaluation and runtime have separate responsibilities. An injectable environment factory lets evaluation be tested without physical hardware. Filesystem persistence is a small repository, not a database service. The flight adapter is a future boundary, not a hidden implementation.</p>
+<h2>Class view — implemented M2/M3 design</h2>
+<figure class="uml"><img alt="UML class diagram of model and runtime components" src="data:image/svg+xml;base64,PHN2ZyBhcmlhLXJvbGVkZXNjcmlwdGlvbj0iY2xhc3NEaWFncmFtIiByb2xlPSJncmFwaGljcy1kb2N1bWVudCBkb2N1bWVudCIgdmlld0JveD0iMCAwIDU5NC42MTMyODEyNSA0ODYiIHN0eWxlPSJtYXgtd2lkdGg6IDU5NC42MTMyODEyNXB4OyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTAwJSIgaWQ9InVtbDAiPjxzdHlsZT4jdW1sMHtmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MTZweDtmaWxsOiMxMzJiNDA7fSN1bWwwIC5lcnJvci1pY29ue2ZpbGw6aHNsKDM4LjgyMzUyOTQxMTgsIDEwMCUsIDEwMCUpO30jdW1sMCAuZXJyb3ItdGV4dHtmaWxsOiMwMDAwMDA7c3Ryb2tlOiMwMDAwMDA7fSN1bWwwIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjJweDt9I3VtbDAgLmVkZ2UtdGhpY2tuZXNzLXRoaWNre3N0cm9rZS13aWR0aDozLjVweDt9I3VtbDAgLmVkZ2UtcGF0dGVybi1zb2xpZHtzdHJva2UtZGFzaGFycmF5OjA7fSN1bWwwIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I3VtbDAgLmVkZ2UtcGF0dGVybi1kb3R0ZWR7c3Ryb2tlLWRhc2hhcnJheToyO30jdW1sMCAubWFya2Vye2ZpbGw6IzQ2NjM4MztzdHJva2U6IzQ2NjM4Mzt9I3VtbDAgLm1hcmtlci5jcm9zc3tzdHJva2U6IzQ2NjM4Mzt9I3VtbDAgc3Zne2ZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNnB4O30jdW1sMCBnLmNsYXNzR3JvdXAgdGV4dHtmaWxsOiMzMTZiZDM7c3Ryb2tlOm5vbmU7Zm9udC1mYW1pbHk6QXJpYWw7Zm9udC1zaXplOjEwcHg7fSN1bWwwIGcuY2xhc3NHcm91cCB0ZXh0IC50aXRsZXtmb250LXdlaWdodDpib2xkZXI7fSN1bWwwIC5ub2RlTGFiZWwsI3VtbDAgLmVkZ2VMYWJlbHtjb2xvcjojMTMyYjQwO30jdW1sMCAuZWRnZUxhYmVsIC5sYWJlbCByZWN0e2ZpbGw6I2VlZjRmZjt9I3VtbDAgLmxhYmVsIHRleHR7ZmlsbDojMTMyYjQwO30jdW1sMCAuZWRnZUxhYmVsIC5sYWJlbCBzcGFue2JhY2tncm91bmQ6I2VlZjRmZjt9I3VtbDAgLmNsYXNzVGl0bGV7Zm9udC13ZWlnaHQ6Ym9sZGVyO30jdW1sMCAubm9kZSByZWN0LCN1bWwwIC5ub2RlIGNpcmNsZSwjdW1sMCAubm9kZSBlbGxpcHNlLCN1bWwwIC5ub2RlIHBvbHlnb24sI3VtbDAgLm5vZGUgcGF0aHtmaWxsOiNlZWY0ZmY7c3Ryb2tlOiMzMTZiZDM7c3Ryb2tlLXdpZHRoOjFweDt9I3VtbDAgLmRpdmlkZXJ7c3Ryb2tlOiMzMTZiZDM7c3Ryb2tlLXdpZHRoOjE7fSN1bWwwIGcuY2xpY2thYmxle2N1cnNvcjpwb2ludGVyO30jdW1sMCBnLmNsYXNzR3JvdXAgcmVjdHtmaWxsOiNlZWY0ZmY7c3Ryb2tlOiMzMTZiZDM7fSN1bWwwIGcuY2xhc3NHcm91cCBsaW5le3N0cm9rZTojMzE2YmQzO3N0cm9rZS13aWR0aDoxO30jdW1sMCAuY2xhc3NMYWJlbCAuYm94e3N0cm9rZTpub25lO3N0cm9rZS13aWR0aDowO2ZpbGw6I2VlZjRmZjtvcGFjaXR5OjAuNTt9I3VtbDAgLmNsYXNzTGFiZWwgLmxhYmVse2ZpbGw6IzMxNmJkMztmb250LXNpemU6MTBweDt9I3VtbDAgLnJlbGF0aW9ue3N0cm9rZTojNDY2MzgzO3N0cm9rZS13aWR0aDoxO2ZpbGw6bm9uZTt9I3VtbDAgLmRhc2hlZC1saW5le3N0cm9rZS1kYXNoYXJyYXk6Mzt9I3VtbDAgLmRvdHRlZC1saW5le3N0cm9rZS1kYXNoYXJyYXk6MSAyO30jdW1sMCAjY29tcG9zaXRpb25TdGFydCwjdW1sMCAuY29tcG9zaXRpb257ZmlsbDojNDY2MzgzIWltcG9ydGFudDtzdHJva2U6IzQ2NjM4MyFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjE7fSN1bWwwICNjb21wb3NpdGlvbkVuZCwjdW1sMCAuY29tcG9zaXRpb257ZmlsbDojNDY2MzgzIWltcG9ydGFudDtzdHJva2U6IzQ2NjM4MyFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjE7fSN1bWwwICNkZXBlbmRlbmN5U3RhcnQsI3VtbDAgLmRlcGVuZGVuY3l7ZmlsbDojNDY2MzgzIWltcG9ydGFudDtzdHJva2U6IzQ2NjM4MyFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjE7fSN1bWwwICNkZXBlbmRlbmN5U3RhcnQsI3VtbDAgLmRlcGVuZGVuY3l7ZmlsbDojNDY2MzgzIWltcG9ydGFudDtzdHJva2U6IzQ2NjM4MyFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjE7fSN1bWwwICNleHRlbnNpb25TdGFydCwjdW1sMCAuZXh0ZW5zaW9ue2ZpbGw6dHJhbnNwYXJlbnQhaW1wb3J0YW50O3N0cm9rZTojNDY2MzgzIWltcG9ydGFudDtzdHJva2Utd2lkdGg6MTt9I3VtbDAgI2V4dGVuc2lvbkVuZCwjdW1sMCAuZXh0ZW5zaW9ue2ZpbGw6dHJhbnNwYXJlbnQhaW1wb3J0YW50O3N0cm9rZTojNDY2MzgzIWltcG9ydGFudDtzdHJva2Utd2lkdGg6MTt9I3VtbDAgI2FnZ3JlZ2F0aW9uU3RhcnQsI3VtbDAgLmFnZ3JlZ2F0aW9ue2ZpbGw6dHJhbnNwYXJlbnQhaW1wb3J0YW50O3N0cm9rZTojNDY2MzgzIWltcG9ydGFudDtzdHJva2Utd2lkdGg6MTt9I3VtbDAgI2FnZ3JlZ2F0aW9uRW5kLCN1bWwwIC5hZ2dyZWdhdGlvbntmaWxsOnRyYW5zcGFyZW50IWltcG9ydGFudDtzdHJva2U6IzQ2NjM4MyFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjE7fSN1bWwwICNsb2xsaXBvcFN0YXJ0LCN1bWwwIC5sb2xsaXBvcHtmaWxsOiNlZWY0ZmYhaW1wb3J0YW50O3N0cm9rZTojNDY2MzgzIWltcG9ydGFudDtzdHJva2Utd2lkdGg6MTt9I3VtbDAgI2xvbGxpcG9wRW5kLCN1bWwwIC5sb2xsaXBvcHtmaWxsOiNlZWY0ZmYhaW1wb3J0YW50O3N0cm9rZTojNDY2MzgzIWltcG9ydGFudDtzdHJva2Utd2lkdGg6MTt9I3VtbDAgLmVkZ2VUZXJtaW5hbHN7Zm9udC1zaXplOjExcHg7bGluZS1oZWlnaHQ6aW5pdGlhbDt9I3VtbDAgLmNsYXNzVGl0bGVUZXh0e3RleHQtYW5jaG9yOm1pZGRsZTtmb250LXNpemU6MThweDtmaWxsOiMxMzJiNDA7fSN1bWwwIDpyb290ey0tbWVybWFpZC1mb250LWZhbWlseToidHJlYnVjaGV0IG1zIix2ZXJkYW5hLGFyaWFsLHNhbnMtc2VyaWY7fTwvc3R5bGU+PGc+PGRlZnM+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMjQwIiBtYXJrZXJXaWR0aD0iMTkwIiByZWZZPSI3IiByZWZYPSIxOCIgY2xhc3M9Im1hcmtlciBhZ2dyZWdhdGlvbiBjbGFzc0RpYWdyYW0iIGlkPSJ1bWwwX2NsYXNzRGlhZ3JhbS1hZ2dyZWdhdGlvblN0YXJ0Ij48cGF0aCBkPSJNIDE4LDcgTDksMTMgTDEsNyBMOSwxIFoiPjwvcGF0aD48L21hcmtlcj48L2RlZnM+PGRlZnM+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMjgiIG1hcmtlcldpZHRoPSIyMCIgcmVmWT0iNyIgcmVmWD0iMSIgY2xhc3M9Im1hcmtlciBhZ2dyZWdhdGlvbiBjbGFzc0RpYWdyYW0iIGlkPSJ1bWwwX2NsYXNzRGlhZ3JhbS1hZ2dyZWdhdGlvbkVuZCI+PHBhdGggZD0iTSAxOCw3IEw5LDEzIEwxLDcgTDksMSBaIj48L3BhdGg+PC9tYXJrZXI+PC9kZWZzPjxkZWZzPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjI0MCIgbWFya2VyV2lkdGg9IjE5MCIgcmVmWT0iNyIgcmVmWD0iMTgiIGNsYXNzPSJtYXJrZXIgZXh0ZW5zaW9uIGNsYXNzRGlhZ3JhbSIgaWQ9InVtbDBfY2xhc3NEaWFncmFtLWV4dGVuc2lvblN0YXJ0Ij48cGF0aCBkPSJNIDEsNyBMMTgsMTMgViAxIFoiPjwvcGF0aD48L21hcmtlcj48L2RlZnM+PGRlZnM+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMjgiIG1hcmtlcldpZHRoPSIyMCIgcmVmWT0iNyIgcmVmWD0iMSIgY2xhc3M9Im1hcmtlciBleHRlbnNpb24gY2xhc3NEaWFncmFtIiBpZD0idW1sMF9jbGFzc0RpYWdyYW0tZXh0ZW5zaW9uRW5kIj48cGF0aCBkPSJNIDEsMSBWIDEzIEwxOCw3IFoiPjwvcGF0aD48L21hcmtlcj48L2RlZnM+PGRlZnM+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMjQwIiBtYXJrZXJXaWR0aD0iMTkwIiByZWZZPSI3IiByZWZYPSIxOCIgY2xhc3M9Im1hcmtlciBjb21wb3NpdGlvbiBjbGFzc0RpYWdyYW0iIGlkPSJ1bWwwX2NsYXNzRGlhZ3JhbS1jb21wb3NpdGlvblN0YXJ0Ij48cGF0aCBkPSJNIDE4LDcgTDksMTMgTDEsNyBMOSwxIFoiPjwvcGF0aD48L21hcmtlcj48L2RlZnM+PGRlZnM+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMjgiIG1hcmtlcldpZHRoPSIyMCIgcmVmWT0iNyIgcmVmWD0iMSIgY2xhc3M9Im1hcmtlciBjb21wb3NpdGlvbiBjbGFzc0RpYWdyYW0iIGlkPSJ1bWwwX2NsYXNzRGlhZ3JhbS1jb21wb3NpdGlvbkVuZCI+PHBhdGggZD0iTSAxOCw3IEw5LDEzIEwxLDcgTDksMSBaIj48L3BhdGg+PC9tYXJrZXI+PC9kZWZzPjxkZWZzPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjI0MCIgbWFya2VyV2lkdGg9IjE5MCIgcmVmWT0iNyIgcmVmWD0iNiIgY2xhc3M9Im1hcmtlciBkZXBlbmRlbmN5IGNsYXNzRGlhZ3JhbSIgaWQ9InVtbDBfY2xhc3NEaWFncmFtLWRlcGVuZGVuY3lTdGFydCI+PHBhdGggZD0iTSA1LDcgTDksMTMgTDEsNyBMOSwxIFoiPjwvcGF0aD48L21hcmtlcj48L2RlZnM+PGRlZnM+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMjgiIG1hcmtlcldpZHRoPSIyMCIgcmVmWT0iNyIgcmVmWD0iMTMiIGNsYXNzPSJtYXJrZXIgZGVwZW5kZW5jeSBjbGFzc0RpYWdyYW0iIGlkPSJ1bWwwX2NsYXNzRGlhZ3JhbS1kZXBlbmRlbmN5RW5kIj48cGF0aCBkPSJNIDE4LDcgTDksMTMgTDE0LDcgTDksMSBaIj48L3BhdGg+PC9tYXJrZXI+PC9kZWZzPjxkZWZzPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjI0MCIgbWFya2VyV2lkdGg9IjE5MCIgcmVmWT0iNyIgcmVmWD0iMTMiIGNsYXNzPSJtYXJrZXIgbG9sbGlwb3AgY2xhc3NEaWFncmFtIiBpZD0idW1sMF9jbGFzc0RpYWdyYW0tbG9sbGlwb3BTdGFydCI+PGNpcmNsZSByPSI2IiBjeT0iNyIgY3g9IjciIGZpbGw9InRyYW5zcGFyZW50IiBzdHJva2U9ImJsYWNrIj48L2NpcmNsZT48L21hcmtlcj48L2RlZnM+PGRlZnM+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMjQwIiBtYXJrZXJXaWR0aD0iMTkwIiByZWZZPSI3IiByZWZYPSIxIiBjbGFzcz0ibWFya2VyIGxvbGxpcG9wIGNsYXNzRGlhZ3JhbSIgaWQ9InVtbDBfY2xhc3NEaWFncmFtLWxvbGxpcG9wRW5kIj48Y2lyY2xlIHI9IjYiIGN5PSI3IiBjeD0iNyIgZmlsbD0idHJhbnNwYXJlbnQiIHN0cm9rZT0iYmxhY2siPjwvY2lyY2xlPjwvbWFya2VyPjwvZGVmcz48ZyBjbGFzcz0icm9vdCI+PGcgY2xhc3M9ImNsdXN0ZXJzIj48L2c+PGcgY2xhc3M9ImVkZ2VQYXRocyI+PHBhdGggbWFya2VyLWVuZD0idXJsKCN1bWwwX2NsYXNzRGlhZ3JhbS1kZXBlbmRlbmN5RW5kKSIgc3R5bGU9ImZpbGw6bm9uZSIgY2xhc3M9ImVkZ2UtcGF0dGVybi1zb2xpZCByZWxhdGlvbiIgaWQ9ImlkX0NoZWNrcG9pbnRTdG9yZV9QUE9BZ2VudF8xIiBkPSJNMTQ0LjU1OSwxMDZMMTQ0LjU1OSwxMTEuNTgzQzE0NC41NTksMTE3LjE2NywxNDQuNTU5LDEyOC4zMzMsMTQ0LjU1OSwxMzguNUMxNDQuNTU5LDE0OC42NjcsMTQ0LjU1OSwxNTcuODMzLDE0NC41NTksMTYyLjQxN0wxNDQuNTU5LDE2NyI+PC9wYXRoPjxwYXRoIG1hcmtlci1lbmQ9InVybCgjdW1sMF9jbGFzc0RpYWdyYW0tZGVwZW5kZW5jeUVuZCkiIHN0eWxlPSJmaWxsOm5vbmUiIGNsYXNzPSJlZGdlLXBhdHRlcm4tc29saWQgcmVsYXRpb24iIGlkPSJpZF9QUE9BZ2VudF9Hb1RvVGFyZ2V0QXZpYXJ5XzIiIGQ9Ik0xMDMuNTA2LDMxM0wxMDAuMjMyLDMxOC41ODNDOTYuOTU3LDMyNC4xNjcsOTAuNDA4LDMzNS4zMzMsODcuMTM0LDM0NS41QzgzLjg1OSwzNTUuNjY3LDgzLjg1OSwzNjQuODMzLDgzLjg1OSwzNjkuNDE3TDgzLjg1OSwzNzQiPjwvcGF0aD48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDBfY2xhc3NEaWFncmFtLWRlcGVuZGVuY3lFbmQpIiBzdHlsZT0iZmlsbDpub25lIiBjbGFzcz0iZWRnZS1wYXR0ZXJuLWRhc2hlZCByZWxhdGlvbiIgaWQ9ImlkX1BQT0FnZW50X1BvbGljeV8zIiBkPSJNMjE1LjE0NSwzMTNMMjIwLjc3NSwzMTguNTgzQzIyNi40MDUsMzI0LjE2NywyMzcuNjY2LDMzNS4zMzMsMjU1LjA3NSwzNDcuNzQ4QzI3Mi40ODUsMzYwLjE2MywyOTYuMDQzLDM3My44MjcsMzA3LjgyMywzODAuNjU4TDMxOS42MDIsMzg3LjQ5Ij48L3BhdGg+PHBhdGggbWFya2VyLWVuZD0idXJsKCN1bWwwX2NsYXNzRGlhZ3JhbS1kZXBlbmRlbmN5RW5kKSIgc3R5bGU9ImZpbGw6bm9uZSIgY2xhc3M9ImVkZ2UtcGF0dGVybi1zb2xpZCByZWxhdGlvbiIgaWQ9ImlkX1NhZmV0eUdhdGVfUG9saWN5XzQiIGQ9Ik00NzAuOTk2LDI4MS41TDQ3MC45OTYsMjkyLjMzM0M0NzAuOTk2LDMwMy4xNjcsNDcwLjk5NiwzMjQuODMzLDQ2NC41OTYsMzQyLjI4MUM0NTguMTk2LDM1OS43MjksNDQ1LjM5NywzNzIuOTU5LDQzOC45OTcsMzc5LjU3M0w0MzIuNTk3LDM4Ni4xODgiPjwvcGF0aD48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbHMiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NC41NTg1OTM3NSwgMTM5LjUpIiBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjcuNTYyNSwgLTguNSkiIGNsYXNzPSJsYWJlbCI+PHJlY3QgaGVpZ2h0PSIxNy4wMDA1NDc0MDkwNTc2MTciIHdpZHRoPSI1NS4wODA3ODM4NDM5OTQxNCIgcnk9IjAiIHJ4PSIwIj48L3JlY3Q+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPnBlcnNpc3RzPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4My44NTkzNzUsIDM0Ni41KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQ1LjgxMjUsIC04LjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMTcuMDAwNTQ3NDA5MDU3NjE3IiB3aWR0aD0iOTEuNTM0MTk0OTQ2Mjg5MDYiIHJ5PSIwIiByeD0iMCI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj50cmFpbmVkIHVzaW5nPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDguOTI1NzgxMjUsIDM0Ni41KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTU1LjU4NTkzNzUsIC04LjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMTcuMDAwNTQ3NDA5MDU3NjE3IiB3aWR0aD0iMTExLjA2Njk3ODQ1NDU4OTg0IiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+ZXhwb3J0cyB3ZWlnaHRzPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzAuOTk2MDkzNzUsIDM0Ni41KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTg0LjA1NDY4NzUsIC04LjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMTcuMDAwNTQ3NDA5MDU3NjE3IiB3aWR0aD0iMTY3Ljk1ODUyNjYxMTMyODEyIiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+Y2hlY2tzIHByb3Bvc2VkIGFjdGlvbjwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJub2RlcyI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ0LjU1ODU5Mzc1LCAyNDMpIiBkYXRhLWlkPSJQUE9BZ2VudCIgZGF0YS1ub2RlPSJ0cnVlIiBpZD0iY2xhc3NJZC1QUE9BZ2VudC0wIiBjbGFzcz0ibm9kZSBkZWZhdWx0Ij48cmVjdCBoZWlnaHQ9IjE0MCIgd2lkdGg9IjIzNy43NjU2MjUiIHk9Ii03MCIgeD0iLTExOC44ODI4MTI1IiBjbGFzcz0ib3V0ZXIgdGl0bGUtc3RhdGUiIHN0eWxlPSIiPjwvcmVjdD48bGluZSB5Mj0iLTQxIiB5MT0iLTQxIiB4Mj0iMTE4Ljg4MjgxMjUiIHgxPSItMTE4Ljg4MjgxMjUiIGNsYXNzPSJkaXZpZGVyIj48L2xpbmU+PGxpbmUgeTI9Ii0yNSIgeTE9Ii0yNSIgeDI9IjExOC44ODI4MTI1IiB4MT0iLTExOC44ODI4MTI1IiBjbGFzcz0iZGl2aWRlciI+PC9saW5lPjxnIGNsYXNzPSJsYWJlbCI+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPjwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKCAtMzkuODk0NTMxMjUsIC02Mi41KSIgY2xhc3M9ImNsYXNzVGl0bGUiIHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0idGl0bGUtcm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5QUE9BZ2VudDwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKCAtMTExLjM4MjgxMjUsIC0xNy41KSIgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPithY3Qob2JzZXJ2YXRpb24sIGRldGVybWluaXN0aWMpPC90c3Bhbj48L3RleHQ+PHRleHQgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoIC0xMTEuMzgyODEyNSwgMy41KSIgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPit1cGRhdGUoYmF0Y2gpPC90c3Bhbj48L3RleHQ+PHRleHQgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoIC0xMTEuMzgyODEyNSwgMjQuNSkiIHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0idGl0bGUtcm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj4rc2F2ZShkaXJlY3RvcnkpPC90c3Bhbj48L3RleHQ+PHRleHQgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoIC0xMTEuMzgyODEyNSwgNDUuNSkiIHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0idGl0bGUtcm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj4rbG9hZChkaXJlY3RvcnkpPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDQuNTU4NTkzNzUsIDU3KSIgZGF0YS1pZD0iQ2hlY2twb2ludFN0b3JlIiBkYXRhLW5vZGU9InRydWUiIGlkPSJjbGFzc0lkLUNoZWNrcG9pbnRTdG9yZS0xIiBjbGFzcz0ibm9kZSBkZWZhdWx0Ij48cmVjdCBoZWlnaHQ9Ijk4IiB3aWR0aD0iMjE4LjE4NzUiIHk9Ii00OSIgeD0iLTEwOS4wOTM3NSIgY2xhc3M9Im91dGVyIHRpdGxlLXN0YXRlIiBzdHlsZT0iIj48L3JlY3Q+PGxpbmUgeTI9Ii0yMCIgeTE9Ii0yMCIgeDI9IjEwOS4wOTM3NSIgeDE9Ii0xMDkuMDkzNzUiIGNsYXNzPSJkaXZpZGVyIj48L2xpbmU+PGxpbmUgeTI9Ii00IiB5MT0iLTQiIHgyPSIxMDkuMDkzNzUiIHgxPSItMTA5LjA5Mzc1IiBjbGFzcz0iZGl2aWRlciI+PC9saW5lPjxnIGNsYXNzPSJsYWJlbCI+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPjwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKCAtNjQuMDU4NTkzNzUsIC00MS41KSIgY2xhc3M9ImNsYXNzVGl0bGUiIHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0idGl0bGUtcm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5DaGVja3BvaW50U3RvcmU8L3RzcGFuPjwvdGV4dD48dGV4dCB0cmFuc2Zvcm09InRyYW5zbGF0ZSggLTEwMS41OTM3NSwgMy41KSIgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPitjb21taXQoYWdlbnQsIHN0YXRlLCBzY29yZSk8L3RzcGFuPjwvdGV4dD48dGV4dCB0cmFuc2Zvcm09InRyYW5zbGF0ZSggLTEwMS41OTM3NSwgMjQuNSkiIHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0idGl0bGUtcm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj4rcmVzb2x2ZShzZWxlY3Rvcik8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgzLjg1OTM3NSwgNDI5KSIgZGF0YS1pZD0iR29Ub1RhcmdldEF2aWFyeSIgZGF0YS1ub2RlPSJ0cnVlIiBpZD0iY2xhc3NJZC1Hb1RvVGFyZ2V0QXZpYXJ5LTIiIGNsYXNzPSJub2RlIGRlZmF1bHQiPjxyZWN0IGhlaWdodD0iOTgiIHdpZHRoPSIxNTEuNzE4NzUiIHk9Ii00OSIgeD0iLTc1Ljg1OTM3NSIgY2xhc3M9Im91dGVyIHRpdGxlLXN0YXRlIiBzdHlsZT0iIj48L3JlY3Q+PGxpbmUgeTI9Ii0yMCIgeTE9Ii0yMCIgeDI9Ijc1Ljg1OTM3NSIgeDE9Ii03NS44NTkzNzUiIGNsYXNzPSJkaXZpZGVyIj48L2xpbmU+PGxpbmUgeTI9Ii00IiB5MT0iLTQiIHgyPSI3NS44NTkzNzUiIHgxPSItNzUuODU5Mzc1IiBjbGFzcz0iZGl2aWRlciI+PC9saW5lPjxnIGNsYXNzPSJsYWJlbCI+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPjwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKCAtNjguMzU5Mzc1LCAtNDEuNSkiIGNsYXNzPSJjbGFzc1RpdGxlIiBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InRpdGxlLXJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+R29Ub1RhcmdldEF2aWFyeTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKCAtNjguMzU5Mzc1LCAzLjUpIiBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InRpdGxlLXJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+K3Jlc2V0KHNlZWQpPC90c3Bhbj48L3RleHQ+PHRleHQgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoIC02OC4zNTkzNzUsIDI0LjUpIiBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InRpdGxlLXJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+K3N0ZXAoYWN0aW9uKTwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzkxLjE3NTc4MTI1LCA0MjkpIiBkYXRhLWlkPSJQb2xpY3kiIGRhdGEtbm9kZT0idHJ1ZSIgaWQ9ImNsYXNzSWQtUG9saWN5LTMiIGNsYXNzPSJub2RlIGRlZmF1bHQiPjxyZWN0IGhlaWdodD0iNzciIHdpZHRoPSIxNjUuNzUiIHk9Ii0zOC41IiB4PSItODIuODc1IiBjbGFzcz0ib3V0ZXIgdGl0bGUtc3RhdGUiIHN0eWxlPSIiPjwvcmVjdD48bGluZSB5Mj0iLTkuNSIgeTE9Ii05LjUiIHgyPSI4Mi44NzUiIHgxPSItODIuODc1IiBjbGFzcz0iZGl2aWRlciI+PC9saW5lPjxsaW5lIHkyPSI2LjUiIHkxPSI2LjUiIHgyPSI4Mi44NzUiIHgxPSItODIuODc1IiBjbGFzcz0iZGl2aWRlciI+PC9saW5lPjxnIGNsYXNzPSJsYWJlbCI+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPjwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKCAtMjMuNjE3MTg3NSwgLTMxKSIgY2xhc3M9ImNsYXNzVGl0bGUiIHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0idGl0bGUtcm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5Qb2xpY3k8L3RzcGFuPjwvdGV4dD48dGV4dCB0cmFuc2Zvcm09InRyYW5zbGF0ZSggLTc1LjM3NSwgMTQpIiBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InRpdGxlLXJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+K3ByZWRpY3Qob2JzZXJ2YXRpb24pPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzAuOTk2MDkzNzUsIDI0MykiIGRhdGEtaWQ9IlNhZmV0eUdhdGUiIGRhdGEtbm9kZT0idHJ1ZSIgaWQ9ImNsYXNzSWQtU2FmZXR5R2F0ZS00IiBjbGFzcz0ibm9kZSBkZWZhdWx0Ij48cmVjdCBoZWlnaHQ9Ijc3IiB3aWR0aD0iMjMxLjIzNDM3NSIgeT0iLTM4LjUiIHg9Ii0xMTUuNjE3MTg3NSIgY2xhc3M9Im91dGVyIHRpdGxlLXN0YXRlIiBzdHlsZT0iIj48L3JlY3Q+PGxpbmUgeTI9Ii05LjUiIHkxPSItOS41IiB4Mj0iMTE1LjYxNzE4NzUiIHgxPSItMTE1LjYxNzE4NzUiIGNsYXNzPSJkaXZpZGVyIj48L2xpbmU+PGxpbmUgeTI9IjYuNSIgeTE9IjYuNSIgeDI9IjExNS42MTcxODc1IiB4MT0iLTExNS42MTcxODc1IiBjbGFzcz0iZGl2aWRlciI+PC9saW5lPjxnIGNsYXNzPSJsYWJlbCI+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPjwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKCAtNDEuODQ3NjU2MjUsIC0zMSkiIGNsYXNzPSJjbGFzc1RpdGxlIiBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InRpdGxlLXJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+U2FmZXR5R2F0ZTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKCAtMTA4LjExNzE4NzUsIDE0KSIgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJ0aXRsZS1yb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPitjaGVjayhhY3Rpb24sIHRlbGVtZXRyeSwgbm93KTwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjwvZz48L2c+PC9zdmc+"><figcaption>Rendered diagram · expand the editable Mermaid source below.</figcaption><details><summary>Diagram source</summary><pre>classDiagram
+    class PPOAgent {
+        +act(observation, deterministic)
+        +update(batch)
+        +save(directory)
+        +load(directory)
+    }
+    class CheckpointStore {
+        +commit(agent, state, score)
+        +resolve(selector)
+    }
+    class GoToTargetAviary {
+        +reset(seed)
+        +step(action)
+    }
+    class Policy {
+        +predict(observation)
+    }
+    class SafetyGate {
+        +check(action, telemetry, now)
+    }
+    CheckpointStore --&gt; PPOAgent : persists
+    PPOAgent --&gt; GoToTargetAviary : trained using
+    PPOAgent ..&gt; Policy : exports weights
+    SafetyGate --&gt; Policy : checks proposed action
+</pre></details></figure>
+<h2>Training sequence</h2>
+<figure class="uml"><img alt="UML sequence diagram of the training and checkpoint cycle" src="data:image/svg+xml;base64,PHN2ZyBhcmlhLXJvbGVkZXNjcmlwdGlvbj0ic2VxdWVuY2UiIHJvbGU9ImdyYXBoaWNzLWRvY3VtZW50IGRvY3VtZW50IiB2aWV3Qm94PSItNTAgLTEwIDExNTAgNjE0IiBzdHlsZT0ibWF4LXdpZHRoOiAxMTUwcHg7IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBpZD0idW1sMSI+PGc+PHJlY3QgY2xhc3M9ImFjdG9yIGFjdG9yLWJvdHRvbSIgcnk9IjMiIHJ4PSIzIiBuYW1lPSJTIiBoZWlnaHQ9IjY1IiB3aWR0aD0iMTUwIiBzdHJva2U9IiM2NjYiIGZpbGw9IiNlYWVhZWEiIHk9IjUyOCIgeD0iODM2Ij48L3JlY3Q+PHRleHQgc3R5bGU9InRleHQtYW5jaG9yOiBtaWRkbGU7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGNsYXNzPSJhY3RvciIgYWxpZ25tZW50LWJhc2VsaW5lPSJjZW50cmFsIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgeT0iNTYwLjUiIHg9IjkxMSI+PHRzcGFuIGR5PSIwIiB4PSI5MTEiPlN0b3JlPC90c3Bhbj48L3RleHQ+PC9nPjxnPjxyZWN0IGNsYXNzPSJhY3RvciBhY3Rvci1ib3R0b20iIHJ5PSIzIiByeD0iMyIgbmFtZT0iViIgaGVpZ2h0PSI2NSIgd2lkdGg9IjE1MCIgc3Ryb2tlPSIjNjY2IiBmaWxsPSIjZWFlYWVhIiB5PSI1MjgiIHg9IjYzNiI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSJ0ZXh0LWFuY2hvcjogbWlkZGxlOyBmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA0MDA7IiBjbGFzcz0iYWN0b3IiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHk9IjU2MC41IiB4PSI3MTEiPjx0c3BhbiBkeT0iMCIgeD0iNzExIj5WYWxpZGF0b3I8L3RzcGFuPjwvdGV4dD48L2c+PGc+PHJlY3QgY2xhc3M9ImFjdG9yIGFjdG9yLWJvdHRvbSIgcnk9IjMiIHJ4PSIzIiBuYW1lPSJBIiBoZWlnaHQ9IjY1IiB3aWR0aD0iMTUwIiBzdHJva2U9IiM2NjYiIGZpbGw9IiNlYWVhZWEiIHk9IjUyOCIgeD0iNDM2Ij48L3JlY3Q+PHRleHQgc3R5bGU9InRleHQtYW5jaG9yOiBtaWRkbGU7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGNsYXNzPSJhY3RvciIgYWxpZ25tZW50LWJhc2VsaW5lPSJjZW50cmFsIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgeT0iNTYwLjUiIHg9IjUxMSI+PHRzcGFuIGR5PSIwIiB4PSI1MTEiPlBQT0FnZW50PC90c3Bhbj48L3RleHQ+PC9nPjxnPjxyZWN0IGNsYXNzPSJhY3RvciBhY3Rvci1ib3R0b20iIHJ5PSIzIiByeD0iMyIgbmFtZT0iRSIgaGVpZ2h0PSI2NSIgd2lkdGg9IjE1MCIgc3Ryb2tlPSIjNjY2IiBmaWxsPSIjZWFlYWVhIiB5PSI1MjgiIHg9IjIzNiI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSJ0ZXh0LWFuY2hvcjogbWlkZGxlOyBmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA0MDA7IiBjbGFzcz0iYWN0b3IiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHk9IjU2MC41IiB4PSIzMTEiPjx0c3BhbiBkeT0iMCIgeD0iMzExIj5FbnZpcm9ubWVudDwvdHNwYW4+PC90ZXh0PjwvZz48Zz48cmVjdCBjbGFzcz0iYWN0b3IgYWN0b3ItYm90dG9tIiByeT0iMyIgcng9IjMiIG5hbWU9IlQiIGhlaWdodD0iNjUiIHdpZHRoPSIxNTAiIHN0cm9rZT0iIzY2NiIgZmlsbD0iI2VhZWFlYSIgeT0iNTI4IiB4PSIwIj48L3JlY3Q+PHRleHQgc3R5bGU9InRleHQtYW5jaG9yOiBtaWRkbGU7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGNsYXNzPSJhY3RvciIgYWxpZ25tZW50LWJhc2VsaW5lPSJjZW50cmFsIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgeT0iNTYwLjUiIHg9Ijc1Ij48dHNwYW4gZHk9IjAiIHg9Ijc1Ij5UcmFpbmVyPC90c3Bhbj48L3RleHQ+PC9nPjxnPjxsaW5lIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSIwLjVweCIgY2xhc3M9IjIwMCIgeTI9IjUyOCIgeDI9IjkxMSIgeTE9IjUiIHgxPSI5MTEiIGlkPSJhY3RvcjQiPjwvbGluZT48ZyBpZD0icm9vdC00Ij48cmVjdCBjbGFzcz0iYWN0b3IgYWN0b3ItdG9wIiByeT0iMyIgcng9IjMiIG5hbWU9IlMiIGhlaWdodD0iNjUiIHdpZHRoPSIxNTAiIHN0cm9rZT0iIzY2NiIgZmlsbD0iI2VhZWFlYSIgeT0iMCIgeD0iODM2Ij48L3JlY3Q+PHRleHQgc3R5bGU9InRleHQtYW5jaG9yOiBtaWRkbGU7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGNsYXNzPSJhY3RvciIgYWxpZ25tZW50LWJhc2VsaW5lPSJjZW50cmFsIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgeT0iMzIuNSIgeD0iOTExIj48dHNwYW4gZHk9IjAiIHg9IjkxMSI+U3RvcmU8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnPjxsaW5lIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSIwLjVweCIgY2xhc3M9IjIwMCIgeTI9IjUyOCIgeDI9IjcxMSIgeTE9IjUiIHgxPSI3MTEiIGlkPSJhY3RvcjMiPjwvbGluZT48ZyBpZD0icm9vdC0zIj48cmVjdCBjbGFzcz0iYWN0b3IgYWN0b3ItdG9wIiByeT0iMyIgcng9IjMiIG5hbWU9IlYiIGhlaWdodD0iNjUiIHdpZHRoPSIxNTAiIHN0cm9rZT0iIzY2NiIgZmlsbD0iI2VhZWFlYSIgeT0iMCIgeD0iNjM2Ij48L3JlY3Q+PHRleHQgc3R5bGU9InRleHQtYW5jaG9yOiBtaWRkbGU7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGNsYXNzPSJhY3RvciIgYWxpZ25tZW50LWJhc2VsaW5lPSJjZW50cmFsIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgeT0iMzIuNSIgeD0iNzExIj48dHNwYW4gZHk9IjAiIHg9IjcxMSI+VmFsaWRhdG9yPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48Zz48bGluZSBzdHJva2U9IiM5OTkiIHN0cm9rZS13aWR0aD0iMC41cHgiIGNsYXNzPSIyMDAiIHkyPSI1MjgiIHgyPSI1MTEiIHkxPSI1IiB4MT0iNTExIiBpZD0iYWN0b3IyIj48L2xpbmU+PGcgaWQ9InJvb3QtMiI+PHJlY3QgY2xhc3M9ImFjdG9yIGFjdG9yLXRvcCIgcnk9IjMiIHJ4PSIzIiBuYW1lPSJBIiBoZWlnaHQ9IjY1IiB3aWR0aD0iMTUwIiBzdHJva2U9IiM2NjYiIGZpbGw9IiNlYWVhZWEiIHk9IjAiIHg9IjQzNiI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSJ0ZXh0LWFuY2hvcjogbWlkZGxlOyBmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA0MDA7IiBjbGFzcz0iYWN0b3IiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHk9IjMyLjUiIHg9IjUxMSI+PHRzcGFuIGR5PSIwIiB4PSI1MTEiPlBQT0FnZW50PC90c3Bhbj48L3RleHQ+PC9nPjwvZz48Zz48bGluZSBzdHJva2U9IiM5OTkiIHN0cm9rZS13aWR0aD0iMC41cHgiIGNsYXNzPSIyMDAiIHkyPSI1MjgiIHgyPSIzMTEiIHkxPSI1IiB4MT0iMzExIiBpZD0iYWN0b3IxIj48L2xpbmU+PGcgaWQ9InJvb3QtMSI+PHJlY3QgY2xhc3M9ImFjdG9yIGFjdG9yLXRvcCIgcnk9IjMiIHJ4PSIzIiBuYW1lPSJFIiBoZWlnaHQ9IjY1IiB3aWR0aD0iMTUwIiBzdHJva2U9IiM2NjYiIGZpbGw9IiNlYWVhZWEiIHk9IjAiIHg9IjIzNiI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSJ0ZXh0LWFuY2hvcjogbWlkZGxlOyBmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA0MDA7IiBjbGFzcz0iYWN0b3IiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHk9IjMyLjUiIHg9IjMxMSI+PHRzcGFuIGR5PSIwIiB4PSIzMTEiPkVudmlyb25tZW50PC90c3Bhbj48L3RleHQ+PC9nPjwvZz48Zz48bGluZSBzdHJva2U9IiM5OTkiIHN0cm9rZS13aWR0aD0iMC41cHgiIGNsYXNzPSIyMDAiIHkyPSI1MjgiIHgyPSI3NSIgeTE9IjUiIHgxPSI3NSIgaWQ9ImFjdG9yMCI+PC9saW5lPjxnIGlkPSJyb290LTAiPjxyZWN0IGNsYXNzPSJhY3RvciBhY3Rvci10b3AiIHJ5PSIzIiByeD0iMyIgbmFtZT0iVCIgaGVpZ2h0PSI2NSIgd2lkdGg9IjE1MCIgc3Ryb2tlPSIjNjY2IiBmaWxsPSIjZWFlYWVhIiB5PSIwIiB4PSIwIj48L3JlY3Q+PHRleHQgc3R5bGU9InRleHQtYW5jaG9yOiBtaWRkbGU7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGNsYXNzPSJhY3RvciIgYWxpZ25tZW50LWJhc2VsaW5lPSJjZW50cmFsIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgeT0iMzIuNSIgeD0iNzUiPjx0c3BhbiBkeT0iMCIgeD0iNzUiPlRyYWluZXI8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxzdHlsZT4jdW1sMXtmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MTZweDtmaWxsOiMxMzJiNDA7fSN1bWwxIC5lcnJvci1pY29ue2ZpbGw6aHNsKDM4LjgyMzUyOTQxMTgsIDEwMCUsIDEwMCUpO30jdW1sMSAuZXJyb3ItdGV4dHtmaWxsOiMwMDAwMDA7c3Ryb2tlOiMwMDAwMDA7fSN1bWwxIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjJweDt9I3VtbDEgLmVkZ2UtdGhpY2tuZXNzLXRoaWNre3N0cm9rZS13aWR0aDozLjVweDt9I3VtbDEgLmVkZ2UtcGF0dGVybi1zb2xpZHtzdHJva2UtZGFzaGFycmF5OjA7fSN1bWwxIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I3VtbDEgLmVkZ2UtcGF0dGVybi1kb3R0ZWR7c3Ryb2tlLWRhc2hhcnJheToyO30jdW1sMSAubWFya2Vye2ZpbGw6IzQ2NjM4MztzdHJva2U6IzQ2NjM4Mzt9I3VtbDEgLm1hcmtlci5jcm9zc3tzdHJva2U6IzQ2NjM4Mzt9I3VtbDEgc3Zne2ZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNnB4O30jdW1sMSAuYWN0b3J7c3Ryb2tlOiMzMTZiZDM7ZmlsbDojZWVmNGZmO30jdW1sMSB0ZXh0LmFjdG9yJmd0O3RzcGFue2ZpbGw6IzEzMmI0MDtzdHJva2U6bm9uZTt9I3VtbDEgLmFjdG9yLWxpbmV7c3Ryb2tlOmdyZXk7fSN1bWwxIC5tZXNzYWdlTGluZTB7c3Ryb2tlLXdpZHRoOjEuNTtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlOiMxMzJiNDA7fSN1bWwxIC5tZXNzYWdlTGluZTF7c3Ryb2tlLXdpZHRoOjEuNTtzdHJva2UtZGFzaGFycmF5OjIsMjtzdHJva2U6IzEzMmI0MDt9I3VtbDEgI2Fycm93aGVhZCBwYXRoe2ZpbGw6IzEzMmI0MDtzdHJva2U6IzEzMmI0MDt9I3VtbDEgLnNlcXVlbmNlTnVtYmVye2ZpbGw6I2I5OWM3Yzt9I3VtbDEgI3NlcXVlbmNlbnVtYmVye2ZpbGw6IzEzMmI0MDt9I3VtbDEgI2Nyb3NzaGVhZCBwYXRoe2ZpbGw6IzEzMmI0MDtzdHJva2U6IzEzMmI0MDt9I3VtbDEgLm1lc3NhZ2VUZXh0e2ZpbGw6IzEzMmI0MDtzdHJva2U6bm9uZTt9I3VtbDEgLmxhYmVsQm94e3N0cm9rZTojMzE2YmQzO2ZpbGw6I2VlZjRmZjt9I3VtbDEgLmxhYmVsVGV4dCwjdW1sMSAubGFiZWxUZXh0Jmd0O3RzcGFue2ZpbGw6IzEzMmI0MDtzdHJva2U6bm9uZTt9I3VtbDEgLmxvb3BUZXh0LCN1bWwxIC5sb29wVGV4dCZndDt0c3BhbntmaWxsOiMxMzJiNDA7c3Ryb2tlOm5vbmU7fSN1bWwxIC5sb29wTGluZXtzdHJva2Utd2lkdGg6MnB4O3N0cm9rZS1kYXNoYXJyYXk6MiwyO3N0cm9rZTojMzE2YmQzO2ZpbGw6IzMxNmJkMzt9I3VtbDEgLm5vdGV7c3Ryb2tlOmhzbCg1Mi42ODI5MjY4MjkzLCA2MCUsIDczLjkyMTU2ODYyNzUlKTtmaWxsOiNmZmY1YWQ7fSN1bWwxIC5ub3RlVGV4dCwjdW1sMSAubm90ZVRleHQmZ3Q7dHNwYW57ZmlsbDojMzMzO3N0cm9rZTpub25lO30jdW1sMSAuYWN0aXZhdGlvbjB7ZmlsbDpoc2woOTguODIzNTI5NDExOCwgMTAwJSwgOTYuNjY2NjY2NjY2NyUpO3N0cm9rZTpoc2woOTguODIzNTI5NDExOCwgMTAwJSwgODYuNjY2NjY2NjY2NyUpO30jdW1sMSAuYWN0aXZhdGlvbjF7ZmlsbDpoc2woOTguODIzNTI5NDExOCwgMTAwJSwgOTYuNjY2NjY2NjY2NyUpO3N0cm9rZTpoc2woOTguODIzNTI5NDExOCwgMTAwJSwgODYuNjY2NjY2NjY2NyUpO30jdW1sMSAuYWN0aXZhdGlvbjJ7ZmlsbDpoc2woOTguODIzNTI5NDExOCwgMTAwJSwgOTYuNjY2NjY2NjY2NyUpO3N0cm9rZTpoc2woOTguODIzNTI5NDExOCwgMTAwJSwgODYuNjY2NjY2NjY2NyUpO30jdW1sMSAuYWN0b3JQb3B1cE1lbnV7cG9zaXRpb246YWJzb2x1dGU7fSN1bWwxIC5hY3RvclBvcHVwTWVudVBhbmVse3Bvc2l0aW9uOmFic29sdXRlO2ZpbGw6I2VlZjRmZjtib3gtc2hhZG93OjBweCA4cHggMTZweCAwcHggcmdiYSgwLDAsMCwwLjIpO2ZpbHRlcjpkcm9wLXNoYWRvdygzcHggNXB4IDJweCByZ2IoMCAwIDAgLyAwLjQpKTt9I3VtbDEgLmFjdG9yLW1hbiBsaW5le3N0cm9rZTojMzE2YmQzO2ZpbGw6I2VlZjRmZjt9I3VtbDEgLmFjdG9yLW1hbiBjaXJjbGUsI3VtbDEgbGluZXtzdHJva2U6IzMxNmJkMztmaWxsOiNlZWY0ZmY7c3Ryb2tlLXdpZHRoOjJweDt9I3VtbDEgOnJvb3R7LS1tZXJtYWlkLWZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjt9PC9zdHlsZT48Zz48L2c+PGRlZnM+PHN5bWJvbCBoZWlnaHQ9IjI0IiB3aWR0aD0iMjQiIGlkPSJjb21wdXRlciI+PHBhdGggZD0iTTIgMnYxM2gyMHYtMTNoLTIwem0xOCAxMWgtMTZ2LTloMTZ2OXptLTEwLjIyOCA2bC40NjYtMWgzLjUyNGwuNDY3IDFoLTQuNDU3em0xNC4yMjggM2gtMjRsMi02aDIuMTA0bC0xLjMzIDRoMTguNDVsLTEuMjk3LTRoMi4wNzNsMiA2em0tNS0xMGgtMTR2LTdoMTR2N3oiIHRyYW5zZm9ybT0ic2NhbGUoLjUpIj48L3BhdGg+PC9zeW1ib2w+PC9kZWZzPjxkZWZzPjxzeW1ib2wgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGlkPSJkYXRhYmFzZSI+PHBhdGggZD0iTTEyLjI1OC4wMDFsLjI1Ni4wMDQuMjU1LjAwNS4yNTMuMDA4LjI1MS4wMS4yNDkuMDEyLjI0Ny4wMTUuMjQ2LjAxNi4yNDIuMDE5LjI0MS4wMi4yMzkuMDIzLjIzNi4wMjQuMjMzLjAyNy4yMzEuMDI4LjIyOS4wMzEuMjI1LjAzMi4yMjMuMDM0LjIyLjAzNi4yMTcuMDM4LjIxNC4wNC4yMTEuMDQxLjIwOC4wNDMuMjA1LjA0NS4yMDEuMDQ2LjE5OC4wNDguMTk0LjA1LjE5MS4wNTEuMTg3LjA1My4xODMuMDU0LjE4LjA1Ni4xNzUuMDU3LjE3Mi4wNTkuMTY4LjA2LjE2My4wNjEuMTYuMDYzLjE1NS4wNjQuMTUuMDY2LjA3NC4wMzMuMDczLjAzMy4wNzEuMDM0LjA3LjAzNC4wNjkuMDM1LjA2OC4wMzUuMDY3LjAzNS4wNjYuMDM1LjA2NC4wMzYuMDY0LjAzNi4wNjIuMDM2LjA2LjAzNi4wNi4wMzcuMDU4LjAzNy4wNTguMDM3LjA1NS4wMzguMDU1LjAzOC4wNTMuMDM4LjA1Mi4wMzguMDUxLjAzOS4wNS4wMzkuMDQ4LjAzOS4wNDcuMDM5LjA0NS4wNC4wNDQuMDQuMDQzLjA0LjA0MS4wNC4wNC4wNDEuMDM5LjA0MS4wMzcuMDQxLjAzNi4wNDEuMDM0LjA0MS4wMzMuMDQyLjAzMi4wNDIuMDMuMDQyLjAyOS4wNDIuMDI3LjA0Mi4wMjYuMDQzLjAyNC4wNDMuMDIzLjA0My4wMjEuMDQzLjAyLjA0My4wMTguMDQ0LjAxNy4wNDMuMDE1LjA0NC4wMTMuMDQ0LjAxMi4wNDQuMDExLjA0NS4wMDkuMDQ0LjAwNy4wNDUuMDA2LjA0NS4wMDQuMDQ1LjAwMi4wNDUuMDAxLjA0NXYxN2wtLjAwMS4wNDUtLjAwMi4wNDUtLjAwNC4wNDUtLjAwNi4wNDUtLjAwNy4wNDUtLjAwOS4wNDQtLjAxMS4wNDUtLjAxMi4wNDQtLjAxMy4wNDQtLjAxNS4wNDQtLjAxNy4wNDMtLjAxOC4wNDQtLjAyLjA0My0uMDIxLjA0My0uMDIzLjA0My0uMDI0LjA0My0uMDI2LjA0My0uMDI3LjA0Mi0uMDI5LjA0Mi0uMDMuMDQyLS4wMzIuMDQyLS4wMzMuMDQyLS4wMzQuMDQxLS4wMzYuMDQxLS4wMzcuMDQxLS4wMzkuMDQxLS4wNC4wNDEtLjA0MS4wNC0uMDQzLjA0LS4wNDQuMDQtLjA0NS4wNC0uMDQ3LjAzOS0uMDQ4LjAzOS0uMDUuMDM5LS4wNTEuMDM5LS4wNTIuMDM4LS4wNTMuMDM4LS4wNTUuMDM4LS4wNTUuMDM4LS4wNTguMDM3LS4wNTguMDM3LS4wNi4wMzctLjA2LjAzNi0uMDYyLjAzNi0uMDY0LjAzNi0uMDY0LjAzNi0uMDY2LjAzNS0uMDY3LjAzNS0uMDY4LjAzNS0uMDY5LjAzNS0uMDcuMDM0LS4wNzEuMDM0LS4wNzMuMDMzLS4wNzQuMDMzLS4xNS4wNjYtLjE1NS4wNjQtLjE2LjA2My0uMTYzLjA2MS0uMTY4LjA2LS4xNzIuMDU5LS4xNzUuMDU3LS4xOC4wNTYtLjE4My4wNTQtLjE4Ny4wNTMtLjE5MS4wNTEtLjE5NC4wNS0uMTk4LjA0OC0uMjAxLjA0Ni0uMjA1LjA0NS0uMjA4LjA0My0uMjExLjA0MS0uMjE0LjA0LS4yMTcuMDM4LS4yMi4wMzYtLjIyMy4wMzQtLjIyNS4wMzItLjIyOS4wMzEtLjIzMS4wMjgtLjIzMy4wMjctLjIzNi4wMjQtLjIzOS4wMjMtLjI0MS4wMi0uMjQyLjAxOS0uMjQ2LjAxNi0uMjQ3LjAxNS0uMjQ5LjAxMi0uMjUxLjAxLS4yNTMuMDA4LS4yNTUuMDA1LS4yNTYuMDA0LS4yNTguMDAxLS4yNTgtLjAwMS0uMjU2LS4wMDQtLjI1NS0uMDA1LS4yNTMtLjAwOC0uMjUxLS4wMS0uMjQ5LS4wMTItLjI0Ny0uMDE1LS4yNDUtLjAxNi0uMjQzLS4wMTktLjI0MS0uMDItLjIzOC0uMDIzLS4yMzYtLjAyNC0uMjM0LS4wMjctLjIzMS0uMDI4LS4yMjgtLjAzMS0uMjI2LS4wMzItLjIyMy0uMDM0LS4yMi0uMDM2LS4yMTctLjAzOC0uMjE0LS4wNC0uMjExLS4wNDEtLjIwOC0uMDQzLS4yMDQtLjA0NS0uMjAxLS4wNDYtLjE5OC0uMDQ4LS4xOTUtLjA1LS4xOS0uMDUxLS4xODctLjA1My0uMTg0LS4wNTQtLjE3OS0uMDU2LS4xNzYtLjA1Ny0uMTcyLS4wNTktLjE2Ny0uMDYtLjE2NC0uMDYxLS4xNTktLjA2My0uMTU1LS4wNjQtLjE1MS0uMDY2LS4wNzQtLjAzMy0uMDcyLS4wMzMtLjA3Mi0uMDM0LS4wNy0uMDM0LS4wNjktLjAzNS0uMDY4LS4wMzUtLjA2Ny0uMDM1LS4wNjYtLjAzNS0uMDY0LS4wMzYtLjA2My0uMDM2LS4wNjItLjAzNi0uMDYxLS4wMzYtLjA2LS4wMzctLjA1OC0uMDM3LS4wNTctLjAzNy0uMDU2LS4wMzgtLjA1NS0uMDM4LS4wNTMtLjAzOC0uMDUyLS4wMzgtLjA1MS0uMDM5LS4wNDktLjAzOS0uMDQ5LS4wMzktLjA0Ni0uMDM5LS4wNDYtLjA0LS4wNDQtLjA0LS4wNDMtLjA0LS4wNDEtLjA0LS4wNC0uMDQxLS4wMzktLjA0MS0uMDM3LS4wNDEtLjAzNi0uMDQxLS4wMzQtLjA0MS0uMDMzLS4wNDItLjAzMi0uMDQyLS4wMy0uMDQyLS4wMjktLjA0Mi0uMDI3LS4wNDItLjAyNi0uMDQzLS4wMjQtLjA0My0uMDIzLS4wNDMtLjAyMS0uMDQzLS4wMi0uMDQzLS4wMTgtLjA0NC0uMDE3LS4wNDMtLjAxNS0uMDQ0LS4wMTMtLjA0NC0uMDEyLS4wNDQtLjAxMS0uMDQ1LS4wMDktLjA0NC0uMDA3LS4wNDUtLjAwNi0uMDQ1LS4wMDQtLjA0NS0uMDAyLS4wNDUtLjAwMS0uMDQ1di0xN2wuMDAxLS4wNDUuMDAyLS4wNDUuMDA0LS4wNDUuMDA2LS4wNDUuMDA3LS4wNDUuMDA5LS4wNDQuMDExLS4wNDUuMDEyLS4wNDQuMDEzLS4wNDQuMDE1LS4wNDQuMDE3LS4wNDMuMDE4LS4wNDQuMDItLjA0My4wMjEtLjA0My4wMjMtLjA0My4wMjQtLjA0My4wMjYtLjA0My4wMjctLjA0Mi4wMjktLjA0Mi4wMy0uMDQyLjAzMi0uMDQyLjAzMy0uMDQyLjAzNC0uMDQxLjAzNi0uMDQxLjAzNy0uMDQxLjAzOS0uMDQxLjA0LS4wNDEuMDQxLS4wNC4wNDMtLjA0LjA0NC0uMDQuMDQ2LS4wNC4wNDYtLjAzOS4wNDktLjAzOS4wNDktLjAzOS4wNTEtLjAzOS4wNTItLjAzOC4wNTMtLjAzOC4wNTUtLjAzOC4wNTYtLjAzOC4wNTctLjAzNy4wNTgtLjAzNy4wNi0uMDM3LjA2MS0uMDM2LjA2Mi0uMDM2LjA2My0uMDM2LjA2NC0uMDM2LjA2Ni0uMDM1LjA2Ny0uMDM1LjA2OC0uMDM1LjA2OS0uMDM1LjA3LS4wMzQuMDcyLS4wMzQuMDcyLS4wMzMuMDc0LS4wMzMuMTUxLS4wNjYuMTU1LS4wNjQuMTU5LS4wNjMuMTY0LS4wNjEuMTY3LS4wNi4xNzItLjA1OS4xNzYtLjA1Ny4xNzktLjA1Ni4xODQtLjA1NC4xODctLjA1My4xOS0uMDUxLjE5NS0uMDUuMTk4LS4wNDguMjAxLS4wNDYuMjA0LS4wNDUuMjA4LS4wNDMuMjExLS4wNDEuMjE0LS4wNC4yMTctLjAzOC4yMi0uMDM2LjIyMy0uMDM0LjIyNi0uMDMyLjIyOC0uMDMxLjIzMS0uMDI4LjIzNC0uMDI3LjIzNi0uMDI0LjIzOC0uMDIzLjI0MS0uMDIuMjQzLS4wMTkuMjQ1LS4wMTYuMjQ3LS4wMTUuMjQ5LS4wMTIuMjUxLS4wMS4yNTMtLjAwOC4yNTUtLjAwNS4yNTYtLjAwNC4yNTgtLjAwMS4yNTguMDAxem0tOS4yNTggMjAuNDk5di4wMWwuMDAxLjAyMS4wMDMuMDIxLjAwNC4wMjIuMDA1LjAyMS4wMDYuMDIyLjAwNy4wMjIuMDA5LjAyMy4wMS4wMjIuMDExLjAyMy4wMTIuMDIzLjAxMy4wMjMuMDE1LjAyMy4wMTYuMDI0LjAxNy4wMjMuMDE4LjAyNC4wMTkuMDI0LjAyMS4wMjQuMDIyLjAyNS4wMjMuMDI0LjAyNC4wMjUuMDUyLjA0OS4wNTYuMDUuMDYxLjA1MS4wNjYuMDUxLjA3LjA1MS4wNzUuMDUxLjA3OS4wNTIuMDg0LjA1Mi4wODguMDUyLjA5Mi4wNTIuMDk3LjA1Mi4xMDIuMDUxLjEwNS4wNTIuMTEuMDUyLjExNC4wNTEuMTE5LjA1MS4xMjMuMDUxLjEyNy4wNS4xMzEuMDUuMTM1LjA1LjEzOS4wNDguMTQ0LjA0OS4xNDcuMDQ3LjE1Mi4wNDcuMTU1LjA0Ny4xNi4wNDUuMTYzLjA0NS4xNjcuMDQzLjE3MS4wNDMuMTc2LjA0MS4xNzguMDQxLjE4My4wMzkuMTg3LjAzOS4xOS4wMzcuMTk0LjAzNS4xOTcuMDM1LjIwMi4wMzMuMjA0LjAzMS4yMDkuMDMuMjEyLjAyOS4yMTYuMDI3LjIxOS4wMjUuMjIyLjAyNC4yMjYuMDIxLjIzLjAyLjIzMy4wMTguMjM2LjAxNi4yNC4wMTUuMjQzLjAxMi4yNDYuMDEuMjQ5LjAwOC4yNTMuMDA1LjI1Ni4wMDQuMjU5LjAwMS4yNi0uMDAxLjI1Ny0uMDA0LjI1NC0uMDA1LjI1LS4wMDguMjQ3LS4wMTEuMjQ0LS4wMTIuMjQxLS4wMTQuMjM3LS4wMTYuMjMzLS4wMTguMjMxLS4wMjEuMjI2LS4wMjEuMjI0LS4wMjQuMjItLjAyNi4yMTYtLjAyNy4yMTItLjAyOC4yMS0uMDMxLjIwNS0uMDMxLjIwMi0uMDM0LjE5OC0uMDM0LjE5NC0uMDM2LjE5MS0uMDM3LjE4Ny0uMDM5LjE4My0uMDQuMTc5LS4wNC4xNzUtLjA0Mi4xNzItLjA0My4xNjgtLjA0NC4xNjMtLjA0NS4xNi0uMDQ2LjE1NS0uMDQ2LjE1Mi0uMDQ3LjE0OC0uMDQ4LjE0My0uMDQ5LjEzOS0uMDQ5LjEzNi0uMDUuMTMxLS4wNS4xMjYtLjA1LjEyMy0uMDUxLjExOC0uMDUyLjExNC0uMDUxLjExLS4wNTIuMTA2LS4wNTIuMTAxLS4wNTIuMDk2LS4wNTIuMDkyLS4wNTIuMDg4LS4wNTMuMDgzLS4wNTEuMDc5LS4wNTIuMDc0LS4wNTIuMDctLjA1MS4wNjUtLjA1MS4wNi0uMDUxLjA1Ni0uMDUuMDUxLS4wNS4wMjMtLjAyNC4wMjMtLjAyNS4wMjEtLjAyNC4wMi0uMDI0LjAxOS0uMDI0LjAxOC0uMDI0LjAxNy0uMDI0LjAxNS0uMDIzLjAxNC0uMDI0LjAxMy0uMDIzLjAxMi0uMDIzLjAxLS4wMjMuMDEtLjAyMi4wMDgtLjAyMi4wMDYtLjAyMi4wMDYtLjAyMi4wMDQtLjAyMi4wMDQtLjAyMS4wMDEtLjAyMS4wMDEtLjAyMXYtNC4xMjdsLS4wNzcuMDU1LS4wOC4wNTMtLjA4My4wNTQtLjA4NS4wNTMtLjA4Ny4wNTItLjA5LjA1Mi0uMDkzLjA1MS0uMDk1LjA1LS4wOTcuMDUtLjEuMDQ5LS4xMDIuMDQ5LS4xMDUuMDQ4LS4xMDYuMDQ3LS4xMDkuMDQ3LS4xMTEuMDQ2LS4xMTQuMDQ1LS4xMTUuMDQ1LS4xMTguMDQ0LS4xMi4wNDMtLjEyMi4wNDItLjEyNC4wNDItLjEyNi4wNDEtLjEyOC4wNC0uMTMuMDQtLjEzMi4wMzgtLjEzNC4wMzgtLjEzNS4wMzctLjEzOC4wMzctLjEzOS4wMzUtLjE0Mi4wMzUtLjE0My4wMzQtLjE0NC4wMzMtLjE0Ny4wMzItLjE0OC4wMzEtLjE1LjAzLS4xNTEuMDMtLjE1My4wMjktLjE1NC4wMjctLjE1Ni4wMjctLjE1OC4wMjYtLjE1OS4wMjUtLjE2MS4wMjQtLjE2Mi4wMjMtLjE2My4wMjItLjE2NS4wMjEtLjE2Ni4wMi0uMTY3LjAxOS0uMTY5LjAxOC0uMTY5LjAxNy0uMTcxLjAxNi0uMTczLjAxNS0uMTczLjAxNC0uMTc1LjAxMy0uMTc1LjAxMi0uMTc3LjAxMS0uMTc4LjAxLS4xNzkuMDA4LS4xNzkuMDA4LS4xODEuMDA2LS4xODIuMDA1LS4xODIuMDA0LS4xODQuMDAzLS4xODQuMDAyaC0uMzdsLS4xODQtLjAwMi0uMTg0LS4wMDMtLjE4Mi0uMDA0LS4xODItLjAwNS0uMTgxLS4wMDYtLjE3OS0uMDA4LS4xNzktLjAwOC0uMTc4LS4wMS0uMTc2LS4wMTEtLjE3Ni0uMDEyLS4xNzUtLjAxMy0uMTczLS4wMTQtLjE3Mi0uMDE1LS4xNzEtLjAxNi0uMTctLjAxNy0uMTY5LS4wMTgtLjE2Ny0uMDE5LS4xNjYtLjAyLS4xNjUtLjAyMS0uMTYzLS4wMjItLjE2Mi0uMDIzLS4xNjEtLjAyNC0uMTU5LS4wMjUtLjE1Ny0uMDI2LS4xNTYtLjAyNy0uMTU1LS4wMjctLjE1My0uMDI5LS4xNTEtLjAzLS4xNS0uMDMtLjE0OC0uMDMxLS4xNDYtLjAzMi0uMTQ1LS4wMzMtLjE0My0uMDM0LS4xNDEtLjAzNS0uMTQtLjAzNS0uMTM3LS4wMzctLjEzNi0uMDM3LS4xMzQtLjAzOC0uMTMyLS4wMzgtLjEzLS4wNC0uMTI4LS4wNC0uMTI2LS4wNDEtLjEyNC0uMDQyLS4xMjItLjA0Mi0uMTItLjA0NC0uMTE3LS4wNDMtLjExNi0uMDQ1LS4xMTMtLjA0NS0uMTEyLS4wNDYtLjEwOS0uMDQ3LS4xMDYtLjA0Ny0uMTA1LS4wNDgtLjEwMi0uMDQ5LS4xLS4wNDktLjA5Ny0uMDUtLjA5NS0uMDUtLjA5My0uMDUyLS4wOS0uMDUxLS4wODctLjA1Mi0uMDg1LS4wNTMtLjA4My0uMDU0LS4wOC0uMDU0LS4wNzctLjA1NHY0LjEyN3ptMC01LjY1NHYuMDExbC4wMDEuMDIxLjAwMy4wMjEuMDA0LjAyMS4wMDUuMDIyLjAwNi4wMjIuMDA3LjAyMi4wMDkuMDIyLjAxLjAyMi4wMTEuMDIzLjAxMi4wMjMuMDEzLjAyMy4wMTUuMDI0LjAxNi4wMjMuMDE3LjAyNC4wMTguMDI0LjAxOS4wMjQuMDIxLjAyNC4wMjIuMDI0LjAyMy4wMjUuMDI0LjAyNC4wNTIuMDUuMDU2LjA1LjA2MS4wNS4wNjYuMDUxLjA3LjA1MS4wNzUuMDUyLjA3OS4wNTEuMDg0LjA1Mi4wODguMDUyLjA5Mi4wNTIuMDk3LjA1Mi4xMDIuMDUyLjEwNS4wNTIuMTEuMDUxLjExNC4wNTEuMTE5LjA1Mi4xMjMuMDUuMTI3LjA1MS4xMzEuMDUuMTM1LjA0OS4xMzkuMDQ5LjE0NC4wNDguMTQ3LjA0OC4xNTIuMDQ3LjE1NS4wNDYuMTYuMDQ1LjE2My4wNDUuMTY3LjA0NC4xNzEuMDQyLjE3Ni4wNDIuMTc4LjA0LjE4My4wNC4xODcuMDM4LjE5LjAzNy4xOTQuMDM2LjE5Ny4wMzQuMjAyLjAzMy4yMDQuMDMyLjIwOS4wMy4yMTIuMDI4LjIxNi4wMjcuMjE5LjAyNS4yMjIuMDI0LjIyNi4wMjIuMjMuMDIuMjMzLjAxOC4yMzYuMDE2LjI0LjAxNC4yNDMuMDEyLjI0Ni4wMS4yNDkuMDA4LjI1My4wMDYuMjU2LjAwMy4yNTkuMDAxLjI2LS4wMDEuMjU3LS4wMDMuMjU0LS4wMDYuMjUtLjAwOC4yNDctLjAxLjI0NC0uMDEyLjI0MS0uMDE1LjIzNy0uMDE2LjIzMy0uMDE4LjIzMS0uMDIuMjI2LS4wMjIuMjI0LS4wMjQuMjItLjAyNS4yMTYtLjAyNy4yMTItLjAyOS4yMS0uMDMuMjA1LS4wMzIuMjAyLS4wMzMuMTk4LS4wMzUuMTk0LS4wMzYuMTkxLS4wMzcuMTg3LS4wMzkuMTgzLS4wMzkuMTc5LS4wNDEuMTc1LS4wNDIuMTcyLS4wNDMuMTY4LS4wNDQuMTYzLS4wNDUuMTYtLjA0NS4xNTUtLjA0Ny4xNTItLjA0Ny4xNDgtLjA0OC4xNDMtLjA0OC4xMzktLjA1LjEzNi0uMDQ5LjEzMS0uMDUuMTI2LS4wNTEuMTIzLS4wNTEuMTE4LS4wNTEuMTE0LS4wNTIuMTEtLjA1Mi4xMDYtLjA1Mi4xMDEtLjA1Mi4wOTYtLjA1Mi4wOTItLjA1Mi4wODgtLjA1Mi4wODMtLjA1Mi4wNzktLjA1Mi4wNzQtLjA1MS4wNy0uMDUyLjA2NS0uMDUxLjA2LS4wNS4wNTYtLjA1MS4wNTEtLjA0OS4wMjMtLjAyNS4wMjMtLjAyNC4wMjEtLjAyNS4wMi0uMDI0LjAxOS0uMDI0LjAxOC0uMDI0LjAxNy0uMDI0LjAxNS0uMDIzLjAxNC0uMDIzLjAxMy0uMDI0LjAxMi0uMDIyLjAxLS4wMjMuMDEtLjAyMy4wMDgtLjAyMi4wMDYtLjAyMi4wMDYtLjAyMi4wMDQtLjAyMS4wMDQtLjAyMi4wMDEtLjAyMS4wMDEtLjAyMXYtNC4xMzlsLS4wNzcuMDU0LS4wOC4wNTQtLjA4My4wNTQtLjA4NS4wNTItLjA4Ny4wNTMtLjA5LjA1MS0uMDkzLjA1MS0uMDk1LjA1MS0uMDk3LjA1LS4xLjA0OS0uMTAyLjA0OS0uMTA1LjA0OC0uMTA2LjA0Ny0uMTA5LjA0Ny0uMTExLjA0Ni0uMTE0LjA0NS0uMTE1LjA0NC0uMTE4LjA0NC0uMTIuMDQ0LS4xMjIuMDQyLS4xMjQuMDQyLS4xMjYuMDQxLS4xMjguMDQtLjEzLjAzOS0uMTMyLjAzOS0uMTM0LjAzOC0uMTM1LjAzNy0uMTM4LjAzNi0uMTM5LjAzNi0uMTQyLjAzNS0uMTQzLjAzMy0uMTQ0LjAzMy0uMTQ3LjAzMy0uMTQ4LjAzMS0uMTUuMDMtLjE1MS4wMy0uMTUzLjAyOC0uMTU0LjAyOC0uMTU2LjAyNy0uMTU4LjAyNi0uMTU5LjAyNS0uMTYxLjAyNC0uMTYyLjAyMy0uMTYzLjAyMi0uMTY1LjAyMS0uMTY2LjAyLS4xNjcuMDE5LS4xNjkuMDE4LS4xNjkuMDE3LS4xNzEuMDE2LS4xNzMuMDE1LS4xNzMuMDE0LS4xNzUuMDEzLS4xNzUuMDEyLS4xNzcuMDExLS4xNzguMDA5LS4xNzkuMDA5LS4xNzkuMDA3LS4xODEuMDA3LS4xODIuMDA1LS4xODIuMDA0LS4xODQuMDAzLS4xODQuMDAyaC0uMzdsLS4xODQtLjAwMi0uMTg0LS4wMDMtLjE4Mi0uMDA0LS4xODItLjAwNS0uMTgxLS4wMDctLjE3OS0uMDA3LS4xNzktLjAwOS0uMTc4LS4wMDktLjE3Ni0uMDExLS4xNzYtLjAxMi0uMTc1LS4wMTMtLjE3My0uMDE0LS4xNzItLjAxNS0uMTcxLS4wMTYtLjE3LS4wMTctLjE2OS0uMDE4LS4xNjctLjAxOS0uMTY2LS4wMi0uMTY1LS4wMjEtLjE2My0uMDIyLS4xNjItLjAyMy0uMTYxLS4wMjQtLjE1OS0uMDI1LS4xNTctLjAyNi0uMTU2LS4wMjctLjE1NS0uMDI4LS4xNTMtLjAyOC0uMTUxLS4wMy0uMTUtLjAzLS4xNDgtLjAzMS0uMTQ2LS4wMzMtLjE0NS0uMDMzLS4xNDMtLjAzMy0uMTQxLS4wMzUtLjE0LS4wMzYtLjEzNy0uMDM2LS4xMzYtLjAzNy0uMTM0LS4wMzgtLjEzMi0uMDM5LS4xMy0uMDM5LS4xMjgtLjA0LS4xMjYtLjA0MS0uMTI0LS4wNDItLjEyMi0uMDQzLS4xMi0uMDQzLS4xMTctLjA0NC0uMTE2LS4wNDQtLjExMy0uMDQ2LS4xMTItLjA0Ni0uMTA5LS4wNDYtLjEwNi0uMDQ3LS4xMDUtLjA0OC0uMTAyLS4wNDktLjEtLjA0OS0uMDk3LS4wNS0uMDk1LS4wNTEtLjA5My0uMDUxLS4wOS0uMDUxLS4wODctLjA1My0uMDg1LS4wNTItLjA4My0uMDU0LS4wOC0uMDU0LS4wNzctLjA1NHY0LjEzOXptMC01LjY2NnYuMDExbC4wMDEuMDIuMDAzLjAyMi4wMDQuMDIxLjAwNS4wMjIuMDA2LjAyMS4wMDcuMDIyLjAwOS4wMjMuMDEuMDIyLjAxMS4wMjMuMDEyLjAyMy4wMTMuMDIzLjAxNS4wMjMuMDE2LjAyNC4wMTcuMDI0LjAxOC4wMjMuMDE5LjAyNC4wMjEuMDI1LjAyMi4wMjQuMDIzLjAyNC4wMjQuMDI1LjA1Mi4wNS4wNTYuMDUuMDYxLjA1LjA2Ni4wNTEuMDcuMDUxLjA3NS4wNTIuMDc5LjA1MS4wODQuMDUyLjA4OC4wNTIuMDkyLjA1Mi4wOTcuMDUyLjEwMi4wNTIuMTA1LjA1MS4xMS4wNTIuMTE0LjA1MS4xMTkuMDUxLjEyMy4wNTEuMTI3LjA1LjEzMS4wNS4xMzUuMDUuMTM5LjA0OS4xNDQuMDQ4LjE0Ny4wNDguMTUyLjA0Ny4xNTUuMDQ2LjE2LjA0NS4xNjMuMDQ1LjE2Ny4wNDMuMTcxLjA0My4xNzYuMDQyLjE3OC4wNC4xODMuMDQuMTg3LjAzOC4xOS4wMzcuMTk0LjAzNi4xOTcuMDM0LjIwMi4wMzMuMjA0LjAzMi4yMDkuMDMuMjEyLjAyOC4yMTYuMDI3LjIxOS4wMjUuMjIyLjAyNC4yMjYuMDIxLjIzLjAyLjIzMy4wMTguMjM2LjAxNy4yNC4wMTQuMjQzLjAxMi4yNDYuMDEuMjQ5LjAwOC4yNTMuMDA2LjI1Ni4wMDMuMjU5LjAwMS4yNi0uMDAxLjI1Ny0uMDAzLjI1NC0uMDA2LjI1LS4wMDguMjQ3LS4wMS4yNDQtLjAxMy4yNDEtLjAxNC4yMzctLjAxNi4yMzMtLjAxOC4yMzEtLjAyLjIyNi0uMDIyLjIyNC0uMDI0LjIyLS4wMjUuMjE2LS4wMjcuMjEyLS4wMjkuMjEtLjAzLjIwNS0uMDMyLjIwMi0uMDMzLjE5OC0uMDM1LjE5NC0uMDM2LjE5MS0uMDM3LjE4Ny0uMDM5LjE4My0uMDM5LjE3OS0uMDQxLjE3NS0uMDQyLjE3Mi0uMDQzLjE2OC0uMDQ0LjE2My0uMDQ1LjE2LS4wNDUuMTU1LS4wNDcuMTUyLS4wNDcuMTQ4LS4wNDguMTQzLS4wNDkuMTM5LS4wNDkuMTM2LS4wNDkuMTMxLS4wNTEuMTI2LS4wNS4xMjMtLjA1MS4xMTgtLjA1Mi4xMTQtLjA1MS4xMS0uMDUyLjEwNi0uMDUyLjEwMS0uMDUyLjA5Ni0uMDUyLjA5Mi0uMDUyLjA4OC0uMDUyLjA4My0uMDUyLjA3OS0uMDUyLjA3NC0uMDUyLjA3LS4wNTEuMDY1LS4wNTEuMDYtLjA1MS4wNTYtLjA1LjA1MS0uMDQ5LjAyMy0uMDI1LjAyMy0uMDI1LjAyMS0uMDI0LjAyLS4wMjQuMDE5LS4wMjQuMDE4LS4wMjQuMDE3LS4wMjQuMDE1LS4wMjMuMDE0LS4wMjQuMDEzLS4wMjMuMDEyLS4wMjMuMDEtLjAyMi4wMS0uMDIzLjAwOC0uMDIyLjAwNi0uMDIyLjAwNi0uMDIyLjAwNC0uMDIyLjAwNC0uMDIxLjAwMS0uMDIxLjAwMS0uMDIxdi00LjE1M2wtLjA3Ny4wNTQtLjA4LjA1NC0uMDgzLjA1My0uMDg1LjA1My0uMDg3LjA1My0uMDkuMDUxLS4wOTMuMDUxLS4wOTUuMDUxLS4wOTcuMDUtLjEuMDQ5LS4xMDIuMDQ4LS4xMDUuMDQ4LS4xMDYuMDQ4LS4xMDkuMDQ2LS4xMTEuMDQ2LS4xMTQuMDQ2LS4xMTUuMDQ0LS4xMTguMDQ0LS4xMi4wNDMtLjEyMi4wNDMtLjEyNC4wNDItLjEyNi4wNDEtLjEyOC4wNC0uMTMuMDM5LS4xMzIuMDM5LS4xMzQuMDM4LS4xMzUuMDM3LS4xMzguMDM2LS4xMzkuMDM2LS4xNDIuMDM0LS4xNDMuMDM0LS4xNDQuMDMzLS4xNDcuMDMyLS4xNDguMDMyLS4xNS4wMy0uMTUxLjAzLS4xNTMuMDI4LS4xNTQuMDI4LS4xNTYuMDI3LS4xNTguMDI2LS4xNTkuMDI0LS4xNjEuMDI0LS4xNjIuMDIzLS4xNjMuMDIzLS4xNjUuMDIxLS4xNjYuMDItLjE2Ny4wMTktLjE2OS4wMTgtLjE2OS4wMTctLjE3MS4wMTYtLjE3My4wMTUtLjE3My4wMTQtLjE3NS4wMTMtLjE3NS4wMTItLjE3Ny4wMS0uMTc4LjAxLS4xNzkuMDA5LS4xNzkuMDA3LS4xODEuMDA2LS4xODIuMDA2LS4xODIuMDA0LS4xODQuMDAzLS4xODQuMDAxLS4xODUuMDAxLS4xODUtLjAwMS0uMTg0LS4wMDEtLjE4NC0uMDAzLS4xODItLjAwNC0uMTgyLS4wMDYtLjE4MS0uMDA2LS4xNzktLjAwNy0uMTc5LS4wMDktLjE3OC0uMDEtLjE3Ni0uMDEtLjE3Ni0uMDEyLS4xNzUtLjAxMy0uMTczLS4wMTQtLjE3Mi0uMDE1LS4xNzEtLjAxNi0uMTctLjAxNy0uMTY5LS4wMTgtLjE2Ny0uMDE5LS4xNjYtLjAyLS4xNjUtLjAyMS0uMTYzLS4wMjMtLjE2Mi0uMDIzLS4xNjEtLjAyNC0uMTU5LS4wMjQtLjE1Ny0uMDI2LS4xNTYtLjAyNy0uMTU1LS4wMjgtLjE1My0uMDI4LS4xNTEtLjAzLS4xNS0uMDMtLjE0OC0uMDMyLS4xNDYtLjAzMi0uMTQ1LS4wMzMtLjE0My0uMDM0LS4xNDEtLjAzNC0uMTQtLjAzNi0uMTM3LS4wMzYtLjEzNi0uMDM3LS4xMzQtLjAzOC0uMTMyLS4wMzktLjEzLS4wMzktLjEyOC0uMDQxLS4xMjYtLjA0MS0uMTI0LS4wNDEtLjEyMi0uMDQzLS4xMi0uMDQzLS4xMTctLjA0NC0uMTE2LS4wNDQtLjExMy0uMDQ2LS4xMTItLjA0Ni0uMTA5LS4wNDYtLjEwNi0uMDQ4LS4xMDUtLjA0OC0uMTAyLS4wNDgtLjEtLjA1LS4wOTctLjA0OS0uMDk1LS4wNTEtLjA5My0uMDUxLS4wOS0uMDUyLS4wODctLjA1Mi0uMDg1LS4wNTMtLjA4My0uMDUzLS4wOC0uMDU0LS4wNzctLjA1NHY0LjE1M3ptOC43NC04LjE3OWwtLjI1Ny4wMDQtLjI1NC4wMDUtLjI1LjAwOC0uMjQ3LjAxMS0uMjQ0LjAxMi0uMjQxLjAxNC0uMjM3LjAxNi0uMjMzLjAxOC0uMjMxLjAyMS0uMjI2LjAyMi0uMjI0LjAyMy0uMjIuMDI2LS4yMTYuMDI3LS4yMTIuMDI4LS4yMS4wMzEtLjIwNS4wMzItLjIwMi4wMzMtLjE5OC4wMzQtLjE5NC4wMzYtLjE5MS4wMzgtLjE4Ny4wMzgtLjE4My4wNC0uMTc5LjA0MS0uMTc1LjA0Mi0uMTcyLjA0My0uMTY4LjA0My0uMTYzLjA0NS0uMTYuMDQ2LS4xNTUuMDQ2LS4xNTIuMDQ4LS4xNDguMDQ4LS4xNDMuMDQ4LS4xMzkuMDQ5LS4xMzYuMDUtLjEzMS4wNS0uMTI2LjA1MS0uMTIzLjA1MS0uMTE4LjA1MS0uMTE0LjA1Mi0uMTEuMDUyLS4xMDYuMDUyLS4xMDEuMDUyLS4wOTYuMDUyLS4wOTIuMDUyLS4wODguMDUyLS4wODMuMDUyLS4wNzkuMDUyLS4wNzQuMDUxLS4wNy4wNTItLjA2NS4wNTEtLjA2LjA1LS4wNTYuMDUtLjA1MS4wNS0uMDIzLjAyNS0uMDIzLjAyNC0uMDIxLjAyNC0uMDIuMDI1LS4wMTkuMDI0LS4wMTguMDI0LS4wMTcuMDIzLS4wMTUuMDI0LS4wMTQuMDIzLS4wMTMuMDIzLS4wMTIuMDIzLS4wMS4wMjMtLjAxLjAyMi0uMDA4LjAyMi0uMDA2LjAyMy0uMDA2LjAyMS0uMDA0LjAyMi0uMDA0LjAyMS0uMDAxLjAyMS0uMDAxLjAyMS4wMDEuMDIxLjAwMS4wMjEuMDA0LjAyMS4wMDQuMDIyLjAwNi4wMjEuMDA2LjAyMy4wMDguMDIyLjAxLjAyMi4wMS4wMjMuMDEyLjAyMy4wMTMuMDIzLjAxNC4wMjMuMDE1LjAyNC4wMTcuMDIzLjAxOC4wMjQuMDE5LjAyNC4wMi4wMjUuMDIxLjAyNC4wMjMuMDI0LjAyMy4wMjUuMDUxLjA1LjA1Ni4wNS4wNi4wNS4wNjUuMDUxLjA3LjA1Mi4wNzQuMDUxLjA3OS4wNTIuMDgzLjA1Mi4wODguMDUyLjA5Mi4wNTIuMDk2LjA1Mi4xMDEuMDUyLjEwNi4wNTIuMTEuMDUyLjExNC4wNTIuMTE4LjA1MS4xMjMuMDUxLjEyNi4wNTEuMTMxLjA1LjEzNi4wNS4xMzkuMDQ5LjE0My4wNDguMTQ4LjA0OC4xNTIuMDQ4LjE1NS4wNDYuMTYuMDQ2LjE2My4wNDUuMTY4LjA0My4xNzIuMDQzLjE3NS4wNDIuMTc5LjA0MS4xODMuMDQuMTg3LjAzOC4xOTEuMDM4LjE5NC4wMzYuMTk4LjAzNC4yMDIuMDMzLjIwNS4wMzIuMjEuMDMxLjIxMi4wMjguMjE2LjAyNy4yMi4wMjYuMjI0LjAyMy4yMjYuMDIyLjIzMS4wMjEuMjMzLjAxOC4yMzcuMDE2LjI0MS4wMTQuMjQ0LjAxMi4yNDcuMDExLjI1LjAwOC4yNTQuMDA1LjI1Ny4wMDQuMjYuMDAxLjI2LS4wMDEuMjU3LS4wMDQuMjU0LS4wMDUuMjUtLjAwOC4yNDctLjAxMS4yNDQtLjAxMi4yNDEtLjAxNC4yMzctLjAxNi4yMzMtLjAxOC4yMzEtLjAyMS4yMjYtLjAyMi4yMjQtLjAyMy4yMi0uMDI2LjIxNi0uMDI3LjIxMi0uMDI4LjIxLS4wMzEuMjA1LS4wMzIuMjAyLS4wMzMuMTk4LS4wMzQuMTk0LS4wMzYuMTkxLS4wMzguMTg3LS4wMzguMTgzLS4wNC4xNzktLjA0MS4xNzUtLjA0Mi4xNzItLjA0My4xNjgtLjA0My4xNjMtLjA0NS4xNi0uMDQ2LjE1NS0uMDQ2LjE1Mi0uMDQ4LjE0OC0uMDQ4LjE0My0uMDQ4LjEzOS0uMDQ5LjEzNi0uMDUuMTMxLS4wNS4xMjYtLjA1MS4xMjMtLjA1MS4xMTgtLjA1MS4xMTQtLjA1Mi4xMS0uMDUyLjEwNi0uMDUyLjEwMS0uMDUyLjA5Ni0uMDUyLjA5Mi0uMDUyLjA4OC0uMDUyLjA4My0uMDUyLjA3OS0uMDUyLjA3NC0uMDUxLjA3LS4wNTIuMDY1LS4wNTEuMDYtLjA1LjA1Ni0uMDUuMDUxLS4wNS4wMjMtLjAyNS4wMjMtLjAyNC4wMjEtLjAyNC4wMi0uMDI1LjAxOS0uMDI0LjAxOC0uMDI0LjAxNy0uMDIzLjAxNS0uMDI0LjAxNC0uMDIzLjAxMy0uMDIzLjAxMi0uMDIzLjAxLS4wMjMuMDEtLjAyMi4wMDgtLjAyMi4wMDYtLjAyMy4wMDYtLjAyMS4wMDQtLjAyMi4wMDQtLjAyMS4wMDEtLjAyMS4wMDEtLjAyMS0uMDAxLS4wMjEtLjAwMS0uMDIxLS4wMDQtLjAyMS0uMDA0LS4wMjItLjAwNi0uMDIxLS4wMDYtLjAyMy0uMDA4LS4wMjItLjAxLS4wMjItLjAxLS4wMjMtLjAxMi0uMDIzLS4wMTMtLjAyMy0uMDE0LS4wMjMtLjAxNS0uMDI0LS4wMTctLjAyMy0uMDE4LS4wMjQtLjAxOS0uMDI0LS4wMi0uMDI1LS4wMjEtLjAyNC0uMDIzLS4wMjQtLjAyMy0uMDI1LS4wNTEtLjA1LS4wNTYtLjA1LS4wNi0uMDUtLjA2NS0uMDUxLS4wNy0uMDUyLS4wNzQtLjA1MS0uMDc5LS4wNTItLjA4My0uMDUyLS4wODgtLjA1Mi0uMDkyLS4wNTItLjA5Ni0uMDUyLS4xMDEtLjA1Mi0uMTA2LS4wNTItLjExLS4wNTItLjExNC0uMDUyLS4xMTgtLjA1MS0uMTIzLS4wNTEtLjEyNi0uMDUxLS4xMzEtLjA1LS4xMzYtLjA1LS4xMzktLjA0OS0uMTQzLS4wNDgtLjE0OC0uMDQ4LS4xNTItLjA0OC0uMTU1LS4wNDYtLjE2LS4wNDYtLjE2My0uMDQ1LS4xNjgtLjA0My0uMTcyLS4wNDMtLjE3NS0uMDQyLS4xNzktLjA0MS0uMTgzLS4wNC0uMTg3LS4wMzgtLjE5MS0uMDM4LS4xOTQtLjAzNi0uMTk4LS4wMzQtLjIwMi0uMDMzLS4yMDUtLjAzMi0uMjEtLjAzMS0uMjEyLS4wMjgtLjIxNi0uMDI3LS4yMi0uMDI2LS4yMjQtLjAyMy0uMjI2LS4wMjItLjIzMS0uMDIxLS4yMzMtLjAxOC0uMjM3LS4wMTYtLjI0MS0uMDE0LS4yNDQtLjAxMi0uMjQ3LS4wMTEtLjI1LS4wMDgtLjI1NC0uMDA1LS4yNTctLjAwNC0uMjYtLjAwMS0uMjYuMDAxeiIgdHJhbnNmb3JtPSJzY2FsZSguNSkiPjwvcGF0aD48L3N5bWJvbD48L2RlZnM+PGRlZnM+PHN5bWJvbCBoZWlnaHQ9IjI0IiB3aWR0aD0iMjQiIGlkPSJjbG9jayI+PHBhdGggZD0iTTEyIDJjNS41MTQgMCAxMCA0LjQ4NiAxMCAxMHMtNC40ODYgMTAtMTAgMTAtMTAtNC40ODYtMTAtMTAgNC40ODYtMTAgMTAtMTB6bTAtMmMtNi42MjcgMC0xMiA1LjM3My0xMiAxMnM1LjM3MyAxMiAxMiAxMiAxMi01LjM3MyAxMi0xMi01LjM3My0xMi0xMi0xMnptNS44NDggMTIuNDU5Yy4yMDIuMDM4LjIwMi4zMzMuMDAxLjM3Mi0xLjkwNy4zNjEtNi4wNDUgMS4xMTEtNi41NDcgMS4xMTEtLjcxOSAwLTEuMzAxLS41ODItMS4zMDEtMS4zMDEgMC0uNTEyLjc3LTUuNDQ3IDEuMTI1LTcuNDQ1LjAzNC0uMTkyLjMxMi0uMTgxLjM0My4wMTRsLjk4NSA2LjIzOCA1LjM5NCAxLjAxMXoiIHRyYW5zZm9ybT0ic2NhbGUoLjUpIj48L3BhdGg+PC9zeW1ib2w+PC9kZWZzPjxkZWZzPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjEyIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcmVmWT0iNSIgcmVmWD0iNy45IiBpZD0iYXJyb3doZWFkIj48cGF0aCBkPSJNIDAgMCBMIDEwIDUgTCAwIDEwIHoiPjwvcGF0aD48L21hcmtlcj48L2RlZnM+PGRlZnM+PG1hcmtlciByZWZZPSI0LjUiIHJlZlg9IjQiIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSI4IiBtYXJrZXJXaWR0aD0iMTUiIGlkPSJjcm9zc2hlYWQiPjxwYXRoIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwLCAwOyIgZD0iTSAxLDIgTCA2LDcgTSA2LDIgTCAxLDciIHN0cm9rZS13aWR0aD0iMXB0IiBzdHJva2U9IiMwMDAwMDAiIGZpbGw9Im5vbmUiPjwvcGF0aD48L21hcmtlcj48L2RlZnM+PGRlZnM+PG1hcmtlciBvcmllbnQ9ImF1dG8iIG1hcmtlckhlaWdodD0iMjgiIG1hcmtlcldpZHRoPSIyMCIgcmVmWT0iNyIgcmVmWD0iMTUuNSIgaWQ9ImZpbGxlZC1oZWFkIj48cGF0aCBkPSJNIDE4LDcgTDksMTMgTDE0LDcgTDksMSBaIj48L3BhdGg+PC9tYXJrZXI+PC9kZWZzPjxkZWZzPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjQwIiBtYXJrZXJXaWR0aD0iNjAiIHJlZlk9IjE1IiByZWZYPSIxNSIgaWQ9InNlcXVlbmNlbnVtYmVyIj48Y2lyY2xlIHI9IjYiIGN5PSIxNSIgY3g9IjE1Ij48L2NpcmNsZT48L21hcmtlcj48L2RlZnM+PGc+PGxpbmUgY2xhc3M9Imxvb3BMaW5lIiB5Mj0iNzUiIHgyPSIxMDUwIiB5MT0iNzUiIHgxPSI2NCI+PC9saW5lPjxsaW5lIGNsYXNzPSJsb29wTGluZSIgeTI9IjUwOCIgeDI9IjEwNTAiIHkxPSI3NSIgeDE9IjEwNTAiPjwvbGluZT48bGluZSBjbGFzcz0ibG9vcExpbmUiIHkyPSI1MDgiIHgyPSIxMDUwIiB5MT0iNTA4IiB4MT0iNjQiPjwvbGluZT48bGluZSBjbGFzcz0ibG9vcExpbmUiIHkyPSI1MDgiIHgyPSI2NCIgeTE9Ijc1IiB4MT0iNjQiPjwvbGluZT48cG9seWdvbiBjbGFzcz0ibGFiZWxCb3giIHBvaW50cz0iNjQsNzUgMTE0LDc1IDExNCw4OCAxMDUuNiw5NSA2NCw5NSI+PC9wb2x5Z29uPjx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA0MDA7IiBjbGFzcz0ibGFiZWxUZXh0IiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iODgiIHg9Ijg5Ij5sb29wPC90ZXh0Pjx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA0MDA7IiBjbGFzcz0ibG9vcFRleHQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjkzIiB4PSI1ODIiPjx0c3BhbiB4PSI1ODIiPltVbnRpbCBzdGVwIGJ1ZGdldCBvciBzdG9wXTwvdHNwYW4+PC90ZXh0PjwvZz48dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogNDAwOyIgZHk9IjFlbSIgY2xhc3M9Im1lc3NhZ2VUZXh0IiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iMTI1IiB4PSIxOTIiPkNvbGxlY3Qgcm9sbG91dDwvdGV4dD48bGluZSBzdHlsZT0iZmlsbDogbm9uZTsiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIGNsYXNzPSJtZXNzYWdlTGluZTAiIHkyPSIxNTQiIHgyPSIzMDciIHkxPSIxNTQiIHgxPSI3NiI+PC9saW5lPjx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA0MDA7IiBkeT0iMWVtIiBjbGFzcz0ibWVzc2FnZVRleHQiIGFsaWdubWVudC1iYXNlbGluZT0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB5PSIxNjkiIHg9IjE5NSI+T2JzZXJ2YXRpb25zIGFuZCByZXdhcmRzPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAzLCAzOyBmaWxsOiBub25lOyIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgY2xhc3M9Im1lc3NhZ2VMaW5lMSIgeTI9IjE5OCIgeDI9Ijc5IiB5MT0iMTk4IiB4MT0iMzEwIj48L2xpbmU+PHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGR5PSIxZW0iIGNsYXNzPSJtZXNzYWdlVGV4dCIgYWxpZ25tZW50LWJhc2VsaW5lPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjIxMyIgeD0iMjkyIj5PcHRpbWl6ZSBQUE8gYmF0Y2g8L3RleHQ+PGxpbmUgc3R5bGU9ImZpbGw6IG5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBjbGFzcz0ibWVzc2FnZUxpbmUwIiB5Mj0iMjQ0IiB4Mj0iNTA3IiB5MT0iMjQ0IiB4MT0iNzYiPjwvbGluZT48dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogNDAwOyIgZHk9IjFlbSIgY2xhc3M9Im1lc3NhZ2VUZXh0IiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iMjU5IiB4PSIzOTIiPkV2YWx1YXRlIGZpeGVkIHNlZWRzIHdoZW4gZHVlPC90ZXh0PjxsaW5lIHN0eWxlPSJmaWxsOiBub25lOyIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgY2xhc3M9Im1lc3NhZ2VMaW5lMCIgeTI9IjI4OCIgeDI9IjcwNyIgeTE9IjI4OCIgeDE9Ijc2Ij48L2xpbmU+PHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGR5PSIxZW0iIGNsYXNzPSJtZXNzYWdlVGV4dCIgYWxpZ25tZW50LWJhc2VsaW5lPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjMwMyIgeD0iMzk1Ij5NZXRyaWNzIGFuZCByYW5rPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAzLCAzOyBmaWxsOiBub25lOyIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgY2xhc3M9Im1lc3NhZ2VMaW5lMSIgeTI9IjMzMiIgeDI9Ijc5IiB5MT0iMzMyIiB4MT0iNzEwIj48L2xpbmU+PHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDQwMDsiIGR5PSIxZW0iIGNsYXNzPSJtZXNzYWdlVGV4dCIgYWxpZ25tZW50LWJhc2VsaW5lPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjM0NyIgeD0iNDkyIj5TdGFnZSBmdWxsIGdlbmVyYXRpb248L3RleHQ+PGxpbmUgc3R5bGU9ImZpbGw6IG5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBjbGFzcz0ibWVzc2FnZUxpbmUwIiB5Mj0iMzc4IiB4Mj0iOTA3IiB5MT0iMzc4IiB4MT0iNzYiPjwvbGluZT48dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogNDAwOyIgZHk9IjFlbSIgY2xhc3M9Im1lc3NhZ2VUZXh0IiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iMzkzIiB4PSI5MTIiPlJlbmFtZSB0aGVuIGF0b21pY2FsbHkgcmVwbGFjZSBjYXRhbG9nPC90ZXh0PjxwYXRoIHN0eWxlPSJmaWxsOiBub25lOyIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgY2xhc3M9Im1lc3NhZ2VMaW5lMCIgZD0iTSA5MTIsNDI0IEMgOTcyLDQxNCA5NzIsNDU0IDkxMiw0NDQiPjwvcGF0aD48dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogNDAwOyIgZHk9IjFlbSIgY2xhc3M9Im1lc3NhZ2VUZXh0IiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iNDY5IiB4PSI0OTUiPkNvbW1pdHRlZCBsYXRlc3QgYW5kIGJlc3Q8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDMsIDM7IGZpbGw6IG5vbmU7IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIiBjbGFzcz0ibWVzc2FnZUxpbmUxIiB5Mj0iNDk4IiB4Mj0iNzkiIHkxPSI0OTgiIHgxPSI5MTAiPjwvbGluZT48L3N2Zz4="><figcaption>Rendered diagram · expand the editable Mermaid source below.</figcaption><details><summary>Diagram source</summary><pre>sequenceDiagram
+    participant T as Trainer
+    participant E as Environment
+    participant A as PPOAgent
+    participant V as Validator
+    participant S as Store
+    loop Until step budget or stop
+        T-&gt;&gt;E: Collect rollout
+        E--&gt;&gt;T: Observations and rewards
+        T-&gt;&gt;A: Optimize PPO batch
+        T-&gt;&gt;V: Evaluate fixed seeds when due
+        V--&gt;&gt;T: Metrics and rank
+        T-&gt;&gt;S: Stage full generation
+        S-&gt;&gt;S: Rename then atomically replace catalog
+        S--&gt;&gt;T: Committed latest and best
+    end
+</pre></details></figure>
+<h2>Generation state machine</h2>
+<figure class="uml"><img alt="UML state machine of generation publication" src="data:image/svg+xml;base64,PHN2ZyBhcmlhLXJvbGVkZXNjcmlwdGlvbj0ic3RhdGVEaWFncmFtIiByb2xlPSJncmFwaGljcy1kb2N1bWVudCBkb2N1bWVudCIgdmlld0JveD0iMCAwIDQ3OC44MTY0MDYyNSA1NTUiIHN0eWxlPSJtYXgtd2lkdGg6IDQ3OC44MTY0MDYyNXB4OyIgY2xhc3M9InN0YXRlZGlhZ3JhbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTAwJSIgaWQ9InVtbDIiPjxzdHlsZT4jdW1sMntmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MTZweDtmaWxsOiMxMzJiNDA7fSN1bWwyIC5lcnJvci1pY29ue2ZpbGw6aHNsKDM4LjgyMzUyOTQxMTgsIDEwMCUsIDEwMCUpO30jdW1sMiAuZXJyb3ItdGV4dHtmaWxsOiMwMDAwMDA7c3Ryb2tlOiMwMDAwMDA7fSN1bWwyIC5lZGdlLXRoaWNrbmVzcy1ub3JtYWx7c3Ryb2tlLXdpZHRoOjJweDt9I3VtbDIgLmVkZ2UtdGhpY2tuZXNzLXRoaWNre3N0cm9rZS13aWR0aDozLjVweDt9I3VtbDIgLmVkZ2UtcGF0dGVybi1zb2xpZHtzdHJva2UtZGFzaGFycmF5OjA7fSN1bWwyIC5lZGdlLXBhdHRlcm4tZGFzaGVke3N0cm9rZS1kYXNoYXJyYXk6Mzt9I3VtbDIgLmVkZ2UtcGF0dGVybi1kb3R0ZWR7c3Ryb2tlLWRhc2hhcnJheToyO30jdW1sMiAubWFya2Vye2ZpbGw6IzQ2NjM4MztzdHJva2U6IzQ2NjM4Mzt9I3VtbDIgLm1hcmtlci5jcm9zc3tzdHJva2U6IzQ2NjM4Mzt9I3VtbDIgc3Zne2ZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNnB4O30jdW1sMiBkZWZzICNzdGF0ZWRpYWdyYW0tYmFyYkVuZHtmaWxsOiM0NjYzODM7c3Ryb2tlOiM0NjYzODM7fSN1bWwyIGcuc3RhdGVHcm91cCB0ZXh0e2ZpbGw6IzMxNmJkMztzdHJva2U6bm9uZTtmb250LXNpemU6MTBweDt9I3VtbDIgZy5zdGF0ZUdyb3VwIHRleHR7ZmlsbDojMTMyYjQwO3N0cm9rZTpub25lO2ZvbnQtc2l6ZToxMHB4O30jdW1sMiBnLnN0YXRlR3JvdXAgLnN0YXRlLXRpdGxle2ZvbnQtd2VpZ2h0OmJvbGRlcjtmaWxsOiMxMzJiNDA7fSN1bWwyIGcuc3RhdGVHcm91cCByZWN0e2ZpbGw6I2VlZjRmZjtzdHJva2U6IzMxNmJkMzt9I3VtbDIgZy5zdGF0ZUdyb3VwIGxpbmV7c3Ryb2tlOiM0NjYzODM7c3Ryb2tlLXdpZHRoOjE7fSN1bWwyIC50cmFuc2l0aW9ue3N0cm9rZTojNDY2MzgzO3N0cm9rZS13aWR0aDoxO2ZpbGw6bm9uZTt9I3VtbDIgLnN0YXRlR3JvdXAgLmNvbXBvc2l0e2ZpbGw6I2Y0ZjRmNDtib3JkZXItYm90dG9tOjFweDt9I3VtbDIgLnN0YXRlR3JvdXAgLmFsdC1jb21wb3NpdHtmaWxsOiNlMGUwZTA7Ym9yZGVyLWJvdHRvbToxcHg7fSN1bWwyIC5zdGF0ZS1ub3Rle3N0cm9rZTpoc2woNTIuNjgyOTI2ODI5MywgNjAlLCA3My45MjE1Njg2Mjc1JSk7ZmlsbDojZmZmNWFkO30jdW1sMiAuc3RhdGUtbm90ZSB0ZXh0e2ZpbGw6IzMzMztzdHJva2U6bm9uZTtmb250LXNpemU6MTBweDt9I3VtbDIgLnN0YXRlTGFiZWwgLmJveHtzdHJva2U6bm9uZTtzdHJva2Utd2lkdGg6MDtmaWxsOiNlZWY0ZmY7b3BhY2l0eTowLjU7fSN1bWwyIC5lZGdlTGFiZWwgLmxhYmVsIHJlY3R7ZmlsbDojZWVmNGZmO29wYWNpdHk6MC41O30jdW1sMiAuZWRnZUxhYmVsIC5sYWJlbCB0ZXh0e2ZpbGw6IzEzMmI0MDt9I3VtbDIgLmxhYmVsIGRpdiAuZWRnZUxhYmVse2NvbG9yOiMxMzJiNDA7fSN1bWwyIC5zdGF0ZUxhYmVsIHRleHR7ZmlsbDojMTMyYjQwO2ZvbnQtc2l6ZToxMHB4O2ZvbnQtd2VpZ2h0OmJvbGQ7fSN1bWwyIC5ub2RlIGNpcmNsZS5zdGF0ZS1zdGFydHtmaWxsOiM0NjYzODM7c3Ryb2tlOiM0NjYzODM7fSN1bWwyIC5ub2RlIC5mb3JrLWpvaW57ZmlsbDojNDY2MzgzO3N0cm9rZTojNDY2MzgzO30jdW1sMiAubm9kZSBjaXJjbGUuc3RhdGUtZW5ke2ZpbGw6IzMxNmJkMztzdHJva2U6I2Y0ZjRmNDtzdHJva2Utd2lkdGg6MS41O30jdW1sMiAuZW5kLXN0YXRlLWlubmVye2ZpbGw6I2Y0ZjRmNDtzdHJva2Utd2lkdGg6MS41O30jdW1sMiAubm9kZSByZWN0e2ZpbGw6I2VlZjRmZjtzdHJva2U6IzMxNmJkMztzdHJva2Utd2lkdGg6MXB4O30jdW1sMiAubm9kZSBwb2x5Z29ue2ZpbGw6I2VlZjRmZjtzdHJva2U6IzMxNmJkMztzdHJva2Utd2lkdGg6MXB4O30jdW1sMiAjc3RhdGVkaWFncmFtLWJhcmJFbmR7ZmlsbDojNDY2MzgzO30jdW1sMiAuc3RhdGVkaWFncmFtLWNsdXN0ZXIgcmVjdHtmaWxsOiNlZWY0ZmY7c3Ryb2tlOiMzMTZiZDM7c3Ryb2tlLXdpZHRoOjFweDt9I3VtbDIgLmNsdXN0ZXItbGFiZWwsI3VtbDIgLm5vZGVMYWJlbHtjb2xvcjojMTMyYjQwO30jdW1sMiAuc3RhdGVkaWFncmFtLWNsdXN0ZXIgcmVjdC5vdXRlcntyeDo1cHg7cnk6NXB4O30jdW1sMiAuc3RhdGVkaWFncmFtLXN0YXRlIC5kaXZpZGVye3N0cm9rZTojMzE2YmQzO30jdW1sMiAuc3RhdGVkaWFncmFtLXN0YXRlIC50aXRsZS1zdGF0ZXtyeDo1cHg7cnk6NXB4O30jdW1sMiAuc3RhdGVkaWFncmFtLWNsdXN0ZXIuc3RhdGVkaWFncmFtLWNsdXN0ZXIgLmlubmVye2ZpbGw6I2Y0ZjRmNDt9I3VtbDIgLnN0YXRlZGlhZ3JhbS1jbHVzdGVyLnN0YXRlZGlhZ3JhbS1jbHVzdGVyLWFsdCAuaW5uZXJ7ZmlsbDpoc2woMzguODIzNTI5NDExOCwgMTAwJSwgMTAwJSk7fSN1bWwyIC5zdGF0ZWRpYWdyYW0tY2x1c3RlciAuaW5uZXJ7cng6MDtyeTowO30jdW1sMiAuc3RhdGVkaWFncmFtLXN0YXRlIHJlY3QuYmFzaWN7cng6NXB4O3J5OjVweDt9I3VtbDIgLnN0YXRlZGlhZ3JhbS1zdGF0ZSByZWN0LmRpdmlkZXJ7c3Ryb2tlLWRhc2hhcnJheToxMCwxMDtmaWxsOmhzbCgzOC44MjM1Mjk0MTE4LCAxMDAlLCAxMDAlKTt9I3VtbDIgLm5vdGUtZWRnZXtzdHJva2UtZGFzaGFycmF5OjU7fSN1bWwyIC5zdGF0ZWRpYWdyYW0tbm90ZSByZWN0e2ZpbGw6I2ZmZjVhZDtzdHJva2U6aHNsKDUyLjY4MjkyNjgyOTMsIDYwJSwgNzMuOTIxNTY4NjI3NSUpO3N0cm9rZS13aWR0aDoxcHg7cng6MDtyeTowO30jdW1sMiAuc3RhdGVkaWFncmFtLW5vdGUgcmVjdHtmaWxsOiNmZmY1YWQ7c3Ryb2tlOmhzbCg1Mi42ODI5MjY4MjkzLCA2MCUsIDczLjkyMTU2ODYyNzUlKTtzdHJva2Utd2lkdGg6MXB4O3J4OjA7cnk6MDt9I3VtbDIgLnN0YXRlZGlhZ3JhbS1ub3RlIHRleHR7ZmlsbDojMzMzO30jdW1sMiAuc3RhdGVkaWFncmFtLW5vdGUgLm5vZGVMYWJlbHtjb2xvcjojMzMzO30jdW1sMiAuc3RhdGVkaWFncmFtIC5lZGdlTGFiZWx7Y29sb3I6cmVkO30jdW1sMiAjZGVwZW5kZW5jeVN0YXJ0LCN1bWwyICNkZXBlbmRlbmN5RW5ke2ZpbGw6IzQ2NjM4MztzdHJva2U6IzQ2NjM4MztzdHJva2Utd2lkdGg6MTt9I3VtbDIgLnN0YXRlZGlhZ3JhbVRpdGxlVGV4dHt0ZXh0LWFuY2hvcjptaWRkbGU7Zm9udC1zaXplOjE4cHg7ZmlsbDojMTMyYjQwO30jdW1sMiA6cm9vdHstLW1lcm1haWQtZm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO308L3N0eWxlPjxnPjxkZWZzPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0ic3Ryb2tlV2lkdGgiIG1hcmtlckhlaWdodD0iMTQiIG1hcmtlcldpZHRoPSIyMCIgcmVmWT0iNyIgcmVmWD0iMTkiIGlkPSJ1bWwyX3N0YXRlZGlhZ3JhbS1iYXJiRW5kIj48cGF0aCBkPSJNIDE5LDcgTDksMTMgTDE0LDcgTDksMSBaIj48L3BhdGg+PC9tYXJrZXI+PC9kZWZzPjxnIGNsYXNzPSJyb290Ij48ZyBjbGFzcz0iY2x1c3RlcnMiPjwvZz48ZyBjbGFzcz0iZWRnZVBhdGhzIj48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDJfc3RhdGVkaWFncmFtLWJhcmJFbmQpIiBzdHlsZT0iZmlsbDpub25lIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIHRyYW5zaXRpb24iIGlkPSJlZGdlMCIgZD0iTTIwOS4xMTcsMjJMMjA5LjExNywyNi4xNjdDMjA5LjExNywzMC4zMzMsMjA5LjExNywzOC42NjcsMjA5LjExNyw0N0MyMDkuMTE3LDU1LjMzMywyMDkuMTE3LDYzLjY2NywyMDkuMTE3LDY3LjgzM0wyMDkuMTE3LDcyIj48L3BhdGg+PHBhdGggbWFya2VyLWVuZD0idXJsKCN1bWwyX3N0YXRlZGlhZ3JhbS1iYXJiRW5kKSIgc3R5bGU9ImZpbGw6bm9uZSIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCB0cmFuc2l0aW9uIiBpZD0iZWRnZTEiIGQ9Ik0yMzEuODcyLDEwNEwyMzcuNzk3LDEwOC4xNjdDMjQzLjcyMywxMTIuMzMzLDI1NS41NzQsMTIwLjY2NywyNjEuNSwxMjlDMjY3LjQyNiwxMzcuMzMzLDI2Ny40MjYsMTQ1LjY2NywyNjcuNDI2LDE0OS44MzNMMjY3LjQyNiwxNTQiPjwvcGF0aD48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDJfc3RhdGVkaWFncmFtLWJhcmJFbmQpIiBzdHlsZT0iZmlsbDpub25lIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIHRyYW5zaXRpb24iIGlkPSJlZGdlMiIgZD0iTTIzNC4wNTYsMTg2TDIyMi40MTEsMTkxLjU4M0MyMTAuNzY2LDE5Ny4xNjcsMTg3LjQ3NywyMDguMzMzLDE3NS44MzIsMjE5LjVDMTY0LjE4OCwyMzAuNjY3LDE2NC4xODgsMjQxLjgzMywxNjQuMTg4LDI0Ny40MTdMMTY0LjE4OCwyNTMiPjwvcGF0aD48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDJfc3RhdGVkaWFncmFtLWJhcmJFbmQpIiBzdHlsZT0iZmlsbDpub25lIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIHRyYW5zaXRpb24iIGlkPSJlZGdlMyIgZD0iTTI4NS40MTksMTg2TDI5MS42OTksMTkxLjU4M0MyOTcuOTc4LDE5Ny4xNjcsMzEwLjUzNiwyMDguMzMzLDMxNi44MTUsMjIyLjE2N0MzMjMuMDk0LDIzNiwzMjMuMDk0LDI1Mi41LDMyMy4wOTQsMjY3LjU4M0MzMjMuMDk0LDI4Mi42NjcsMzIzLjA5NCwyOTYuMzMzLDMxNy40MzYsMzA3LjMzM0MzMTEuNzc5LDMxOC4zMzMsMzAwLjQ2NCwzMjYuNjY3LDI5NC44MDcsMzMwLjgzM0wyODkuMTUsMzM1Ij48L3BhdGg+PHBhdGggbWFya2VyLWVuZD0idXJsKCN1bWwyX3N0YXRlZGlhZ3JhbS1iYXJiRW5kKSIgc3R5bGU9ImZpbGw6bm9uZSIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCB0cmFuc2l0aW9uIiBpZD0iZWRnZTQiIGQ9Ik0xNjQuMTg4LDI4NUwxNjQuMTg4LDI4OS4xNjdDMTY0LjE4OCwyOTMuMzMzLDE2NC4xODgsMzAxLjY2NywxNzUuNjIyLDMxMC4zNzRDMTg3LjA1NiwzMTkuMDgyLDIwOS45MjQsMzI4LjE2NCwyMjEuMzU5LDMzMi43MDVMMjMyLjc5MywzMzcuMjQ2Ij48L3BhdGg+PHBhdGggbWFya2VyLWVuZD0idXJsKCN1bWwyX3N0YXRlZGlhZ3JhbS1iYXJiRW5kKSIgc3R5bGU9ImZpbGw6bm9uZSIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCB0cmFuc2l0aW9uIiBpZD0iZWRnZTUiIGQ9Ik0yMzMuMzksMzY3TDIyMS41MTQsMzcyLjU4M0MyMDkuNjM3LDM3OC4xNjcsMTg1Ljg4MywzODkuMzMzLDE2Ny40MjksNDAwLjVDMTQ4Ljk3NSw0MTEuNjY3LDEzNS44MjEsNDIyLjgzMywxMjkuMjQ0LDQyOC40MTdMMTIyLjY2OCw0MzQiPjwvcGF0aD48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDJfc3RhdGVkaWFncmFtLWJhcmJFbmQpIiBzdHlsZT0iZmlsbDpub25lIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIHRyYW5zaXRpb24iIGlkPSJlZGdlNiIgZD0iTTMwMS40NjEsMzY3TDMxMy4zMzgsMzcyLjU4M0MzMjUuMjE1LDM3OC4xNjcsMzQ4Ljk2OSwzODkuMzMzLDM2MC44NDYsNDAwLjVDMzcyLjcyMyw0MTEuNjY3LDM3Mi43MjMsNDIyLjgzMywzNzIuNzIzLDQyOC40MTdMMzcyLjcyMyw0MzQiPjwvcGF0aD48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDJfc3RhdGVkaWFncmFtLWJhcmJFbmQpIiBzdHlsZT0iZmlsbDpub25lIiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIHRyYW5zaXRpb24iIGlkPSJlZGdlNyIgZD0iTTg1LjYzOCw0MzRMNzkuMjk0LDQyOC40MTdDNzIuOTQ5LDQyMi44MzMsNjAuMjYsNDExLjY2Nyw1My45MTUsMzk3LjgzM0M0Ny41NywzODQsNDcuNTcsMzY3LjUsNDcuNTcsMzUyLjQxN0M0Ny41NywzMzcuMzMzLDQ3LjU3LDMyMy42NjcsNDcuNTcsMzEwQzQ3LjU3LDI5Ni4zMzMsNDcuNTcsMjgyLjY2Nyw0Ny41NywyNjcuNTgzQzQ3LjU3LDI1Mi41LDQ3LjU3LDIzNiw0Ny41NywyMTkuNUM0Ny41NywyMDMsNDcuNTcsMTg2LjUsNDcuNTcsMTcxLjQxN0M0Ny41NywxNTYuMzMzLDQ3LjU3LDE0Mi42NjcsNjcuMzg5LDEzMC44MDNDODcuMjA4LDExOC45NCwxMjYuODQ2LDEwOC44OCwxNDYuNjY1LDEwMy44NUwxNjYuNDg0LDk4LjgyIj48L3BhdGg+PHBhdGggbWFya2VyLWVuZD0idXJsKCN1bWwyX3N0YXRlZGlhZ3JhbS1iYXJiRW5kKSIgc3R5bGU9ImZpbGw6bm9uZSIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCB0cmFuc2l0aW9uIiBpZD0iZWRnZTgiIGQ9Ik0xMDMuODIsNDY2TDEwMy44Miw0NzEuNTgzQzEwMy44Miw0NzcuMTY3LDEwMy44Miw0ODguMzMzLDEwMy44Miw0OTkuNUMxMDMuODIsNTEwLjY2NywxMDMuODIsNTIxLjgzMywxMDMuODIsNTI3LjQxN0wxMDMuODIsNTMzIj48L3BhdGg+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWxzIj48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjAiIHdpZHRoPSIwIiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAwKSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjAiIHdpZHRoPSIwIiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjQuMTg3NSwgMjE5LjUpIiBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTIuMDkzNzUsIC04LjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMTcuMDAwNDc4NzQ0NTA2ODM2IiB3aWR0aD0iMTA0LjA5NzU2NDY5NzI2NTYyIiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+ZXZhbHVhdGlvbiBkdWU8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyMy4wOTM3NSwgMjY5KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM0LjI4OTA2MjUsIC04LjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMTcuMDAwNDc4NzQ0NTA2ODM2IiB3aWR0aD0iNjguNTIxOTE5MjUwNDg4MjgiIHJ5PSIwIiByeD0iMCI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5vdGhlcndpc2U8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMCIgd2lkdGg9IjAiIHJ5PSIwIiByeD0iMCI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj48L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2Mi4xMjg5MDYyNSwgNDAwLjUpIiBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTIuNSwgLTguNSkiIGNsYXNzPSJsYWJlbCI+PHJlY3QgaGVpZ2h0PSIxNy4wMDA0Nzg3NDQ1MDY4MzYiIHdpZHRoPSIxODQuODMzMzI4MjQ3MDcwMyIgcnk9IjAiIHJ4PSIwIj48L3JlY3Q+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPmNvbXBsZXRlIGZpbGVzIGFuZCBjYXRhbG9nPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzIuNzIyNjU2MjUsIDQwMC41KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTk4LjA5Mzc1LCAtOC41KSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjE3LjAwMDQ3ODc0NDUwNjgzNiIgd2lkdGg9IjE5Ni4wMDY0MjM5NTAxOTUzIiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+cHJvY2VzcyBkaWVzIGJlZm9yZSBjb21taXQ8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3LjU3MDMxMjUsIDI2OSkiIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zOS41NzAzMTI1LCAtOC41KSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjE3LjAwMDQ3ODc0NDUwNjgzNiIgd2lkdGg9Ijc5LjA4MDM1Mjc4MzIwMzEyIiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+bW9yZSBzdGVwczwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAzLjgyMDMxMjUsIDQ5OS41KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTk1LjYzMjgxMjUsIC04LjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMTcuMDAwNDc4NzQ0NTA2ODM2IiB3aWR0aD0iMTkxLjA4MzQ5NjA5Mzc1IiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+c3RvcHBlZCBvciBidWRnZXQgcmVhY2hlZDwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJub2RlcyI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA5LjExNzE4NzUsIDE1KSIgZGF0YS1pZD0icm9vdF9zdGFydCIgZGF0YS1ub2RlPSJ0cnVlIiBpZD0ic3RhdGUtcm9vdF9zdGFydC0wIiBjbGFzcz0ibm9kZSBkZWZhdWx0Ij48Y2lyY2xlIGhlaWdodD0iMTQiIHdpZHRoPSIxNCIgcj0iNyIgY2xhc3M9InN0YXRlLXN0YXJ0Ij48L2NpcmNsZT48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA5LjExNzE4NzUsIDg4KSIgZGF0YS1pZD0iQ29sbGVjdGluZyIgZGF0YS1ub2RlPSJ0cnVlIiBpZD0ic3RhdGUtQ29sbGVjdGluZy03IiBjbGFzcz0ibm9kZSAgc3RhdGVkaWFncmFtLXN0YXRlIHVuZGVmaW5lZCI+PHJlY3QgaGVpZ2h0PSIzMiIgd2lkdGg9Ijg1LjI2NTYyNSIgeT0iLTE2IiB4PSItNDIuNjMyODEyNSIgc3R5bGU9IiIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciI+PC9yZWN0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zNS4xMzI4MTI1LCAtOC41KSIgc3R5bGU9IiIgY2xhc3M9ImxhYmVsIj48cmVjdD48L3JlY3Q+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPkNvbGxlY3Rpbmc8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2Ny40MjU3ODEyNSwgMTcwKSIgZGF0YS1pZD0iVXBkYXRpbmciIGRhdGEtbm9kZT0idHJ1ZSIgaWQ9InN0YXRlLVVwZGF0aW5nLTMiIGNsYXNzPSJub2RlICBzdGF0ZWRpYWdyYW0tc3RhdGUgdW5kZWZpbmVkIj48cmVjdCBoZWlnaHQ9IjMyIiB3aWR0aD0iNzkuMDQ2ODc1IiB5PSItMTYiIHg9Ii0zOS41MjM0Mzc1IiBzdHlsZT0iIiBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIj48L3JlY3Q+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTMyLjAyMzQzNzUsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+VXBkYXRpbmc8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2NC4xODc1LCAyNjkpIiBkYXRhLWlkPSJWYWxpZGF0aW5nIiBkYXRhLW5vZGU9InRydWUiIGlkPSJzdGF0ZS1WYWxpZGF0aW5nLTQiIGNsYXNzPSJub2RlICBzdGF0ZWRpYWdyYW0tc3RhdGUgdW5kZWZpbmVkIj48cmVjdCBoZWlnaHQ9IjMyIiB3aWR0aD0iODQuMDkzNzUiIHk9Ii0xNiIgeD0iLTQyLjA0Njg3NSIgc3R5bGU9IiIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciI+PC9yZWN0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zNC41NDY4NzUsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+VmFsaWRhdGluZzwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjY3LjQyNTc4MTI1LCAzNTEpIiBkYXRhLWlkPSJTdGFnaW5nIiBkYXRhLW5vZGU9InRydWUiIGlkPSJzdGF0ZS1TdGFnaW5nLTYiIGNsYXNzPSJub2RlICBzdGF0ZWRpYWdyYW0tc3RhdGUgdW5kZWZpbmVkIj48cmVjdCBoZWlnaHQ9IjMyIiB3aWR0aD0iNjkuMjY1NjI1IiB5PSItMTYiIHg9Ii0zNC42MzI4MTI1IiBzdHlsZT0iIiBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIj48L3JlY3Q+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI3LjEzMjgxMjUsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+U3RhZ2luZzwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAzLjgyMDMxMjUsIDQ1MCkiIGRhdGEtaWQ9IkNvbW1pdHRlZCIgZGF0YS1ub2RlPSJ0cnVlIiBpZD0ic3RhdGUtQ29tbWl0dGVkLTgiIGNsYXNzPSJub2RlICBzdGF0ZWRpYWdyYW0tc3RhdGUgdW5kZWZpbmVkIj48cmVjdCBoZWlnaHQ9IjMyIiB3aWR0aD0iOTIuMzU5Mzc1IiB5PSItMTYiIHg9Ii00Ni4xNzk2ODc1IiBzdHlsZT0iIiBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIj48L3JlY3Q+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM4LjY3OTY4NzUsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+Q29tbWl0dGVkPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzIuNzIyNjU2MjUsIDQ1MCkiIGRhdGEtaWQ9IkFiYW5kb25lZCIgZGF0YS1ub2RlPSJ0cnVlIiBpZD0ic3RhdGUtQWJhbmRvbmVkLTYiIGNsYXNzPSJub2RlICBzdGF0ZWRpYWdyYW0tc3RhdGUgdW5kZWZpbmVkIj48cmVjdCBoZWlnaHQ9IjMyIiB3aWR0aD0iOTYuODU5Mzc1IiB5PSItMTYiIHg9Ii00OC40Mjk2ODc1IiBzdHlsZT0iIiBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIj48L3JlY3Q+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQwLjkyOTY4NzUsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+QWJhbmRvbmVkPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDMuODIwMzEyNSwgNTQwKSIgZGF0YS1pZD0icm9vdF9lbmQiIGRhdGEtbm9kZT0idHJ1ZSIgaWQ9InN0YXRlLXJvb3RfZW5kLTgiIGNsYXNzPSJub2RlIGRlZmF1bHQiPjxjaXJjbGUgaGVpZ2h0PSIxNCIgd2lkdGg9IjE0IiByPSI3IiBjbGFzcz0ic3RhdGUtc3RhcnQiPjwvY2lyY2xlPjxjaXJjbGUgaGVpZ2h0PSIxMCIgd2lkdGg9IjEwIiByPSI1IiBjbGFzcz0ic3RhdGUtZW5kIj48L2NpcmNsZT48L2c+PC9nPjwvZz48L2c+PC9zdmc+"><figcaption>Rendered diagram · expand the editable Mermaid source below.</figcaption><details><summary>Diagram source</summary><pre>stateDiagram-v2
+    [*] --&gt; Collecting
+    Collecting --&gt; Updating
+    Updating --&gt; Validating: evaluation due
+    Updating --&gt; Staging: otherwise
+    Validating --&gt; Staging
+    Staging --&gt; Committed: complete files and catalog
+    Staging --&gt; Abandoned: process dies before commit
+    Committed --&gt; Collecting: more steps
+    Committed --&gt; [*]: stopped or budget reached
+</pre></details></figure>
+<h2>Proposed physical deployment view</h2>
+<figure class="uml"><img alt="Proposed deployment architecture with independent pilot control" src="data:image/svg+xml;base64,PHN2ZyBhcmlhLXJvbGVkZXNjcmlwdGlvbj0iZmxvd2NoYXJ0LXYyIiByb2xlPSJncmFwaGljcy1kb2N1bWVudCBkb2N1bWVudCIgdmlld0JveD0iLTggLTggNTQ3Ljk4MjQyMTg3NSAzMjgiIHN0eWxlPSJtYXgtd2lkdGg6IDU0Ny45ODI0MjE4NzVweDsiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGlkPSJ1bWwzIj48c3R5bGU+I3VtbDN7Zm9udC1mYW1pbHk6QXJpYWw7Zm9udC1zaXplOjE2cHg7ZmlsbDojMTMyYjQwO30jdW1sMyAuZXJyb3ItaWNvbntmaWxsOmhzbCgzOC44MjM1Mjk0MTE4LCAxMDAlLCAxMDAlKTt9I3VtbDMgLmVycm9yLXRleHR7ZmlsbDojMDAwMDAwO3N0cm9rZTojMDAwMDAwO30jdW1sMyAuZWRnZS10aGlja25lc3Mtbm9ybWFse3N0cm9rZS13aWR0aDoycHg7fSN1bWwzIC5lZGdlLXRoaWNrbmVzcy10aGlja3tzdHJva2Utd2lkdGg6My41cHg7fSN1bWwzIC5lZGdlLXBhdHRlcm4tc29saWR7c3Ryb2tlLWRhc2hhcnJheTowO30jdW1sMyAuZWRnZS1wYXR0ZXJuLWRhc2hlZHtzdHJva2UtZGFzaGFycmF5OjM7fSN1bWwzIC5lZGdlLXBhdHRlcm4tZG90dGVke3N0cm9rZS1kYXNoYXJyYXk6Mjt9I3VtbDMgLm1hcmtlcntmaWxsOiM0NjYzODM7c3Ryb2tlOiM0NjYzODM7fSN1bWwzIC5tYXJrZXIuY3Jvc3N7c3Ryb2tlOiM0NjYzODM7fSN1bWwzIHN2Z3tmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MTZweDt9I3VtbDMgLmxhYmVse2ZvbnQtZmFtaWx5OkFyaWFsO2NvbG9yOiMxMzJiNDA7fSN1bWwzIC5jbHVzdGVyLWxhYmVsIHRleHR7ZmlsbDojMDAwMDAwO30jdW1sMyAuY2x1c3Rlci1sYWJlbCBzcGFuLCN1bWwzIHB7Y29sb3I6IzAwMDAwMDt9I3VtbDMgLmxhYmVsIHRleHQsI3VtbDMgc3BhbiwjdW1sMyBwe2ZpbGw6IzEzMmI0MDtjb2xvcjojMTMyYjQwO30jdW1sMyAubm9kZSByZWN0LCN1bWwzIC5ub2RlIGNpcmNsZSwjdW1sMyAubm9kZSBlbGxpcHNlLCN1bWwzIC5ub2RlIHBvbHlnb24sI3VtbDMgLm5vZGUgcGF0aHtmaWxsOiNlZWY0ZmY7c3Ryb2tlOiMzMTZiZDM7c3Ryb2tlLXdpZHRoOjFweDt9I3VtbDMgLmZsb3djaGFydC1sYWJlbCB0ZXh0e3RleHQtYW5jaG9yOm1pZGRsZTt9I3VtbDMgLm5vZGUgLmthdGV4IHBhdGh7ZmlsbDojMDAwO3N0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxcHg7fSN1bWwzIC5ub2RlIC5sYWJlbHt0ZXh0LWFsaWduOmNlbnRlcjt9I3VtbDMgLm5vZGUuY2xpY2thYmxle2N1cnNvcjpwb2ludGVyO30jdW1sMyAuYXJyb3doZWFkUGF0aHtmaWxsOiMwYjBiMGI7fSN1bWwzIC5lZGdlUGF0aCAucGF0aHtzdHJva2U6IzQ2NjM4MztzdHJva2Utd2lkdGg6Mi4wcHg7fSN1bWwzIC5mbG93Y2hhcnQtbGlua3tzdHJva2U6IzQ2NjM4MztmaWxsOm5vbmU7fSN1bWwzIC5lZGdlTGFiZWx7YmFja2dyb3VuZC1jb2xvcjpoc2woOTguODIzNTI5NDExOCwgMTAwJSwgOTYuNjY2NjY2NjY2NyUpO3RleHQtYWxpZ246Y2VudGVyO30jdW1sMyAuZWRnZUxhYmVsIHJlY3R7b3BhY2l0eTowLjU7YmFja2dyb3VuZC1jb2xvcjpoc2woOTguODIzNTI5NDExOCwgMTAwJSwgOTYuNjY2NjY2NjY2NyUpO2ZpbGw6aHNsKDk4LjgyMzUyOTQxMTgsIDEwMCUsIDk2LjY2NjY2NjY2NjclKTt9I3VtbDMgLmxhYmVsQmtne2JhY2tncm91bmQtY29sb3I6cmdiYSgyNDQuMDAwMDAwMDAwMSwgMjU1LCAyMzguMDAwMDAwMDAwMiwgMC41KTt9I3VtbDMgLmNsdXN0ZXIgcmVjdHtmaWxsOmhzbCgzOC44MjM1Mjk0MTE4LCAxMDAlLCAxMDAlKTtzdHJva2U6aHNsKDM4LjgyMzUyOTQxMTgsIDYwJSwgOTAlKTtzdHJva2Utd2lkdGg6MXB4O30jdW1sMyAuY2x1c3RlciB0ZXh0e2ZpbGw6IzAwMDAwMDt9I3VtbDMgLmNsdXN0ZXIgc3BhbiwjdW1sMyBwe2NvbG9yOiMwMDAwMDA7fSN1bWwzIGRpdi5tZXJtYWlkVG9vbHRpcHtwb3NpdGlvbjphYnNvbHV0ZTt0ZXh0LWFsaWduOmNlbnRlcjttYXgtd2lkdGg6MjAwcHg7cGFkZGluZzoycHg7Zm9udC1mYW1pbHk6QXJpYWw7Zm9udC1zaXplOjEycHg7YmFja2dyb3VuZDpoc2woMzguODIzNTI5NDExOCwgMTAwJSwgMTAwJSk7Ym9yZGVyOjFweCBzb2xpZCBoc2woMzguODIzNTI5NDExOCwgNjAlLCA5MCUpO2JvcmRlci1yYWRpdXM6MnB4O3BvaW50ZXItZXZlbnRzOm5vbmU7ei1pbmRleDoxMDA7fSN1bWwzIC5mbG93Y2hhcnRUaXRsZVRleHR7dGV4dC1hbmNob3I6bWlkZGxlO2ZvbnQtc2l6ZToxOHB4O2ZpbGw6IzEzMmI0MDt9I3VtbDMgOnJvb3R7LS1tZXJtYWlkLWZvbnQtZmFtaWx5OiJ0cmVidWNoZXQgbXMiLHZlcmRhbmEsYXJpYWwsc2Fucy1zZXJpZjt9PC9zdHlsZT48Zz48bWFya2VyIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSIxMiIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIHJlZlk9IjUiIHJlZlg9IjYiIHZpZXdCb3g9IjAgMCAxMCAxMCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIGlkPSJ1bWwzX2Zsb3djaGFydC1wb2ludEVuZCI+PHBhdGggc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiI+PC9wYXRoPjwvbWFya2VyPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjEyIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcmVmWT0iNSIgcmVmWD0iNC41IiB2aWV3Qm94PSIwIDAgMTAgMTAiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiBpZD0idW1sM19mbG93Y2hhcnQtcG9pbnRTdGFydCI+PHBhdGggc3R5bGU9InN0cm9rZS13aWR0aDogMTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIGQ9Ik0gMCA1IEwgMTAgMTAgTCAxMCAwIHoiPjwvcGF0aD48L21hcmtlcj48bWFya2VyIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSIxMSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIHJlZlk9IjUiIHJlZlg9IjExIiB2aWV3Qm94PSIwIDAgMTAgMTAiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0IiBpZD0idW1sM19mbG93Y2hhcnQtY2lyY2xlRW5kIj48Y2lyY2xlIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiByPSI1IiBjeT0iNSIgY3g9IjUiPjwvY2lyY2xlPjwvbWFya2VyPjxtYXJrZXIgb3JpZW50PSJhdXRvIiBtYXJrZXJIZWlnaHQ9IjExIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcmVmWT0iNSIgcmVmWD0iLTEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQiIGlkPSJ1bWwzX2Zsb3djaGFydC1jaXJjbGVTdGFydCI+PGNpcmNsZSBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgcj0iNSIgY3k9IjUiIGN4PSI1Ij48L2NpcmNsZT48L21hcmtlcj48bWFya2VyIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSIxMSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIHJlZlk9IjUuMiIgcmVmWD0iMTIiIHZpZXdCb3g9IjAgMCAxMSAxMSIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQiIGlkPSJ1bWwzX2Zsb3djaGFydC1jcm9zc0VuZCI+PHBhdGggc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiPjwvcGF0aD48L21hcmtlcj48bWFya2VyIG9yaWVudD0iYXV0byIgbWFya2VySGVpZ2h0PSIxMSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIHJlZlk9IjUuMiIgcmVmWD0iLTEiIHZpZXdCb3g9IjAgMCAxMSAxMSIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQiIGlkPSJ1bWwzX2Zsb3djaGFydC1jcm9zc1N0YXJ0Ij48cGF0aCBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgZD0iTSAxLDEgbCA5LDkgTSAxMCwxIGwgLTksOSI+PC9wYXRoPjwvbWFya2VyPjxnIGNsYXNzPSJyb290Ij48ZyBjbGFzcz0iY2x1c3RlcnMiPjwvZz48ZyBjbGFzcz0iZWRnZVBhdGhzIj48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDNfZmxvd2NoYXJ0LXBvaW50RW5kKSIgc3R5bGU9ImZpbGw6bm9uZTsiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLVMgTEUtQyIgaWQ9IkwtUy1DLTAiIGQ9Ik04Ni41NDMsMzJMODYuNTQzLDM3LjU4M0M4Ni41NDMsNDMuMTY3LDg2LjU0Myw1NC4zMzMsMTAxLjAzNSw2NS4xOThDMTE1LjUyOCw3Ni4wNjIsMTQ0LjUxMiw4Ni42MjQsMTU5LjAwNCw5MS45MDVMMTczLjQ5Nyw5Ny4xODUiPjwvcGF0aD48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDNfZmxvd2NoYXJ0LXBvaW50RW5kKSIgc3R5bGU9ImZpbGw6bm9uZTsiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLVIgTEUtQyIgaWQ9IkwtUi1DLTAiIGQ9Ik0zNTguMjI3LDMyTDM1OC4yMjcsMzcuNTgzQzM1OC4yMjcsNDMuMTY3LDM1OC4yMjcsNTQuMzMzLDM0My43MzQsNjUuMTk4QzMyOS4yNDIsNzYuMDYyLDMwMC4yNTcsODYuNjI0LDI4NS43NjUsOTEuOTA1TDI3MS4yNzMsOTcuMTg1Ij48L3BhdGg+PHBhdGggbWFya2VyLWVuZD0idXJsKCN1bWwzX2Zsb3djaGFydC1wb2ludEVuZCkiIHN0eWxlPSJmaWxsOm5vbmU7IiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1DIExFLUYiIGlkPSJMLUMtRi0wIiBkPSJNMTk4LjU5NywxMzFMMTkwLjI5NiwxMzYuNTgzQzE4MS45OTUsMTQyLjE2NywxNjUuMzkzLDE1My4zMzMsMTc1LjE5NiwxNjQuMjVDMTg0Ljk5OSwxNzUuMTY3LDIyMS4yMDgsMTg1LjgzNSwyMzkuMzEyLDE5MS4xNjlMMjU3LjQxNiwxOTYuNTAyIj48L3BhdGg+PHBhdGggbWFya2VyLWVuZD0idXJsKCN1bWwzX2Zsb3djaGFydC1wb2ludEVuZCkiIHN0eWxlPSJmaWxsOm5vbmU7IiBjbGFzcz0iZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayBMUy1SQyBMRS1GIiBpZD0iTC1SQy1GLTAiIGQ9Ik00NjQuMTMxLDEzMUw0NjQuMTMxLDEzNi41ODNDNDY0LjEzMSwxNDIuMTY3LDQ2NC4xMzEsMTUzLjMzMyw0NDguMzUxLDE2NC4yMTlDNDMyLjU3MSwxNzUuMTA0LDQwMS4wMTIsMTg1LjcwOCwzODUuMjMyLDE5MS4wMUwzNjkuNDUyLDE5Ni4zMTIiPjwvcGF0aD48cGF0aCBtYXJrZXItZW5kPSJ1cmwoI3VtbDNfZmxvd2NoYXJ0LXBvaW50RW5kKSIgc3R5bGU9ImZpbGw6bm9uZTsiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIExTLUYgTEUtRSIgaWQ9IkwtRi1FLTAiIGQ9Ik0zMTYuODA5LDIzMEwzMTYuODA5LDIzNC4xNjdDMzE2LjgwOSwyMzguMzMzLDMxNi44MDksMjQ2LjY2NywzMTYuODA5LDI1NC4xMTdDMzE2LjgwOSwyNjEuNTY3LDMxNi44MDksMjY4LjEzMywzMTYuODA5LDI3MS40MTdMMzE2LjgwOSwyNzQuNyI+PC9wYXRoPjxwYXRoIG1hcmtlci1lbmQ9InVybCgjdW1sM19mbG93Y2hhcnQtcG9pbnRFbmQpIiBzdHlsZT0iZmlsbDpub25lOyIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsgTFMtRiBMRS1DIiBpZD0iTC1GLUMtMCIgZD0iTTMxNi44MDksMTk4TDMxNi44MDksMTkyLjQxN0MzMTYuODA5LDE4Ni44MzMsMzE2LjgwOSwxNzUuNjY3LDMwNi45NCwxNjQuOTFDMjk3LjA3MiwxNTQuMTU0LDI3Ny4zMzYsMTQzLjgwNywyNjcuNDY4LDEzOC42MzRMMjU3LjYsMTMzLjQ2MSI+PC9wYXRoPjwvZz48ZyBjbGFzcz0iZWRnZUxhYmVscyI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYuNTQyOTY4NzUsIDY1LjUpIiBjbGFzcz0iZWRnZUxhYmVsIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTkuNDIxODc1LCAtOC41KSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjE3LjAwMDgxMDYyMzE2ODk0NSIgd2lkdGg9IjExOC43MzgzMTE3Njc1NzgxMiIgcnk9IjAiIHJ4PSIwIj48L3JlY3Q+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPnZlcnNpb25lZCBleHBvcnQ8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDApIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMCIgd2lkdGg9IjAiIHJ5PSIwIiByeD0iMCI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj48L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0OC43OTEwMTU2MjUsIDE2NC41KSIgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTk0LjI4OTA2MjUsIC04LjUpIiBjbGFzcz0ibGFiZWwiPjxyZWN0IGhlaWdodD0iMTcuMDAwODEwNjIzMTY4OTQ1IiB3aWR0aD0iMTg4LjQwMzEyMTk0ODI0MjIiIHJ5PSIwIiByeD0iMCI+PC9yZWN0Pjx0ZXh0IHN0eWxlPSIiPjx0c3BhbiBjbGFzcz0icm93IiB4PSIwIiBkeT0iMWVtIiB4bWw6c3BhY2U9InByZXNlcnZlIj5ib3VuZGVkIHZlbG9jaXR5IHNldHBvaW50czwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiIGNsYXNzPSJsYWJlbCI+PHJlY3QgaGVpZ2h0PSIwIiB3aWR0aD0iMCIgcnk9IjAiIHJ4PSIwIj48L3JlY3Q+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPjwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiIGNsYXNzPSJsYWJlbCI+PHJlY3QgaGVpZ2h0PSIwIiB3aWR0aD0iMCIgcnk9IjAiIHJ4PSIwIj48L3JlY3Q+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPjwvdHNwYW4+PC90ZXh0PjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE2LjgwODU5Mzc1LCAxNjQuNSkiIGNsYXNzPSJlZGdlTGFiZWwiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zMi44OTg0Mzc1LCAtOC41KSIgY2xhc3M9ImxhYmVsIj48cmVjdCBoZWlnaHQ9IjE3LjAwMDgxMDYyMzE2ODk0NSIgd2lkdGg9IjY1Ljc0MzYxNDE5Njc3NzM0IiByeT0iMCIgcng9IjAiPjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+dGVsZW1ldHJ5PC90c3Bhbj48L3RleHQ+PC9nPjwvZz48L2c+PGcgY2xhc3M9Im5vZGVzIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4Ni41NDI5Njg3NSwgMTYpIiBkYXRhLWlkPSJTIiBkYXRhLW5vZGU9InRydWUiIGlkPSJmbG93Y2hhcnQtUy0wIiBjbGFzcz0ibm9kZSBkZWZhdWx0IGRlZmF1bHQgZmxvd2NoYXJ0LWxhYmVsIj48cmVjdCBoZWlnaHQ9IjMyIiB3aWR0aD0iMTczLjA4NTkzNzUiIHk9Ii0xNiIgeD0iLTg2LjU0Mjk2ODc1IiByeT0iMCIgcng9IjAiIHN0eWxlPSIiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiPjwvcmVjdD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtOC41KSIgc3R5bGU9IiIgY2xhc3M9ImxhYmVsIj48cmVjdD48L3JlY3Q+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPlVidW50dSB0cmFpbmluZyBzZXJ2ZXI8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyMi4zODQ3NjU2MjUsIDExNSkiIGRhdGEtaWQ9IkMiIGRhdGEtbm9kZT0idHJ1ZSIgaWQ9ImZsb3djaGFydC1DLTEiIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiPjxyZWN0IGhlaWdodD0iMzIiIHdpZHRoPSIyNDcuNzg5MDYyNSIgeT0iLTE2IiB4PSItMTIzLjg5NDUzMTI1IiByeT0iMCIgcng9IjAiIHN0eWxlPSIiIGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiPjwvcmVjdD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLCAtOC41KSIgc3R5bGU9IiIgY2xhc3M9ImxhYmVsIj48cmVjdD48L3JlY3Q+PHRleHQgc3R5bGU9IiI+PHRzcGFuIGNsYXNzPSJyb3ciIHg9IjAiIGR5PSIxZW0iIHhtbDpzcGFjZT0icHJlc2VydmUiPlBpIDU6IHBvbGljeSBhbmQgZnV0dXJlIHN1cGVydmlzb3I8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1OC4yMjY1NjI1LCAxNikiIGRhdGEtaWQ9IlIiIGRhdGEtbm9kZT0idHJ1ZSIgaWQ9ImZsb3djaGFydC1SLTIiIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiPjxyZWN0IGhlaWdodD0iMzIiIHdpZHRoPSIyNzAuMjgxMjUiIHk9Ii0xNiIgeD0iLTEzNS4xNDA2MjUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9IiIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciI+PC9yZWN0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+UG9zaXRpb24sIGF0dGl0dWRlIGFuZCByYW5nZSBzZW5zb3JzPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTYuODA4NTkzNzUsIDIxNCkiIGRhdGEtaWQ9IkYiIGRhdGEtbm9kZT0idHJ1ZSIgaWQ9ImZsb3djaGFydC1GLTUiIGNsYXNzPSJub2RlIGRlZmF1bHQgZGVmYXVsdCBmbG93Y2hhcnQtbGFiZWwiPjxyZWN0IGhlaWdodD0iMzIiIHdpZHRoPSIyNTEuMjE4NzUiIHk9Ii0xNiIgeD0iLTEyNS42MDkzNzUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9IiIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciI+PC9yZWN0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+RmxpZ2h0IGNvbnRyb2xsZXI6IFBYNCBvciBBcmR1UGlsb3Q8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2NC4xMzA4NTkzNzUsIDExNSkiIGRhdGEtaWQ9IlJDIiBkYXRhLW5vZGU9InRydWUiIGlkPSJmbG93Y2hhcnQtUkMtNiIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHJlY3QgaGVpZ2h0PSIzMiIgd2lkdGg9IjEzNS43MDMxMjUiIHk9Ii0xNiIgeD0iLTY3Ljg1MTU2MjUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9IiIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciI+PC9yZWN0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+UGlsb3QgUkMgcmVjZWl2ZXI8L3RzcGFuPjwvdGV4dD48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxNi44MDg1OTM3NSwgMjk2KSIgZGF0YS1pZD0iRSIgZGF0YS1ub2RlPSJ0cnVlIiBpZD0iZmxvd2NoYXJ0LUUtOSIgY2xhc3M9Im5vZGUgZGVmYXVsdCBkZWZhdWx0IGZsb3djaGFydC1sYWJlbCI+PHJlY3QgaGVpZ2h0PSIzMiIgd2lkdGg9IjE0MC4zOTA2MjUiIHk9Ii0xNiIgeD0iLTcwLjE5NTMxMjUiIHJ5PSIwIiByeD0iMCIgc3R5bGU9IiIgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciI+PC9yZWN0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC04LjUpIiBzdHlsZT0iIiBjbGFzcz0ibGFiZWwiPjxyZWN0PjwvcmVjdD48dGV4dCBzdHlsZT0iIj48dHNwYW4gY2xhc3M9InJvdyIgeD0iMCIgZHk9IjFlbSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+RVNDcyBhbmQgbW90b3JzPC90c3Bhbj48L3RleHQ+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="><figcaption>Rendered diagram · expand the editable Mermaid source below.</figcaption><details><summary>Diagram source</summary><pre>flowchart TD
+    S[&quot;Ubuntu training server&quot;] --&gt;|versioned export| C[&quot;Pi 5: policy and future supervisor&quot;]
+    R[&quot;Position, attitude and range sensors&quot;] --&gt; C
+    C --&gt;|bounded velocity setpoints| F[&quot;Flight controller: PX4 or ArduPilot&quot;]
+    RC[&quot;Pilot RC receiver&quot;] --&gt; F
+    F --&gt; E[&quot;ESCs and motors&quot;]
+    F --&gt;|telemetry| C
+</pre></details></figure>
+<p>The last view is a deployment architecture, not proof of working integration. The companion is a Pi 5; the flight controller, sensors and airframe are undecided. No software command in this release arms a real drone.</p>
+<p>Principles applied: single responsibility; explicit data contracts; composition at the runtime boundary; immutable artifacts; fail-closed validation; separation of training/validation/test data; requirements-to-test traceability; decisions captured with trade-offs. Avoided speculative microservices, dependency-injection frameworks and databases on a 4GB Pi.</p><label class="read-check"><input type="checkbox" data-read="architecture"> Mark this chapter as read</label></section><section class="chapter" id="pi" data-title="Train on Ubuntu"><div class="chapter-number">CHAPTER 04</div><h1>Ubuntu server training → Raspberry Pi companion</h1>
+<p>Your confirmed setup is now: <strong>Ubuntu Server, Ryzen 5 3500X, GTX 1660 Super, 10GB system RAM</strong> for training; <strong>Raspberry Pi 5, 4GB</strong> for companion inference. The Ubuntu release, installed NVIDIA driver and Pi OS still need local checking. M4 is cumulative; you only need M4 for a fresh setup. Flight controller, sensors and airframe remain undecided.</p>
+<h2>1. Inspect the server</h2>
+<p>Run these on your Ubuntu server, not on the Pi:</p>
+<pre><code class="language-bash">cat /etc/os-release
+uname -m
+free -h
+df -h
+nvidia-smi
+</code></pre>
+<p>Expect x86_64 on the Ryzen server. nvidia-smi should identify the 1660 Super and driver. Its CUDA-version field describes driver capability, not the CUDA libraries installed in your Python environment. Droni keeps TensorFlow 2.16.2 pinned; do not blindly upgrade ML libraries while resuming a run. GPU memory and your 10GB system RAM are separate resources.</p>
+<p>If nvidia-smi already works, keep the working driver initially and test TensorFlow. If the driver is absent or not working, use Ubuntu's hardware matching rather than guessing a driver version:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install ubuntu-drivers-common
+sudo ubuntu-drivers list --gpgpu
+sudo ubuntu-drivers install --gpgpu
+</code></pre>
+<p>Follow the package installation instructions and reboot when required, at a time that permits SSH interruption. Reconnect and verify nvidia-smi. Secure Boot may require completing key enrollment at the machine's console. Use the <a href="https://documentation.ubuntu.com/server/how-to/graphics/install-nvidia-drivers/">Ubuntu NVIDIA guide</a> for driver/kernel mismatches. Do not mix unrelated driver installers.</p>
+<h2>2. Install a dedicated Python environment</h2>
+<p>Extract the M4 ZIP on the server and enter its Droni directory. Install host dependencies:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y git build-essential python3-venv python3-dev libgl1 libglib2.0-0 tmux unzip
+</code></pre>
+<p>Use Python 3.11 for the tested baseline. If python3.11 already exists:</p>
+<pre><code class="language-bash">python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+</code></pre>
+<p>If your Ubuntu release supplies a different Python version, keep the system interpreter unchanged. One isolated option is uv installed through pipx:</p>
+<pre><code class="language-bash">sudo apt install -y pipx
+pipx install uv
+~/.local/bin/uv python install 3.11
+~/.local/bin/uv venv --seed --python 3.11 .venv
+source .venv/bin/activate
+</code></pre>
+<p>Use only one of these environment-creation methods. uv obtains standalone Python builds; see <a href="https://docs.astral.sh/uv/getting-started/installation/">uv installation</a> and <a href="https://docs.astral.sh/uv/guides/install-python/">Python management</a>. Do not copy this x86 virtual environment to the ARM Pi.</p>
+<p>For GPU-capable server training:</p>
+<pre><code class="language-bash">python -m pip install -r Brain/requirements-server-gpu.txt
+bash scripts/install_simulator.sh
+unset CUDA_VISIBLE_DEVICES
+python Brain/src/compute.py --device gpu --threads 4
+</code></pre>
+<p>The GPU requirements install <code>tensorflow[and-cuda]==2.16.2</code> plus the baseline dependencies. This supplies the version-matched user-space NVIDIA libraries through pip; the host NVIDIA driver is separate. Do not also install arbitrary CUDA/cuDNN versions with apt for this recipe. TensorFlow's <a href="https://www.tensorflow.org/install/pip">installation guide</a> documents the pip GPU path.</p>
+<p>A successful compute probe reports selected=gpu, GPU name and a probe_device ending in GPU:0. It performs a synchronized matrix multiplication, not just device enumeration. The code selects the first visible GPU and enables memory growth. If no GPU is visible, it stops clearly instead of quietly training on the CPU. An inherited CUDA_VISIBLE_DEVICES=-1 hides GPUs; unset it on the server before GPU mode. If detection or the matrix operation fails, inspect the driver/library errors and resolve them before a long run.</p>
+<p>CPU-only training is also supported:</p>
+<pre><code class="language-bash">python -m pip install -r Brain/requirements.txt
+bash scripts/install_simulator.sh
+python Brain/src/compute.py --device cpu --threads 4
+</code></pre>
+<p>The Pi-only PyBullet source-build procedure is not a required step on this x86 server. Use the matching PyBullet wheel when available. Start with one simulator process; do not allocate a pool of workers just because there are several CPU cores.</p>
+<h2>3. Smoke-test, then train</h2>
+<p>For the full local tests, install optional export dependencies too:</p>
+<pre><code class="language-bash">python -m pip install -r Brain/requirements-export.txt
+python -m pytest -q
+python Brain/src/train.py --config Brain/config/smoke.json --device gpu --steps 64 --out runs/server-smoke
+python Brain/src/train.py --config Brain/config/smoke.json --device gpu --steps 96 --out runs/server-smoke --resume
+</code></pre>
+<p>This confirms the workflow on YOUR GPU. The delivered tests ran on a CPU-only host, so physical CUDA execution on a 1660 Super is not claimed. A smoke checkpoint is not a useful navigation policy.</p>
+<p>Start a separate full experiment:</p>
+<pre><code class="language-bash">tmux new -s droni
+source .venv/bin/activate
+unset CUDA_VISIBLE_DEVICES
+python Brain/src/train.py --config Brain/config/server.json --device gpu --steps 500000 --out runs/server-empty
+</code></pre>
+<p>Detach: Ctrl+B, then D. Reconnect: <code>tmux attach -t droni</code>. Stop gracefully with Ctrl+C. Resume the same run with the same config/source/device and a larger absolute budget:</p>
+<pre><code class="language-bash">python Brain/src/train.py --config Brain/config/server.json --device gpu --steps 1000000 --out runs/server-empty --resume
+</code></pre>
+<p>M4 defaults are server.json, runs/server and <strong>CPU</strong> unless --device gpu is explicit. GPU selection cannot be accidentally enabled just by installing a GPU wheel. compute.json records current device information; every generation embeds it. A device-mode change blocks same-run resume. Start a new run with --init-from for an explicit experiment change. Numerical behavior can vary between devices; portable weights do not imply bit-exact replay.</p>
+<p>The server profile uses four TensorFlow CPU threads, rollout 1024, batch 128, four PPO epochs, and the same 64x64 actor as the Pi profile. The GPU does neural-network work; PyBullet physics remains CPU work. This small, sequential policy may be faster end-to-end on CPU because GPU calls have overhead. Compare fresh CPU and GPU runs using identical config and steps; include validation/save overhead and warm-up. Measure rather than assume a GPU speedup. Your 10GB RAM is a reasonable starting budget for one environment, but resource use must be measured locally.</p>
+<p>Monitor from another terminal:</p>
+<pre><code class="language-bash">watch -n 2 nvidia-smi
+tail -f runs/server-empty/metrics.csv
+free -h
+</code></pre>
+<h2>4. Train obstacle navigation and evaluate</h2>
+<p>Once empty-world behavior is useful, choose the actual best ID from runs/server-empty/catalog.json. Use that ID in place of BEST_GENERATION_ID below:</p>
+<pre><code class="language-bash">python Brain/src/train.py --config Brain/config/server_obstacles.json --device gpu --steps 500000 --out runs/server-pillars --init-from runs/server-empty/generations/BEST_GENERATION_ID
+CUDA_VISIBLE_DEVICES=-1 python Brain/src/evaluate.py --run runs/server-pillars --checkpoint best --split test --report runs/server-pillars/final-test.json
+</code></pre>
+<p>Warm-start preserves learned model/normalizer weights but resets optimizer and counters. Same-run resume preserves optimizer/counters. CPU evaluation is deliberate here and useful before a CPU deployment. The final test report does not select checkpoints. Do not keep tuning against the final test seeds.</p>
+<p>Latest five and best three generations are retained by default, with overlaps stored once. Models remain on the server for continuation. Read CHECKPOINTS.md for retention, backups and recovery.</p>
+<h2>5. Export on the server and package for the Pi</h2>
+<p>Stop training before export so retention cannot race file reads. The export can run on CPU even when training used the GPU:</p>
+<pre><code class="language-bash">CUDA_VISIBLE_DEVICES=-1 python Brain/src/export.py --run runs/server-pillars --checkpoint best --out exports/nav-v001
+python scripts/package_companion.py --bundle exports/nav-v001 --out exports/nav-v001-pi.zip
+</code></pre>
+<p>Optional: append --onnx to the export command after installing requirements-export.txt. NumPy is the initial companion runtime; it needs no GPU. The exported bundle includes actor weights, normalization, schema, generation identity and numerical parity evidence. Training checkpoints stay on the server. GPU training does not make the exported weights GPU-only.</p>
+<p>Transfer the newly built ZIP over your own SSH link; replace PI_USER and PI_HOST:</p>
+<pre><code class="language-bash">scp exports/nav-v001-pi.zip PI_USER@PI_HOST:~/
+</code></pre>
+<p>The companion ZIP contains only the model, five lightweight Python runtime modules, NumPy requirement, license, README and synthetic shadow records. It excludes TensorFlow training, optimizer, PyBullet and the full project documentation.</p>
+<h2>6. Run on the Pi companion</h2>
+<p>On a 64-bit Pi OS, with Python 3.11 available:</p>
+<pre><code class="language-bash">unzip nav-v001-pi.zip -d nav-v001
+cd nav-v001/DroniCompanion
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/benchmark.py --bundle model
+python src/shadow.py --bundle model --input examples/shadow.jsonl --output shadow.jsonl
+</code></pre>
+<p>Do not install training requirements or CUDA on the Pi for this runtime. Benchmark p95/p99 locally; the actor-only measurement excludes sensor/flight-link work. Shadow replay sends no commands. Actual flight still requires the sensor adapter, flight-controller adapter and supervisor in REAL_DRONE_DEPLOYMENT.md. The server need not remain connected during onboard inference. The Pi should communicate locally with the flight controller; flight decisions should not depend on a live training-server connection.</p>
+<h2>Existing M3 runs</h2>
+<p>M4 changes source fingerprints and adds explicit compute mode to provenance, so do not overwrite M3 source inside an active resumable M3 run. Keep M3 to continue it unchanged, or warm-start a new M4 run from a retained compatible generation. Never edit run.json just to bypass the compatibility check. M4's packaged samples are newly generated CPU smoke artifacts, not GPU benchmarks or flight-trained models.</p><label class="read-check"><input type="checkbox" data-read="pi"> Mark this chapter as read</label></section><section class="chapter" id="checkpoints" data-title="Latest &amp; best"><div class="chapter-number">CHAPTER 05</div><div class="lab"><div class="lab-title"><span class="tag">ILLUSTRATIVE DATA</span><h3>Latest does not always mean best</h3></div><p>Reveal five fictional evaluated generations. Rank: fewer crashes → more successes → higher return. Exact ties keep the earlier candidate.</p><button id="nextGeneration" type="button">Reveal next generation</button> <button id="resetGenerations" class="quiet" type="button">Reset</button><div class="table-wrap"><table><thead><tr><th>Generation</th><th>Crash rate</th><th>Success</th><th>Return</th><th>Selected as</th></tr></thead><tbody id="generationRows"></tbody></table></div><p id="generationExplanation" aria-live="polite"></p></div><h1>Latest, best, generations and recovery</h1>
+<p>A run has run.json (immutable effective config and source fingerprint), environment.txt (installed packages), append-only metrics.csv and a catalog.json pointing to immutable generations/. Each generation contains agent.json, TensorFlow weights, Adam slots/iteration, model random generator, normalization.npz, numpy_rng.json, state.json and sha256.json. state.json records steps, completed episodes, generation, scenario RNG, losses and the validation result when evaluated.</p>
+<ul>
+<li><strong>latest</strong>: newest committed update, even if not yet validated.</li>
+<li><strong>best</strong>: highest ranked evaluated update in this run. Absent until first validation.</li>
+<li><strong>top generations</strong>: the best three evaluated updates, plus the latest five by default. Overlap is stored once. Old best generations remain only if still top three or recent.</li>
+<li><strong>deployment export</strong>: inference-only files created separately in M3. It has no optimizer and is not resumable training state.</li>
+</ul>
+<p>All retention values are in the config. To keep all updates for an experiment, set keep_last to at least the planned number of generations before starting (ceil(steps/rollout)). Best retention is not archival backup. Estimate storage from actual generation size times the retention count; leave space for staging and a validation report. No disk-size promise is made before measuring your run.</p>
+<p>The writer stages a new directory, flushes it, renames it and replaces the catalog atomically. latest and best change together. Interrupted staging does not change the catalog. A process killed between directory publication and catalog update may leave an unreferenced generation. Do not manually promote it. Move unreferenced directories to an investigation folder only after stopping training and validating them. A second trainer on the same run is rejected using a Linux advisory lock.</p>
+<p>Checksums detect file corruption during resolve. They are not signatures. Keep artifacts private, validate their source and do not load untrusted TensorFlow/ONNX files. If current latest is corrupt, stop the trainer and recover a complete prior <strong>run backup</strong>; do not silently continue with partial files. To experiment from a retained intact generation, choose a new output directory and use --init-from. Full same-run resume always uses latest.</p>
+<p>Resume restores optimizer, actor, critic, normalization and saved RNG states. It deliberately restarts an episode; physics state, current observation and partial episode return are not stored. It is not bit-exact replay of uninterrupted simulation, and different CPU/BLAS builds can change numerics. Counters represent committed training work. Logs are written after commit; in a crash, the catalog/state.json may be ahead of metrics.csv. Trust committed state, not the last CSV line.</p>
+<p>Back up while training is stopped so pruning cannot race a backup. Example from the computer that stores your backups (replace user, host and actual directory):</p>
+<pre><code class="language-bash">rsync -a pi@PI_HOST:/home/pi/Droni/runs/pi5-empty/ backups/pi5-empty/
+</code></pre>
+<p>Verify the backed-up catalog and referenced files by running CheckpointStore.resolve in that environment. Keep both latest and known good exports when moving between machines. Changing source/config blocks resume intentionally; archive the ZIP, config and environment alongside each important run. Beta <code>.actor.weights.h5</code> prefixes are incompatible with the new action/schema format; retrain instead of pretending old checkpoints are resumable.</p>
+<p>M4 adds compute_device to run provenance, compute.json at run level, and the compute probe metadata to each generation. Same-run continuation checks device mode as well as source/config. Use --init-from for an explicit new experiment with a different device mode. No physical GPU execution was tested in the supplied CPU evidence.</p><label class="read-check"><input type="checkbox" data-read="checkpoints"> Mark this chapter as read</label></section><section class="chapter" id="contract" data-title="Sensors &amp; actions"><div class="chapter-number">CHAPTER 06</div><div class="lab" id="action-lab"><div class="lab-title"><span class="tag">INTERACTIVE</span><h3>Turn four outputs into a velocity</h3></div><p>This is a contract illustration, not a trained policy or flight controller. Change the direction and speed fraction; compare ENU and NED.</p><div class="lab-grid"><div id="sliders"></div><div><svg id="velocityPlot" viewBox="0 0 300 260" role="img" aria-label="Top view of the proposed velocity"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2875ca"/></marker></defs><rect x="35" y="20" width="230" height="220" rx="16" fill="#eef4fa"/><path d="M150 35V220M50 130H250" stroke="#b7c9dc"/><text x="240" y="120" font-size="13">E</text><text x="158" y="38" font-size="13">N</text><circle cx="150" cy="130" r="5" fill="#102a43"/><line id="vectorArrow" x1="150" y1="130" x2="230" y2="130" stroke="#2875ca" stroke-width="4" marker-end="url(#arrow)"/></svg><output id="velocityValues" aria-live="polite"></output></div></div><p class="small">Negative speed fractions still use their absolute value. A zero direction gives zero velocity. Vertical motion is shown numerically, not in this top view.</p></div><h1>Observation and action contract</h1>
+<p>Schema: <code>droni-state24-tanh4-v2</code>. Training and runtime must agree on every index, unit, axis, timestamp and action interpretation. A shape match alone is insufficient.</p>
+<table>
+<thead>
+<tr>
+<th>Indices</th>
+<th>Values</th>
+<th>Units / convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–2</td>
+<td>goal position minus vehicle position</td>
+<td>meters, calibrated world x/y/z</td>
+</tr>
+<tr>
+<td>3–5</td>
+<td>linear velocity</td>
+<td>m/s, world axes</td>
+</tr>
+<tr>
+<td>6–8</td>
+<td>roll, pitch, yaw</td>
+<td>radians, simulator quaternion-to-Euler convention</td>
+</tr>
+<tr>
+<td>9–11</td>
+<td>angular velocity</td>
+<td>rad/s, WORLD axes, as returned by PyBullet</td>
+</tr>
+<tr>
+<td>12–15</td>
+<td>last executed clipped action</td>
+<td>four values in [-1,1]</td>
+</tr>
+<tr>
+<td>16–23</td>
+<td>eight horizontal ranges</td>
+<td>distance from vehicle center / 3m, clipped [0,1]</td>
+</tr>
+</tbody>
+</table>
+<p>Ray 0 points at vehicle yaw, then rays increase counterclockwise in 45° increments in the horizontal world plane. The simulated ray begins 0.08m from the vehicle center and ends at 3m. Version 2 corrects the returned fraction to center distance before normalization. Missing range data is not equivalent to clear space: invalid measurements are rejected; a valid no-hit/over-range reading can map to 3m. One forward ToF sensor cannot supply this observation contract. Vertical obstacles and sensor blind spots are not covered.</p>
+<p>The simulator has an arbitrary z-up world. For deployment design, explicitly align it to a local ENU map (x east, y north, z up) and use <code>frame: ENU_WORLD</code>. Origin and yaw alignment must be calibrated; the code does not derive them from GPS. ENU velocity [east,north,up] maps to NED [north,east,-up]. The provided enu_to_ned helper transforms velocity only. Convert full attitude via quaternions/frame rotations; do not casually swap Euler angles. A body-frame gyro must be rotated into world axes to reproduce indices 9–11. The future adapter must account for sensor mount orientation, latency, timestamps and tilted beams.</p>
+<p>A runtime snapshot includes position_enu, goal_enu, velocity_enu, rpy_enu, angular_velocity_world_enu, last_action, ranges_m (8), ranges_valid (8 booleans), estimator_valid, manual_override and battery_fraction. timestamps_s has four times in the SAME monotonic clock domain: state, ranges, goal and supervisor. All must be refreshed even when a goal is unchanged. Replay supplies recorded now_s; a live adapter must use its own monotonic clock, never a sender-controlled receipt timestamp. The 150ms freshness limit is an illustrative gate setting needing sensor-rate validation.</p>
+<p>Output contract: action [dx,dy,dz,s] = tanh(actor(normalized_observation)); desired world velocity = normalize([dx,dy,dz]) × abs(s) × speed_limit. Zero direction means zero velocity. The shadow gate caps the example at 0.3m/s and checks a one-second projected position; this is not a stopping-distance proof. In a live loop, last_action must describe what was actually sent after limits, expressed in the same four-value encoding. If a supervisor alters velocity, reconstruct the action or redesign and retrain the contract. Do not feed the unexecuted proposal back as history.</p>
+<p>Absolute altitude is not encoded directly in the policy observation. The separate position telemetry is therefore essential for safety. This release's actor is not a geofence or altitude safety controller. The pure safety gate requires valid data, conservative bounds, adequate clearance, acceptable tilt/battery and no manual override. A denied decision returns no velocity; the future supervisor decides the verified firmware fallback. A zero velocity is not universally safe when localization has failed.</p><label class="read-check"><input type="checkbox" data-read="contract"> Mark this chapter as read</label></section><section class="chapter" id="export" data-title="Export &amp; shadow"><div class="chapter-number">CHAPTER 07</div><h1>Export and shadow inference</h1>
+<p>Stop training before exporting or evaluating a run so retention cannot remove a selected generation while it is being read. Select a retained generation ID explicitly for reproducible promotion. The following defaults to best.</p>
+<pre><code class="language-bash">python Brain/src/export.py --run runs/pi5-pillars --out exports/nav-v001
+</code></pre>
+<p>This creates policy.npz, manifest.json and parity.json. The bundle contains only actor weights and frozen normalization, plus environment schema and provenance. Export compares 130 numerical probes against TensorFlow, with absolute/relative tolerance 2e-5. A mismatch fails export. This checks numerical equivalence, not navigation quality. <code>flight_qualified</code> is always false and cannot be made true by a command-line switch.</p>
+<p>Optional ONNX path:</p>
+<pre><code class="language-bash">python -m pip install -r Brain/requirements-export.txt
+python Brain/src/export.py --run runs/pi5-pillars --out exports/nav-v001-onnx --onnx
+</code></pre>
+<p>ONNX export writes explicit normalization, dense layers and tanh nodes (opset 13); ONNX Runtime CPU checks parity before publication. No tf2onnx conversion or unverified quantization is used. See <a href="https://onnxruntime.ai/docs/get-started/with-python.html">ONNX Runtime</a>.</p>
+<p>Copy the complete version directory and runtime source to the future companion computer. Inference-only NumPy mode needs Python and numpy==1.26.4; it does not require TensorFlow, the critic, PyBullet or a training server. Keep an older verified bundle for rollback. Digests detect corruption, not authenticity. Use your trusted transfer channel and compare hashes. Version directories are immutable; export refuses to overwrite an existing destination.</p>
+<pre><code class="language-bash">python Brain/src/shadow.py --bundle samples/export_smoke --input examples/shadow.jsonl --output shadow-results.jsonl
+python Brain/src/benchmark.py --bundle samples/export_smoke --iterations 2000
+</code></pre>
+<p>These sample commands work with the included tiny smoke export and <strong>send nothing to a drone</strong>. The first example record is fresh and the second stale, illustrating rejection. The replay input is already a calibrated observation snapshot, not raw MAVLink or camera data. The runtime adapter from actual sensors is still to be implemented.</p>
+<p>Benchmark reports warm actor-only p50/p95/p99 latency. It excludes sensor acquisition, synchronization, safety checks, flight-link transport and the firmware controller. Record the full loop separately on the chosen companion computer; do not call an x86 actor benchmark a Pi result. A runtime release should include the selected checkpoint ID, separate held-out evaluation report, calibration/firmware versions, latency distribution and rollback procedure.</p>
+<h2>M4 server-to-Pi transfer</h2>
+<p>After export on the Ubuntu server, run <code>python scripts/package_companion.py --bundle exports/nav-v001 --out exports/nav-v001-pi.zip</code>. Copy that ZIP to the Pi and follow its README. This packages the actor and NumPy runtime without training or simulation libraries. The full command sequence is in <a href="#pi">TRAIN_ON_SERVER.md</a>.</p><label class="read-check"><input type="checkbox" data-read="export"> Mark this chapter as read</label></section><section class="chapter" id="flight" data-title="Real-drone path"><div class="chapter-number">CHAPTER 08</div><h1>From simulation to a real drone</h1>
+<h2>Current readiness</h2>
+<p>You have an Ubuntu training server (Ryzen 5 3500X, GTX 1660 Super, 10GB RAM) and a Pi 5 with 4GB RAM for companion inference. The airframe, flight controller/firmware and sensors are undecided. This release delivers training and offline inference preparation. It has <strong>no live sensor driver, MAVLink connection, arming command, takeoff/landing controller or complete mission supervisor</strong>. The next steps below are an engineering integration plan, not a claim that the included policy can fly hardware.</p>
+<h2>Decide the physical interface first</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Required evidence before implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mission</td>
+<td>Start with short point-to-point navigation; decide indoor/outdoor and operating volume</td>
+</tr>
+<tr>
+<td>Airframe</td>
+<td>Measured all-up mass, thrust reserve, inertia/response and battery endurance</td>
+</tr>
+<tr>
+<td>Flight controller</td>
+<td>Supported board and a fixed PX4 or ArduPilot firmware version; independent RC input</td>
+</tr>
+<tr>
+<td>Localization</td>
+<td>Verified local position/velocity/attitude source suited to the site, including GPS-denied cases</td>
+</tr>
+<tr>
+<td>Ranging</td>
+<td>Eight calibrated directions or a documented scan/depth resampling method matching the contract</td>
+</tr>
+<tr>
+<td>Companion</td>
+<td>CPU architecture, power, thermals and measured end-to-end loop latency</td>
+</tr>
+<tr>
+<td>Link</td>
+<td>Supported serial/USB/network MAVLink route, voltage compatibility and tested disconnect behavior</td>
+</tr>
+</tbody>
+</table>
+<p>Use the existing off-the-shelf hardware decision. Do not select parts from the software alone or wire an unknown UART based on this guide. Obtain board-specific pinout, voltage and power documentation after selection. The Ubuntu training server stays on the ground; the Pi companion runs onboard inference. The flight controller closes the stabilization loop; the companion supplies high-level setpoints.</p>
+<h2>Build the missing adapter</h2>
+<p>Implement a SensorAdapter that collects and timestamps actual telemetry/ranges, applies frame and unit conversions, checks estimator validity and produces the exact snapshot in OBSERVATION_CONTRACT.md. Implement a MissionSupervisor that owns takeoff, navigation, goal acceptance, landing, fallback and pilot override. Implement a FlightControllerPort that accepts bounded velocity/yaw setpoints and reports mode/acknowledgment/health. Dependency injection should let this port be replaced with a recorder in tests.</p>
+<p>Begin with recording only. Carry the powered sensor package by hand and compare physical movement against ENU values and eight ray directions. Check known distances, yaw signs and altitude signs. Confirm body gyro to world rotation. Reproduce sample records through shadow.py. Never fill absent sensors with invented clear-space values.</p>
+<p>Reference control cycle for the future adapter:</p>
+<pre><code class="language-python"># Design pseudocode, NOT a runnable flight program.
+while supervisor.navigation_active:
+    snapshot = sensor_adapter.synchronized_snapshot()
+    if operator_override_or_mode_change():
+        supervisor.yield_to_pilot()
+        break
+    proposal = policy.predict(observation(snapshot))
+    decision = gate.check(proposal, snapshot, monotonic_now())
+    if not decision.allowed:
+        supervisor.enter_verified_fallback(decision.reason)
+        break
+    flight_port.send_velocity(convert_frames(decision.velocity_enu))
+    watchdog.mark_fresh_success()
+</code></pre>
+<p>The supervisor must independently detect inference stalls, process death, stale commands and control-mode changes. The example gate has no live watchdog, braking model, vertical obstacle sensing or guaranteed safe fallback. It must not be used as the sole physical safety system.</p>
+<h2>PX4 example and ArduPilot alternative</h2>
+<p>PX4 Offboard requires a setpoint/proof-of-life stream above 2Hz, present for more than a second before entry, plus suitable state estimates. Offboard-loss timeout/action are firmware settings to test. PX4 uses NED conventions for these interfaces; our policy world must be explicitly aligned and converted. See the <a href="https://docs.px4.io/v1.16/en/flight_modes/offboard">versioned PX4 guide</a>.</p>
+<p>MAVSDK may automatically resend its last setpoint. A healthy transport stream can therefore hide a stalled policy. The future supervisor must track policy freshness separately and invoke a tested fallback; do not rely only on offboard-stream loss. See <a href="https://mavsdk.mavlink.io/main/en/cpp/guide/offboard.html">MAVSDK Offboard</a>.</p>
+<p>If you select ArduPilot, implement and test its Guided-mode interface separately using the <a href="https://ardupilot.org/dev/docs/copter-commands-in-guided-mode.html">official commands</a>. PX4 parameter names and mode behavior are not interchangeable with ArduPilot. Flight-stack selection remains an open ADR.</p>
+<h2>Verification ladder</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Work</th>
+<th>Evidence required to advance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G0 Reproducible simulation</td>
+<td>Train in the matching scenario; evaluate untouched seeds and several training seeds</td>
+<td>Config, artifact hashes, test results and failure videos; meet stated targets</td>
+</tr>
+<tr>
+<td>G1 Vehicle/sensor calibration</td>
+<td>Replace Crazyflie assumptions with measured dynamics and actual sensor model</td>
+<td>Calibrated transforms, timing/noise/dropout logs, bounded mismatch</td>
+</tr>
+<tr>
+<td>G2 SITL</td>
+<td>Run the chosen real flight stack against its supported simulator and the new adapter</td>
+<td>Takeoff/navigation/landing; dropped sensor/link; stale inference; override; low battery; fence tests</td>
+</tr>
+<tr>
+<td>G3 Bench</td>
+<td>Props removed, verify links, modes, estimator and independent RC/failsafes</td>
+<td>Wiring review and timestamped test records, including process kill and frozen inference</td>
+</tr>
+<tr>
+<td>G4 Manual/shadow</td>
+<td>Prove basic airworthiness under the pilot; shadow model only</td>
+<td>Stable manual flight, accurate logged observations and expected proposed commands</td>
+</tr>
+<tr>
+<td>G5 Supervised autonomy</td>
+<td>Trained pilot, controlled bounded area, conservative limits and immediate override</td>
+<td>Repeated short flights with recorded failures, interventions and rollback readiness</td>
+</tr>
+<tr>
+<td>G6 Mission expansion</td>
+<td>Add obstacle/mission complexity one change at a time</td>
+<td>New calibration and regression evidence; agriculture remains a separate work package</td>
+</tr>
+</tbody>
+</table>
+<p>SITL means the actual flight stack is in the loop. The delivered PyBullet PID simulation is not SITL. Use a more capable computer for Gazebo/SITL if the 4GB Pi cannot run it comfortably. <a href="https://docs.px4.io/v1.16/en/simulation/">PX4 simulation documentation</a> describes supported approaches. Do not run physical exploration/RL training on an airborne vehicle.</p>
+<h2>Close the sim-to-real gap</h2>
+<p>The default simulator is a small Crazyflie model, not an arbitrary payload quadcopter. Randomizing start/goal/pillars is not dynamics randomization. Measure and implement mass/inertia, control response, drag, motor limits, wind, sensor bias/noise, missed measurements, latency and actuation delay appropriate to the selected hardware. Compare logged response to simulation, then retrain. Calibrate first; broad randomization cannot repair a wrong coordinate frame.</p>
+<p>The existing model sees privileged simulator state. Real estimates have delay and uncertainty. Also, simulated pillars are static and horizontal ray coverage is sparse. Passing these worlds does not establish outdoor navigation, moving-obstacle avoidance or crop flight. The original &gt;=90% success and &lt;1 collision/100m metrics are simulator research targets, not a real-world collision allowance. Physical release needs an appropriate hazard review, pilot procedures, site permissions and applicable local operating rules once the flight location is known.</p>
+<h2>Release and rollback record</h2>
+<p>Record: bundle ID and SHA-256; source/config; exact firmware and parameters; sensor calibration; airframe/mass/payload; held-out results; measured full-loop p95/p99 latency; tested failsafes; pilot/site/test plan; previous approved bundle. Transfer a candidate into a new directory, verify it in shadow/bench tests, and only then select it through the supervised release procedure. Never have a training job replace the active onboard model automatically. After an anomaly, return control to the pilot or the verified firmware fallback and inspect logs before another flight.</p><label class="read-check"><input type="checkbox" data-read="flight"> Mark this chapter as read</label></section><section class="chapter" id="engineering" data-title="Engineering &amp; tests"><div class="chapter-number">CHAPTER 09</div><h1>Baseline requirements and verification</h1>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Shall statement</th>
+<th>Design / verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TR-01</td>
+<td>Training shall run headlessly with one environment and configurable bounded steps</td>
+<td>pi5.json; CLI smoke</td>
+</tr>
+<tr>
+<td>TR-02</td>
+<td>A committed generation shall contain actor, critic, Adam, normalization, RNG and counters</td>
+<td>CheckpointStore; restore test</td>
+</tr>
+<tr>
+<td>TR-03</td>
+<td>latest and best shall reference complete immutable generations</td>
+<td>Atomic catalog; interrupted-save test</td>
+</tr>
+<tr>
+<td>TR-04</td>
+<td>Best selection shall use deterministic validation episodes disjoint from training and final test seeds</td>
+<td>evaluation module; split/rank tests</td>
+</tr>
+<tr>
+<td>TR-05</td>
+<td>Resume shall reject changed training/environment configuration and append metrics</td>
+<td>Run config check; CLI negative test</td>
+</tr>
+<tr>
+<td>TR-06</td>
+<td>Retention shall protect recent and best generations</td>
+<td>Store retention test</td>
+</tr>
+<tr>
+<td>TR-07</td>
+<td>Export shall embed preprocessing and preserve deterministic actions</td>
+<td>NumPy/optional ONNX parity tests</td>
+</tr>
+<tr>
+<td>RT-01</td>
+<td>Runtime shall reject nonfinite, stale, invalid or incompatible observations</td>
+<td>Contract and shadow fault tests</td>
+</tr>
+<tr>
+<td>RT-02</td>
+<td>Runtime shall bound velocity and yield on override, invalid estimator, fence breach or low battery</td>
+<td>SafetyGate tests; flight behavior pending</td>
+</tr>
+<tr>
+<td>RT-03</td>
+<td>Flight controller shall retain stabilization and independent RC/failsafes</td>
+<td>Proposed integration; bench/SITL evidence required</td>
+</tr>
+<tr>
+<td>TR-08</td>
+<td>Explicit GPU mode shall execute a GPU probe or stop before creating a run</td>
+<td>compute.py; missing-GPU rejection test; physical GPU success pending</td>
+</tr>
+<tr>
+<td>CP-01</td>
+<td>Companion package shall run without importing TensorFlow or PyBullet</td>
+<td>Isolated extracted-package test</td>
+</tr>
+<tr>
+<td>DOC-01</td>
+<td>Current behavior, deferred behavior and evidence shall be distinguished</td>
+<td>Status, ADRs, test report and HTML</td>
+</tr>
+</tbody>
+</table>
+<p>Existing NFR-01 &gt;=90% success and NFR-02 &lt;1 collision/100m are evaluation targets, not achieved results. Report path length, collisions and failures separately. A short smoke test cannot qualify a model. NFR-03 &lt;=50ms must be measured on target hardware including the full loop. NFR-04 path deviation has no implemented planner/reference path and remains unverified. No flight release gate is automatically opened by a best checkpoint.</p>
+<p>Change discipline: change observation/action/reward semantics -&gt; increment environment schema and start a new run; change physical calibration -&gt; review deployment contract and repeat verification; change acceptance targets -&gt; ADR and report. Never compare scores from different obstacle curricula as if they were the same evaluation task.</p><h1>Beta review</h1>
+<p>Reviewed all five Python source files, root and Brain README, software framing/use cases/NFRs, hardware integration records, and the supplied engineering-methodology PDF. Most hardware files are templates, not verified specifications. Preserve authorship and original roadmap.</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Consequence</th>
+<th>Resolution target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model save omits Adam slots and training counters</td>
+<td>Resume is not a continuation of optimizer state</td>
+<td>M2 full TensorFlow checkpoint + metadata</td>
+</tr>
+<tr>
+<td>best uses last 50 training episodes</td>
+<td>Biased model selection, selection changes with exploration</td>
+<td>Fixed separate validation seed suite; untouched final test suite</td>
+</tr>
+<tr>
+<td>log.csv opens with w on resume</td>
+<td>Previous evidence lost</td>
+<td>Append logs; immutable generation metadata is authoritative</td>
+</tr>
+<tr>
+<td>Multiple model files overwritten independently</td>
+<td>Interrupted save can mix generations</td>
+<td>Stage directory then rename; one atomic catalog for latest/best</td>
+</tr>
+<tr>
+<td>No retention or run compatibility check</td>
+<td>Disk growth or incompatible resumes</td>
+<td>Recent/top retention, versioned schema and configuration equality</td>
+</tr>
+<tr>
+<td>Rollout always full length</td>
+<td>Requested steps exceeded</td>
+<td>Exact upper bound</td>
+</tr>
+<tr>
+<td>Start position resets but PID controller history can persist</td>
+<td>Episode leakage in simulator dependency</td>
+<td>Explicit reset of every controller</td>
+</tr>
+<tr>
+<td>Crash and success may both be true</td>
+<td>Collision can receive success reward</td>
+<td>Crash takes priority</td>
+</tr>
+<tr>
+<td>Ranges are ray hit fractions from an offset origin</td>
+<td>Hardware unit mismatch</td>
+<td>Document and version ray conversion</td>
+</tr>
+<tr>
+<td>Range observation lacks absolute altitude</td>
+<td>Cannot independently enforce altitude fence</td>
+<td>Runtime receives separate telemetry for safety</td>
+</tr>
+<tr>
+<td>Gaussian action is clipped by simulator</td>
+<td>Large saturated actions and ambiguous export</td>
+<td>Tanh latent action policy, train on matching Gaussian latent</td>
+</tr>
+<tr>
+<td>Roadmap promises camera, imitation, ONNX and mission flights</td>
+<td>Documentation overstates implementation</td>
+<td>Record PPO baseline and explicit deferred capabilities</td>
+</tr>
+<tr>
+<td>Documentation links to absent notes</td>
+<td>Broken navigation</td>
+<td>Add notes explaining decisions, no invented reports</td>
+</tr>
+</tbody>
+</table>
+<p>Original strengths: high-level navigation separate from stabilization; off-the-shelf hardware decision; explicit manual override requirements; timeout bootstrapping already considered. These remain architectural constraints.</p><details class="adr"><summary>0002-ppo-baseline</summary><h1>ADR 0002 — Keep PPO as the beta navigation baseline</h1>
+<p>Status: accepted for this software delivery, 2026-12-01.</p>
+<p>Context: UC-01.1 and roadmap Stage 4 describe imitation learning and camera inputs. Actual beta code is TensorFlow PPO with kinematic state and horizontal ranges. Hardware is undecided and the training server is a Pi 5 with 4GB RAM.</p>
+<p>Decision: retain readable TensorFlow PPO and the high-level velocity interface. Add a 64x64 network profile and single headless environment. Use simulator experience instead of a downloaded labeled dataset. No expert planner or image classifier is claimed. Preserve roadmap ambitions as future work.</p>
+<p>Consequences: small reproducible baseline, CPU cost still uncertain on Pi; state-based simulation is not camera navigation; no automatic sim-to-real transfer. Imitation learning remains a future experiment, not silently deleted from the product roadmap.</p></details><details class="adr"><summary>0003-checkpoint-policy</summary><h1>ADR 0003 — Immutable generations and held-out selection</h1>
+<p>Status: accepted for this delivery.</p>
+<p>Persist complete model/optimizer/normalizer and RNG state, effective config, step/update counters, simulator seed state and source fingerprint. Use one atomically replaced catalog for latest and best. Stage on the same filesystem; allow one trainer per run using an OS lock. Retain the last five plus the top three evaluated generations by default. A run can retain more through configuration.</p>
+<p>Rank validation candidates by fewer crashes, then more successes, then higher return. This is a conservative project selection rule, not a theorem that the model is safe. Strict ties keep the earlier candidate. Test seeds are never used by training selection. Resume restarts an episode; physics state and partially accumulated episode return are not restored. Therefore continuation is not bit-for-bit trajectory replay.</p>
+<p>Checksums detect accidental corruption, not malicious tampering. Offline backups remain necessary; atomic rename is not a power-loss-proof storage system on every SD card.</p></details><details class="adr"><summary>0004-export-and-flight-boundary</summary><h1>ADR 0004 — Portable export before flight integration</h1>
+<p>Status: accepted for this delivery; flight-stack selection deferred.</p>
+<p>Export the deterministic actor and frozen observation normalization to a versioned NumPy bundle; optionally export the same graph to ONNX. Do not copy an optimizer checkpoint directly into a flight loop. NumPy offers a lightweight inspection/runtime path; ONNX addresses the original roadmap with a separate dependency and parity check.</p>
+<p>Implement replay/shadow inference and a pure safety gate. No real sensor or MAVLink adapter exists in this release because the flight controller, sensors and companion computer are unknown. PX4 is used as a documented example, not a finalized purchase decision. ArduPilot needs its own Guided-mode adapter and tests.</p>
+<p>Before physical autonomy: calibrate frames and sensors, model the selected airframe, measure latency, pass SITL and bench fault tests, verify RC override and firmware failsafes, then supervised bounded flight tests. A simulator checkpoint alone cannot close those gates.</p></details><details class="adr"><summary>0005-server-and-companion</summary><h1>ADR 0005 — Ubuntu training server, Pi companion</h1>
+<p>Status: accepted from user hardware clarification.</p>
+<p>Training moves to Ubuntu Server with Ryzen 5 3500X, GTX 1660 Super and 10GB RAM. Pi 5/4GB becomes the companion. Keep the 64x64 actor and observation contract so server compute changes do not enlarge onboard inference. Retain headless single-environment simulation until throughput is measured.</p>
+<p>Add explicit cpu/gpu modes; gpu must pass a device operation probe. Limit visible GPU selection to the first visible device and enable memory growth. CPU remains the CLI default. Record compute information in run artifacts and require the same mode for same-run continuation. Keep a CPU baseline because sequential simulator and small-network overhead may dominate GPU gains.</p>
+<p>Export normalization and actor weights on the server. Package only lightweight runtime/model files for the Pi. No training framework, simulator or virtual environment is transferred. Real CUDA execution and Pi timings are pending hardware-specific checks; this change does not add a flight-controller adapter.</p></details><label class="read-check"><input type="checkbox" data-read="engineering"> Mark this chapter as read</label></section><section class="chapter" id="evidence" data-title="Evidence &amp; limits"><div class="chapter-number">CHAPTER 10</div><h1>M4 verification report — Ubuntu server / Pi companion</h1>
+<p>This release changes where training runs and adds explicit compute selection and companion packaging. Hardware details are supplied by the user; tests below ran in the provided CPU-only x86_64 environment, not on the user's server or Pi.</p>
+<h2>Executed checks</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automated suite</td>
+<td><strong>28 passed</strong>, 15 upstream deprecation warnings</td>
+</tr>
+<tr>
+<td>CPU device probe</td>
+<td>Actual synchronized TensorFlow operation on CPU:0</td>
+</tr>
+<tr>
+<td>Required GPU unavailable</td>
+<td>Clear failure before a training run directory is created; no silent CPU fallback</td>
+</tr>
+<tr>
+<td>Training and resume</td>
+<td>64 steps followed by resume to exactly 96; CSV retains 32, 64 and 96 rows</td>
+</tr>
+<tr>
+<td>Server profile</td>
+<td>One full 1024-step rollout with 4 threads, 128-sample batches, update, validation and checkpoint completed on CPU</td>
+</tr>
+<tr>
+<td>NumPy export</td>
+<td>130 numerical probes; maximum absolute error 7.450580596923828e-09</td>
+</tr>
+<tr>
+<td>ONNX export</td>
+<td>Maximum absolute error 8.381903171539307e-09; export tolerance 2e-5</td>
+</tr>
+<tr>
+<td>Companion transfer package</td>
+<td>ZIP extracted; prediction works without importing TensorFlow or PyBullet; overwrite attempt rejected</td>
+</tr>
+<tr>
+<td>Existing checks</td>
+<td>Checkpoint recovery/retention, optimizer restore, seed separation, observation validation, shadow faults and frame conversion still pass</td>
+</tr>
+</tbody>
+</table>
+<p>The 96-step packaged sample is a tiny CPU smoke run with two 1-second final test episodes. It is not a trained navigation model or GPU performance result. The 1024-step server-profile run verifies execution, not convergence. Full evidence is under docs/engineering/evidence/m4/. M3's historical report is retained as TEST_REPORT_M3.md with its original evidence.</p>
+<h2>Pending on your hardware</h2>
+<p>GPU detection/operation, CUDA training and speed on the GTX 1660 Super; Ubuntu driver/release compatibility; memory/temperature/throughput measurements on the Ryzen server; ARM64 inference and full-loop timings on Pi 5; real sensors, flight-controller adapter, SITL and flight tests. No driver installation or reboot was performed on the user's server. Use the supplied compute.py GPU probe before training there.</p>
+<p>The tested Python/runtime versions remain CPython 3.11.18, TensorFlow 2.16.2, NumPy 1.26.4, Gymnasium 0.29.1, PyBullet 3.2.7 and the pinned simulator revision. Companion inference needs only NumPy. Browser checks of the updated standalone HTML are recorded separately in evidence/m4/html-check.json.</p><label class="read-check"><input type="checkbox" data-read="evidence"> Mark this chapter as read</label></section><section class="chapter" id="decisions" data-title="Decisions to make"><div class="chapter-number">CHAPTER 11</div><h1>Open decisions</h1>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Known</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training server</td>
+<td>Ubuntu Server, Ryzen 5 3500X, GTX 1660 Super, 10GB RAM</td>
+<td>Check Ubuntu release/driver; run CPU/GPU probes and benchmark throughput</td>
+</tr>
+<tr>
+<td>Mission</td>
+<td>Navigation first; agriculture in original roadmap</td>
+<td>Confirm indoor/outdoor space, goal interface and range</td>
+</tr>
+<tr>
+<td>Flight stack</td>
+<td>Not selected</td>
+<td>Choose board/firmware and record ADR</td>
+</tr>
+<tr>
+<td>Companion</td>
+<td>Pi 5, 4GB RAM</td>
+<td>Confirm 64-bit Pi OS; benchmark exported actor and complete loop</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td>Not selected</td>
+<td>Match observation contract or design a new schema and retrain</td>
+</tr>
+<tr>
+<td>Airframe</td>
+<td>Not selected</td>
+<td>Measure dynamics and power budget before transfer</td>
+</tr>
+<tr>
+<td>Flight release</td>
+<td>Not available</td>
+<td>Complete deployment ladder with recorded evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Future work is not hidden in TODO implementations: live adapters, mission supervisor, calibrated simulation, wind/latency randomization, camera perception, expert imitation and payload control are explicitly unimplemented.</p><label class="read-check"><input type="checkbox" data-read="decisions"> Mark this chapter as read</label></section><section class="chapter" id="sources" data-title="Sources"><div class="chapter-number">CHAPTER 12</div><h1>Sources and scope</h1>
+<p>Checked 1 December 2026. Project-specific behavior is grounded in the delivered code and tests. External sources explain the underlying libraries and integration constraints, not the correctness or flight readiness of Droni. Versioned PX4 v1.16 pages are examples; check the selected firmware's own version before integration.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it supports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/1707.06347">PPO paper, Schulman et al. 2017</a></td>
+<td>Rollout-based policy optimization and clipped objective</td>
+</tr>
+<tr>
+<td><a href="https://www.tensorflow.org/guide/checkpoint">TensorFlow checkpoint guide</a></td>
+<td>Trackable model and optimizer state</td>
+</tr>
+<tr>
+<td><a href="https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/">Gymnasium time limits</a></td>
+<td>Termination versus truncation and bootstrapping</td>
+</tr>
+<tr>
+<td><a href="https://github.com/utiasDSL/gym-pybullet-drones/tree/3d7b12edd4915a27e6cec9f2c0eb4b5479f7735e">Pinned simulator</a></td>
+<td>Crazyflie model, PyBullet physics, velocity action PID</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/tensorflow/2.16.2/#files">TensorFlow 2.16.2 files</a></td>
+<td>Pinned platform wheel listing</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/pybullet/3.2.7/#files">PyBullet 3.2.7 files</a></td>
+<td>Pinned source distribution and wheel listing</td>
+</tr>
+<tr>
+<td><a href="https://www.tensorflow.org/install/pip">TensorFlow installation</a></td>
+<td>Python/platform compatibility and ARM CPU packages</td>
+</tr>
+<tr>
+<td><a href="https://www.raspberrypi.com/products/raspberry-pi-5/">Raspberry Pi 5</a></td>
+<td>Power and active cooling guidance</td>
+</tr>
+<tr>
+<td><a href="https://docs.px4.io/v1.16/en/flight_modes/offboard">PX4 Offboard v1.16</a></td>
+<td>Setpoint stream, coordinate frames and offboard loss behavior</td>
+</tr>
+<tr>
+<td><a href="https://mavsdk.mavlink.io/main/en/cpp/guide/offboard.html">MAVSDK Offboard</a></td>
+<td>Offboard API behavior and automatic setpoint resending</td>
+</tr>
+<tr>
+<td><a href="https://docs.px4.io/v1.16/en/simulation/">PX4 simulation</a></td>
+<td>SITL and hardware simulation workflow</td>
+</tr>
+<tr>
+<td><a href="https://ardupilot.org/dev/docs/copter-commands-in-guided-mode.html">ArduPilot Guided commands</a></td>
+<td>Alternative firmware's command interface</td>
+</tr>
+<tr>
+<td><a href="https://onnxruntime.ai/docs/get-started/with-python.html">ONNX Runtime Python</a></td>
+<td>CPU inference sessions</td>
+</tr>
+</tbody>
+</table>
+<p>Internal primary references: original docs/software/0-framing/roadmap.md, use-cases.md, nfr.md, off-the-shelf hardware ADR and ENGINEERING-ROADMAP.pdf. The delivered architecture applies separation of concerns and traceability; it does not claim certification against ISO standards.</p>
+<p>M4 server setup references: <a href="https://documentation.ubuntu.com/server/how-to/graphics/install-nvidia-drivers/">Ubuntu NVIDIA drivers</a>, <a href="https://www.tensorflow.org/install/pip">TensorFlow GPU installation</a>, <a href="https://www.tensorflow.org/install/source#gpu">TensorFlow tested build combinations</a>, <a href="https://docs.astral.sh/uv/getting-started/installation/">uv installation</a> and <a href="https://docs.astral.sh/uv/guides/install-python/">isolated Python management</a>. These describe installation mechanisms; they are not evidence of a test on the user's actual server.</p><label class="read-check"><input type="checkbox" data-read="sources"> Mark this chapter as read</label></section><footer>Droni · Hamza Ahmed, Haider Ali and Hussain Sarhan<br>Engineering delivery M4 · Sources and verification scope are included above.<br>Interactive examples are illustrative. No live telemetry or flight commands are used.</footer></main><script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.chapter table').forEach(t=>{if(!t.parentElement.classList.contains('table-wrap')){const w=document.createElement('div');w.className='table-wrap';t.before(w);w.append(t)}});
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Copy';b.className='copy';b.setAttribute('aria-label','Copy code');b.onclick=async()=>{const value=p.querySelector('code')?.textContent||Array.from(p.childNodes).filter(n=>n!==b).map(n=>n.textContent).join('');try{await navigator.clipboard.writeText(value);b.textContent='Copied'}catch{const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();document.execCommand('copy');t.remove();b.textContent='Copied'}setTimeout(()=>b.textContent='Copy',1500)};p.append(b)});
+const checks=[...document.querySelectorAll('[data-read]')];let saved={};try{saved=JSON.parse(localStorage.getItem('droni-guide-progress')||'{}')}catch{}
+function progress(){const n=checks.filter(c=>c.checked).length;$('#readProgress').value=n;$('#readCount').textContent=n+' / '+checks.length+' chapters read';try{localStorage.setItem('droni-guide-progress',JSON.stringify(Object.fromEntries(checks.map(c=>[c.dataset.read,c.checked]))))}catch{}}
+checks.forEach(c=>{c.checked=!!saved[c.dataset.read];c.onchange=progress});progress();
+const chapters=[...document.querySelectorAll('.chapter')];$('#search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();let count=0;chapters.forEach(s=>{const ok=!q||s.textContent.toLowerCase().includes(q);s.hidden=!ok;if(ok)count++;document.querySelector('[data-nav="'+s.id+'"]').style.display=ok?'':'none'});$('#noResults').style.display=count?'none':'block';$('#filterStatus').textContent=q?count+' matching chapters':'12 chapters · works offline · sources included'});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===e.target.id))}}),{rootMargin:'-10% 0px -70% 0px'});chapters.forEach(c=>observer.observe(c));
+const fields=[['dx','East direction',1],['dy','North direction',0],['dz','Up direction',0],['speed','Speed fraction',.5]];
+fields.forEach(([id,label,value])=>{const row=document.createElement('div');row.className='slider-row';row.innerHTML='<label for="'+id+'">'+label+'<span id="'+id+'Value"></span></label><input id="'+id+'" type="range" min="-1" max="1" step="0.05" value="'+value+'">';$('#sliders').append(row)});
+function velocity(){const a=fields.map(([id])=>{const v=Number($('#'+id).value);$('#'+id+'Value').textContent=v.toFixed(2);return v});const norm=Math.hypot(...a.slice(0,3));const v=a.slice(0,3).map(x=>norm>1e-9?x/norm*Math.abs(a[3]):0);$('#velocityValues').textContent='Limit = 1.00 m/s\nENU = ['+v.map(x=>x.toFixed(3)).join(', ')+'] m/s\nNED = ['+[v[1],v[0],-v[2]].map(x=>x.toFixed(3)).join(', ')+'] m/s';$('#velocityValues').style.whiteSpace='pre-wrap';$('#vectorArrow').setAttribute('x2',150+v[0]*85);$('#vectorArrow').setAttribute('y2',130-v[1]*85)}
+fields.forEach(([id])=>$('#'+id).oninput=velocity);velocity();
+const generations=[{g:1,c:.3,s:.2,r:-5},{g:2,c:.1,s:.6,r:3},{g:3,c:0,s:.5,r:4},{g:4,c:.2,s:.9,r:10},{g:5,c:0,s:.7,r:7}];let shown=1;
+function checkpoint(){const rows=generations.slice(0,shown),best=[...rows].sort((a,b)=>a.c-b.c||b.s-a.s||b.r-a.r)[0];$('#generationRows').innerHTML=rows.map(x=>'<tr><td>g'+x.g+'</td><td>'+Math.round(x.c*100)+'%</td><td>'+Math.round(x.s*100)+'%</td><td>'+x.r+'</td><td>'+(x.g===shown?'<span class="badge latest">latest</span>':'')+(x.g===best.g?'<span class="badge">best</span>':'')+'</td></tr>').join('');$('#generationExplanation').textContent='Latest: g'+shown+'. Best: g'+best.g+'. '+(shown===4?'Generation 4 has higher success but more crashes, so generation 3 stays best.':'The catalog records both pointers independently.');$('#nextGeneration').disabled=shown===5}
+$('#nextGeneration').onclick=()=>{shown=Math.min(5,shown+1);checkpoint()};$('#resetGenerations').onclick=()=>{shown=1;checkpoint()};checkpoint();
+document.querySelectorAll('#quiz button').forEach(b=>b.onclick=()=>{$('#quizFeedback').textContent=b.dataset.correct==='true'?'Correct. Validation ranking belongs to one run; flight release needs separate evidence.':'Try again. A best checkpoint is a model-selection result, not a flight qualification.'});
+$('#printGuide').onclick=()=>window.print();
+</script></body></html>
