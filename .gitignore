@@ -8,3 +8,5 @@ vendor/
 *.log
 build/
 wheelhouse/
+.venv5060/
+.venv311/
