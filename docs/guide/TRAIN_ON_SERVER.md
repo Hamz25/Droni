@@ -128,6 +128,16 @@ Warm-start preserves learned model/normalizer weights but resets optimizer and c
 
 Latest five and best three generations are retained by default, with overlaps stored once. Models remain on the server for continuation. Read CHECKPOINTS.md for retention, backups and recovery.
 
+## 4b. Field missions (M5)
+Train the field task, ideally warm-started from the obstacle model above, then browse and fly the saves:
+
+```bash
+python Brain/src/train.py --config Brain/config/server_field.json --device gpu --steps 2000000 --out runs/field --init-from runs/server-pillars/generations/BEST_GENERATION_ID
+python Brain/ui/server.py --runs runs
+```
+
+When the step budget is reached the trainer flies the latest generation, and the best one too when it differs, saving a replay of each; `--play-after latest|best|none` changes that. Reach the UI from your laptop through `ssh -L 8765:127.0.0.1:8765 USER@SERVER`. Details: [FIELD_MISSIONS.md](FIELD_MISSIONS.md) and [SAVES_UI.md](SAVES_UI.md).
+
 ## 5. Export on the server and package for the Pi
 Stop training before export so retention cannot race file reads. The export can run on CPU even when training used the GPU:
 

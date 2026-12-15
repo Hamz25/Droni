@@ -1,4 +1,10 @@
+# Brain/src/drone_env.py
 """GoToTargetAviary - 'navigate to a target while avoiding obstacles' for RL.
+
+MISSION MODE (optional `mission` config, see mission.py): a field area holds several
+random waypoints. The observation is unchanged: goal_rel always points at the ACTIVE
+waypoint. Reaching it pays `waypoint_bonus` and activates the next one; reaching the
+last one is success. Without `mission`, behaviour is the original single-target task.
 
 Matches your roadmap, Option B: the neural network only decides WHERE TO GO (a velocity
 command). A PID controller (the stand-in for PX4/ArduPilot) keeps the drone stable.
@@ -21,6 +27,7 @@ import numpy as np
 import pybullet as p
 from gymnasium import spaces
 from config import ENV_SCHEMA
+from mission import MissionSpec
 
 from gym_pybullet_drones.envs.BaseRLAviary import BaseRLAviary
 from gym_pybullet_drones.utils.enums import DroneModel, Physics, ActionType, ObservationType
@@ -34,9 +41,13 @@ class GoToTargetAviary(BaseRLAviary):
     Z_MIN, Z_MAX = 0.05, 3.0
 
     def __init__(self, gui=False, ctrl_freq=30, pyb_freq=240, episode_len_sec=15.0,
-                 n_obstacles=0, speed_limit=1.0, seed=None):
+                 n_obstacles=0, speed_limit=1.0, seed=None, mission=None):
         self.EPISODE_LEN_SEC = episode_len_sec
         self.n_obstacles = n_obstacles
+        self.mission = MissionSpec(mission) if mission is not None else None
+        self.waypoints = np.array([[1.0, 0.0, 1.0]])
+        self.wp_index = 0
+        self._wp_marker_ids = []
         self.rng = np.random.default_rng(seed)
         self.target = np.array([1.0, 0.0, 1.0])
         self._obstacle_specs = []       # (x, y, radius)
@@ -69,12 +80,52 @@ class GoToTargetAviary(BaseRLAviary):
                                       rgbaColor=[0.8, 0.3, 0.2, 1], physicsClientId=self.CLIENT)
             uid = p.createMultiBody(0, col, vis, [x, y, 1.5], physicsClientId=self.CLIENT)
             self._obstacle_ids.append(uid)
-        # visual marker for the target (no collision)
-        vis = p.createVisualShape(p.GEOM_SPHERE, radius=0.12, rgbaColor=[0.1, 0.9, 0.2, 0.7],
-                                  physicsClientId=self.CLIENT)
-        p.createMultiBody(0, -1, vis, self.target.tolist(), physicsClientId=self.CLIENT)
+        # visual markers for the waypoints (no collision): active = green, next = yellow
+        self._wp_marker_ids = []
+        for i, wp in enumerate(self.waypoints):
+            vis = p.createVisualShape(p.GEOM_SPHERE, radius=0.12, rgbaColor=self._marker_rgba(i),
+                                      physicsClientId=self.CLIENT)
+            self._wp_marker_ids.append(p.createMultiBody(0, -1, vis, wp.tolist(),
+                                                         physicsClientId=self.CLIENT))
+        if self.GUI and self.mission is not None:
+            self._draw_area()
+
+    def _marker_rgba(self, i):
+        if i < self.wp_index:
+            return [0.55, 0.55, 0.55, 0.5]   # visited
+        return [0.1, 0.9, 0.2, 0.75] if i == self.wp_index else [0.95, 0.75, 0.1, 0.6]
+
+    def _draw_area(self):
+        """GUI only: field boundary, planned route and a camera that fits the field."""
+        p.removeAllUserDebugItems(physicsClientId=self.CLIENT)
+        poly = self.mission.polygon
+        for a, b in zip(poly, np.roll(poly, -1, axis=0)):
+            p.addUserDebugLine([a[0], a[1], 0.02], [b[0], b[1], 0.02], [0.2, 0.6, 0.2], 3,
+                               physicsClientId=self.CLIENT)
+        route = [self.INIT_XYZS[0]] + list(self.waypoints)
+        for a, b in zip(route[:-1], route[1:]):
+            p.addUserDebugLine(list(a), list(b), [0.95, 0.75, 0.1], 1, physicsClientId=self.CLIENT)
+        for i, wp in enumerate(self.waypoints):
+            p.addUserDebugText(str(i + 1), [wp[0], wp[1], wp[2] + 0.25], [0.1, 0.1, 0.1], 1.2,
+                               physicsClientId=self.CLIENT)
+        lo, hi = poly.min(0), poly.max(0)
+        p.resetDebugVisualizerCamera(cameraDistance=float(max(3.0, 0.9 * np.max(hi - lo))),
+                                     cameraYaw=-30, cameraPitch=-55,
+                                     cameraTargetPosition=[*((lo + hi) / 2).tolist(), 0.0],
+                                     physicsClientId=self.CLIENT)
+
+    def _activate(self, index):
+        """Make waypoint `index` the goal and recolour the GUI markers."""
+        self.wp_index = index
+        self.target = self.waypoints[min(index, len(self.waypoints) - 1)].copy()
+        if self.GUI:
+            for i, uid in enumerate(self._wp_marker_ids):
+                p.changeVisualShape(uid, -1, rgbaColor=self._marker_rgba(i), physicsClientId=self.CLIENT)
 
     def _sample_scenario(self):
+        self.wp_index = 0
+        if self.mission is not None:
+            return self._sample_mission()
         start = np.array([self.rng.uniform(-0.5, 0.5), self.rng.uniform(-0.5, 0.5),
                           self.rng.uniform(0.8, 1.2)])
         while True:
@@ -83,6 +134,7 @@ class GoToTargetAviary(BaseRLAviary):
             if np.linalg.norm(tgt - start) > 1.2:
                 break
         self.target = tgt
+        self.waypoints = tgt[None, :].copy()
         self._obstacle_specs = []
         tries = 0
         while len(self._obstacle_specs) < self.n_obstacles and tries < 200:
@@ -95,6 +147,30 @@ class GoToTargetAviary(BaseRLAviary):
                 continue
             self._obstacle_specs.append((x, y, r))
         self.INIT_XYZS = start[None, :]
+
+    def _sample_mission(self):
+        sc = self.mission.sample(self.rng)
+        self.waypoints = sc.waypoints
+        self.target = self.waypoints[0].copy()
+        self._obstacle_specs = []
+        clear_of = [sc.start[:2]] + [w[:2] for w in sc.waypoints]
+        for _ in range(self.n_obstacles):
+            spec = self.mission.obstacle(self.rng, clear_of)
+            if spec is not None:
+                self._obstacle_specs.append(spec)
+        self.INIT_XYZS = sc.start[None, :]
+
+    def scenario(self):
+        """Plain-data description of the current episode (for replays and the UI)."""
+        poly = self.mission.polygon.tolist() if self.mission is not None else [
+            [-self.ARENA, -self.ARENA], [self.ARENA, -self.ARENA],
+            [self.ARENA, self.ARENA], [-self.ARENA, self.ARENA]]
+        return dict(area=poly, start=self.INIT_XYZS[0].tolist(), waypoints=self.waypoints.tolist(),
+                    obstacles=[list(o) for o in self._obstacle_specs],
+                    reach_radius=self._reach_radius(), mission=self.mission is not None)
+
+    def _reach_radius(self):
+        return self.mission.reach_radius if self.mission is not None else 0.25
 
     # ---------- gym API ----------
     def reset(self, seed=None, options=None):
@@ -162,20 +238,31 @@ class GoToTargetAviary(BaseRLAviary):
             if c[2] in self._obstacle_ids:
                 self._collided = True
 
-        success = dist < 0.25
-        out_of_bounds = (abs(pos[0]) > self.ARENA or abs(pos[1]) > self.ARENA
-                         or pos[2] < self.Z_MIN or pos[2] > self.Z_MAX)
+        reached = dist < self._reach_radius()
+        if self.mission is None:
+            outside = abs(pos[0]) > self.ARENA or abs(pos[1]) > self.ARENA
+        else:
+            outside = self.mission.outside(pos[0], pos[1]) > self.mission.geofence_margin
+        out_of_bounds = outside or pos[2] < self.Z_MIN or pos[2] > self.Z_MAX
         flipped = abs(rpy[0]) > 1.0 or abs(rpy[1]) > 1.0
         crashed = self._collided or out_of_bounds or flipped
-        success = success and not crashed
+        last = self.wp_index == len(self.waypoints) - 1
+        success = reached and last and not crashed
 
+        if reached and not last and not crashed:
+            # Intermediate waypoint: bonus, then the next waypoint becomes the goal.
+            reward += self.mission.waypoint_bonus
+            self._activate(self.wp_index + 1)
+            self._prev_dist = float(np.linalg.norm(self.target - pos))
         if success:
             reward += 10.0
         elif crashed:
             reward -= 10.0
+        done_count = self.wp_index + (1 if success else 0)
         info = {"success": bool(success), "crashed": bool(crashed), "distance": dist,
                 "collision": bool(self._collided), "out_of_bounds": bool(out_of_bounds),
-                "flipped": bool(flipped)}
+                "flipped": bool(flipped), "waypoints_reached": int(done_count),
+                "waypoints_total": int(len(self.waypoints)), "waypoint_index": int(self.wp_index)}
         return float(reward), bool(success or crashed), info
 
     def _computeTruncated(self):

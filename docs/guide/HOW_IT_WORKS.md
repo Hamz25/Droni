@@ -3,7 +3,7 @@
 ## Three different jobs
 **Training** changes network weights from simulated experience. **Evaluation** runs a frozen policy in separate worlds and measures it. **Inference** only computes actions from observations; the drone does not learn during inference. A best checkpoint is a selection result, not a flight authorization.
 
-The current mission is deliberately narrow: begin airborne, move toward a sampled target, avoid cylindrical pillars, and stop the episode on success, crash or timeout. This release does not launch a drone from the ground, process images, recognize plants, or land. The original mission vision still includes those tasks, but each requires its own components and evidence.
+The original task is deliberately narrow: begin airborne, move toward a sampled target, avoid cylindrical pillars, and stop the episode on success, crash or timeout. M5 adds **field missions**: an area (rectangle or polygon) with several random waypoints visited in a short order; the observation still points at one active waypoint at a time (see [FIELD_MISSIONS.md](FIELD_MISSIONS.md)). This release does not launch a drone from the ground, process images, recognize plants, or land. The original mission vision still includes those tasks, but each requires its own components and evidence.
 
 ## One decision
 The environment produces 24 numbers. Three describe goal minus position; three are linear velocity; three are roll/pitch/yaw; three are angular velocity; four remember the previous executed action; eight describe horizontal range measurements. RunningMeanStd subtracts a learned mean, divides by standard deviation and clips each normalized value to [-10,10]. These exact statistics travel with the model.
@@ -28,10 +28,12 @@ The simulator's PID converts desired velocity to rotor commands for the Crazyfli
 ## Reward in this code
 Reward = 5 × distance improvement − 0.005 time cost − 0.01 × (abs(roll)+abs(pitch)). When the closest normalized range is below 0.25, add a proximity penalty up to 0.1. Add 10 for safe goal arrival; subtract 10 for a crash. Success threshold is 0.25m. A crash includes obstacle contact, leaving the arena/altitude bounds, or roll/pitch above 1 radian. Crash overrides a simultaneous arrival.
 
+In a field mission, reaching an intermediate waypoint adds `waypoint_bonus` (5 by default) and immediately makes the next waypoint the goal; the progress term restarts from the new distance so switching targets is never punished. Only the last waypoint gives +10 and success. "Arena bounds" become the field polygon plus `geofence_margin`.
+
 This reward is a design choice. It can have loopholes. Return, success, collisions, timeouts and path length must be inspected together. Tuning reward changes the experiment and requires a new run. Training has no smooth-action penalty despite last_action being observed; memory alone does not enforce smoothness.
 
 ## Read the code in this order
-config.py → drone_env.py → ppo_tf.py → evaluation.py → checkpoints.py → train.py → policy.py → export.py → safety.py → shadow.py. Each file has one main responsibility. tests/test_training.py verifies learning/persistence behavior; tests/test_runtime.py verifies exported inference and contract rejection.
+config.py → mission.py → drone_env.py → ppo_tf.py → evaluation.py → checkpoints.py → train.py → play.py → policy.py → export.py → safety.py → shadow.py. The saves UI is Brain/ui/server.py with Brain/ui/index.html. Each file has one main responsibility. tests/test_training.py verifies learning/persistence behavior; tests/test_runtime.py verifies exported inference and contract rejection; tests/test_mission.py verifies areas, waypoint sampling, ordering, progression and replays; tests/test_ui.py verifies the saves UI server.
 
 ## Terms
 | Term | Meaning here |
@@ -48,5 +50,10 @@ config.py → drone_env.py → ppo_tf.py → evaluation.py → checkpoints.py �
 | Test | Worlds reserved for final evaluation, never checkpoint selection |
 | SITL | Real flight-stack software running against a simulator |
 | Shadow mode | Compute and log decisions without controlling a vehicle |
+| Mission | One episode across a field: start, ordered waypoints, obstacles |
+| Waypoint rate | Share of all planned waypoints reached during validation |
+| Replay | Recorded simulated flight of one save, viewable in the saves UI |
 
 In M4, compute.py configures the selected TensorFlow device before any model is constructed. scripts/package_companion.py assembles the inference-only transfer ZIP. Training runs on Ubuntu; the Pi uses the portable actor without the training stack.
+
+M5 adds mission.py (area geometry, waypoint sampling and ordering), play.py (fly any save and record a replay) and the saves UI. Algorithm choices and their evidence are in [ALGORITHMS.md](ALGORITHMS.md).

@@ -1,4 +1,4 @@
-# Droni — M4
+# Droni — M5
 Autonomous navigation project by Hamza Ahmed (Spoon), Haider Ali, and Hussain Sarhan (V1P3R). Original authorship and license retained.
 
 **M4 is cumulative: no M1, M2 or M3 installation is required.** Ubuntu Server (Ryzen 5 3500X, GTX 1660 Super, 10GB RAM) trains the policy. Raspberry Pi 5 (4GB) runs the exported actor as the companion computer. The flight controller, sensors and airframe are not selected yet.
@@ -11,6 +11,14 @@ python Brain/src/compute.py --device gpu
 python Brain/src/train.py --config Brain/config/server.json --device gpu --steps 500000 --out runs/server-empty
 python Brain/src/train.py --config Brain/config/server.json --device gpu --steps 1000000 --out runs/server-empty --resume
 ```
+
+**M5 field missions:** an area (rectangle or polygon) with random waypoints, a saves UI and a sourced algorithms report.
+```bash
+python Brain/src/train.py --config Brain/config/server_field.json --device gpu --steps 2000000 --out runs/field
+python Brain/src/play.py --run runs/field --checkpoint best          # add --gui on a desktop
+python Brain/ui/server.py --runs runs                                 # then open http://127.0.0.1:8765
+```
+When training reaches its step budget it flies the latest generation (and the best one, if different) and saves replays. See [field missions](docs/guide/FIELD_MISSIONS.md), [saves UI](docs/guide/SAVES_UI.md) and [algorithms and why](docs/guide/ALGORITHMS.md) (also as Droni_Algorithms.pdf).
 
 CPU mode uses --device cpu. GPU mode never silently falls back. Latest five and best three generations are retained by default. See [checkpoints](docs/guide/CHECKPOINTS.md) for full restoration and backup rules.
 

@@ -4,7 +4,7 @@ Schema: `droni-state24-tanh4-v2`. Training and runtime must agree on every index
 
 | Indices | Values | Units / convention |
 |---|---|---|
-| 0–2 | goal position minus vehicle position | meters, calibrated world x/y/z |
+| 0–2 | goal position minus vehicle position | meters, calibrated world x/y/z; in a mission the goal is the ACTIVE waypoint |
 | 3–5 | linear velocity | m/s, world axes |
 | 6–8 | roll, pitch, yaw | radians, simulator quaternion-to-Euler convention |
 | 9–11 | angular velocity | rad/s, WORLD axes, as returned by PyBullet |
@@ -20,3 +20,5 @@ A runtime snapshot includes position_enu, goal_enu, velocity_enu, rpy_enu, angul
 Output contract: action [dx,dy,dz,s] = tanh(actor(normalized_observation)); desired world velocity = normalize([dx,dy,dz]) × abs(s) × speed_limit. Zero direction means zero velocity. The shadow gate caps the example at 0.3m/s and checks a one-second projected position; this is not a stopping-distance proof. In a live loop, last_action must describe what was actually sent after limits, expressed in the same four-value encoding. If a supervisor alters velocity, reconstruct the action or redesign and retrain the contract. Do not feed the unexecuted proposal back as history.
 
 Absolute altitude is not encoded directly in the policy observation. The separate position telemetry is therefore essential for safety. This release's actor is not a geofence or altitude safety controller. The pure safety gate requires valid data, conservative bounds, adequate clearance, acceptable tilt/battery and no manual override. A denied decision returns no velocity; the future supervisor decides the verified firmware fallback. A zero velocity is not universally safe when localization has failed.
+
+Field missions (M5) keep this schema unchanged. The mission layer owns the waypoint list and replaces `goal_enu` with the next waypoint when the drone is within the reach radius. On a real vehicle that switch belongs to the supervisor/mission manager, together with the geofence check against the field polygon; the policy never sees the list or the field boundary.

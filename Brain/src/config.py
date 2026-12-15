@@ -1,3 +1,4 @@
+# Brain/src/config.py
 """Versioned training configuration, separate from CLI orchestration."""
 import hashlib
 import json
@@ -32,8 +33,13 @@ def load_config(path):
     if not 0 < a["lr"] < 1 or any(type(a[k]) is not int or a[k] < 1 for k in ("epochs", "batch_size")):
         raise ValueError("Invalid learning parameters")
     e = c["environment"]
-    if set(e) != {"n_obstacles", "ctrl_freq", "pyb_freq", "episode_len_sec", "speed_limit"}:
+    base = {"n_obstacles", "ctrl_freq", "pyb_freq", "episode_len_sec", "speed_limit"}
+    if not base <= set(e) <= base | {"mission"}:
         raise ValueError("Invalid environment configuration")
+    if "mission" in e:
+        from mission import normalize
+        # Defaults are filled in here so run.json records the full effective mission.
+        e["mission"] = normalize(e["mission"])
     if type(e["n_obstacles"]) is not int or not 0 <= e["n_obstacles"] <= 10:
         raise ValueError("n_obstacles must be 0..10")
     if any(type(e[k]) is not int or e[k] < 1 for k in ("ctrl_freq", "pyb_freq")) or e["pyb_freq"] % e["ctrl_freq"]:

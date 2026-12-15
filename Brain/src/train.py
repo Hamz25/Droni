@@ -1,6 +1,12 @@
-"""Run from the repository root. See docs/guide/TRAIN_ON_SERVER.md."""
+# Brain/src/train.py
+"""Run from the repository root. See docs/guide/TRAIN_ON_SERVER.md.
+
+When the requested steps are reached, the latest generation is flown once in the simulator,
+then the best generation too if it differs (--play-after both|latest|best|none). Their
+replays are saved for the saves UI."""
 import argparse
 import csv
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -20,6 +26,11 @@ def main():
     ap.add_argument("--device", choices=["cpu", "gpu"], default="cpu", help="GPU mode requires a working GPU; it never silently falls back")
     ap.add_argument("--resume", action="store_true", help="continue latest in the same run")
     ap.add_argument("--init-from", help="warm-start from retained generation directory into a NEW run")
+    ap.add_argument("--play-after", choices=["both", "latest", "best", "none"], default="both",
+                    help="after reaching --steps, fly the latest generation (and the best one too when "
+                         "it differs, with 'both') and save replays")
+    ap.add_argument("--play-gui", action="store_true", help="open the PyBullet window for that flight")
+    ap.add_argument("--play-episodes", type=int, default=1)
     args = ap.parse_args()
     if args.steps < 1 or (args.resume and args.init_from):
         ap.error("steps must be positive; resume and init-from are exclusive")
@@ -33,6 +44,7 @@ def main():
     from evaluation import evaluate, rank
     tf.keras.utils.set_random_seed(c["seed"])
     out = Path(args.out)
+    finished = False
     with run_lock(out):
         store = CheckpointStore(out, c["keep_last"], c["keep_best"])
         run_file = out / "run.json"
@@ -86,7 +98,7 @@ def main():
             return env.reset(seed=int(scenario_rng.integers(0, 100000)))[0]
         obs = reset()
         start_time, start_steps = time.monotonic(), steps
-        fields = ["generation", "steps", "episodes", "policy_loss", "value_loss", "approx_kl", "train_steps_per_s", "validation_success", "validation_crash"]
+        fields = ["generation", "steps", "episodes", "policy_loss", "value_loss", "approx_kl", "train_steps_per_s", "validation_success", "validation_crash", "validation_waypoints"]
         log_path = out / "metrics.csv"
         try:
             with log_path.open("a", newline="") as log:
@@ -120,6 +132,7 @@ def main():
                     if generation % c["eval_every"] == 0 or steps == args.steps or stop[0]:
                         result = evaluate(agent, lambda: GoToTargetAviary(gui=False, **c["environment"]), c["validation_seeds"])
                     state = dict(generation=generation, steps=steps, episodes=episodes,
+                                 saved_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                  scenario_rng=scenario_rng.bit_generator.state,
                                  env_schema=ENV_SCHEMA, validation=result, statistics=stats,
                                  provenance=provenance, compute=compute_info)
@@ -127,12 +140,51 @@ def main():
                     row = dict(generation=generation, steps=steps, episodes=episodes, **stats,
                                train_steps_per_s=(steps-start_steps)/(time.monotonic()-start_time),
                                validation_success=result["success_rate"] if result else "",
-                               validation_crash=result["crash_rate"] if result else "")
+                               validation_crash=result["crash_rate"] if result else "",
+                               validation_waypoints=result["waypoint_rate"] if result else "")
                     writer.writerow(row)
                     log.flush()
                     print(json.dumps({"saved": name, **row}), flush=True)
+                finished = steps >= args.steps and not stop[0]
         finally:
             env.close()
+    if finished and args.play_after != "none":
+        play_after_training(out, args.play_after, args.play_gui, args.play_episodes)
+
+
+def play_after_training(out, selector, gui, episodes):
+    """Compare latest and best, then fly them. Never fails the training run."""
+    if selector == "none":
+        return
+    from checkpoints import CheckpointStore
+    from play import play, report, gui_available
+    catalog = CheckpointStore(out).catalog()
+    for label in ("latest", "best"):
+        name = catalog.get(label)
+        if not name:
+            continue
+        v = json.loads((out / "generations" / name / "state.json").read_text()).get("validation")
+        if v:
+            print(f"{label:6} {name}: success {v['success_rate']:.0%}, crash {v['crash_rate']:.0%}, "
+                  f"waypoints {v.get('waypoint_rate', v['success_rate']):.0%}", flush=True)
+    differ = bool(catalog["best"]) and catalog["best"] != catalog["latest"]
+    if selector == "both":
+        targets = ["latest", "best"] if differ else ["latest"]
+    elif selector == "best" and not catalog["best"]:
+        targets = ["latest"]
+    else:
+        targets = [selector]
+    if selector == "latest" and differ:
+        print("Note: best differs from latest. Fly it with: python Brain/src/play.py "
+              f"--run {out} --checkpoint best", flush=True)
+    if gui and not gui_available():
+        print("No desktop session found; playing headless (replays still saved).", flush=True)
+        gui = False
+    for target in targets:
+        try:
+            print(report(play(out, target, episodes=episodes, gui=gui)), flush=True)
+        except Exception as exc:  # training work is already committed; report and continue
+            print(f"Post-training play of {target} skipped: {exc}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+# Brain/src/checkpoints.py
 """Transactional generation repository. Linux advisory lock: one writer per run."""
 from contextlib import contextmanager
 from pathlib import Path
@@ -99,7 +100,8 @@ class CheckpointStore:
             finally:
                 os.close(fd)
             entries = catalog["entries"] + [{"id": name, "generation": state["generation"],
-                                            "steps": state["steps"], "score": score}]
+                                            "steps": state["steps"], "score": score,
+                                            "saved_at": state.get("saved_at")}]
             ranked = sorted([e for e in entries if e["score"] is not None],
                             key=lambda e: tuple(e["score"]), reverse=True)
             keep = {e["id"] for e in entries[-self.keep_last:] + ranked[:self.keep_best]}

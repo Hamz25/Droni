@@ -1,0 +1,465 @@
+<!doctype html>
+<!-- Brain/ui/index.html — served by Brain/ui/server.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Droni · Saves</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%2310283c%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.4%22 fill=%22%23e5a93c%22/%3E%3C/svg%3E">
+<style>
+:root{--ink:#172e42;--muted:#5b7183;--paper:#f3f6f9;--card:#fff;--nav:#10283c;--nav2:#173852;--blue:#276bba;--line:#dbe4ec;--mint:#e1f4eb;--green:#2f8f4e;--gold:#e5a93c;--red:#c4493d;--field:#e6f2df;--field-line:#4d9a52}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px}
+button:hover{border-color:#9fb4c6}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.primary:hover{background:#1f5c9f}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.icon{padding:4px 8px;border:0;background:transparent;color:var(--muted)}
+button.icon:hover{color:var(--blue);background:#eef4fa}
+input,select{border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:#fff}
+input:focus,select:focus,button:focus-visible{outline:2px solid #9cc3ea;outline-offset:1px}
+header{display:flex;align-items:center;gap:18px;background:var(--nav);color:#eaf1f8;padding:12px 22px}
+.brand{font-weight:800;letter-spacing:4px;font-size:20px}.brand span{color:var(--gold)}
+.crumb{color:#a9c0d3;font-size:13px}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--nav2);color:#cfe0ee;white-space:nowrap}
+.pill.ok{background:#1d5a3a;color:#d7f5e3}
+header .spacer{flex:1}
+header button{background:var(--nav2);border-color:#2b4d68;color:#eaf1f8}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100% - 52px)}
+aside{background:#fff;border-right:1px solid var(--line);padding:16px 12px;overflow:auto}
+aside h2,.panel h2{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.run{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:10px;padding:9px 11px;margin-bottom:6px;background:transparent}
+.run:hover{background:#f3f7fb}
+.run.active{background:#eaf2fb;border-color:#bcd4ee}
+.run b{display:block;font-size:14px;word-break:break-all}
+.run small{color:var(--muted);display:block}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:#eef2f6;color:#46607a;margin-right:4px}
+.tag.field{background:var(--mint);color:#24663e}
+main{padding:18px 22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.toolbar label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+.toolbar .grow{flex:1;min-width:180px}.toolbar .grow input{width:100%}
+.check{flex-direction:row!important;align-items:center;gap:6px!important;padding-bottom:6px}
+.table-wrap{overflow:auto;max-height:430px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th{position:sticky;top:0;background:#f7f9fb;text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #edf1f5;vertical-align:middle}
+tr.save:hover td{background:#fafcfe}
+tr.selected td{background:#f0f6fd}
+.name b{display:block}.name small{color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.badge{font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;margin-left:5px;vertical-align:1px}
+.badge.latest{background:#e3eefb;color:#1f5c9f}.badge.best{background:#fdf0d6;color:#8a5a00}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:inline-block;width:46px;height:6px;border-radius:3px;background:#e8edf2;margin-left:6px;vertical-align:middle;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}.bar.bad i{background:var(--red)}
+.muted{color:var(--muted)}
+.fly{background:#f7fafc}
+.fly td{padding:12px 14px}
+.fly .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.fly label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+.fly .cmd{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#46607a;margin-top:8px;word-break:break-all}
+.grid2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:18px}
+.viewer-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.viewer-head h2{margin:0}
+.viewer-head .title{font-weight:600}
+#map{width:100%;aspect-ratio:4/3;background:#f8fbf6;border:1px solid var(--line);border-radius:10px;display:block}
+#chart{width:100%;height:90px;display:block;margin-top:8px}
+.controls{display:flex;align-items:center;gap:10px;margin-top:10px}
+.controls input[type=range]{flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stat{background:#f6f9fb;border-radius:9px;padding:8px 10px}
+.stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.stat b{font-size:16px;font-variant-numeric:tabular-nums}
+.outcome.success{color:var(--green)}.outcome.crash{color:var(--red)}.outcome.timeout{color:#8a5a00}
+.job,.replay{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px}
+.job .top,.replay .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.job pre{max-height:120px;overflow:auto;background:#10283c;color:#d6e4f0;border-radius:8px;padding:8px;font-size:11px;margin:8px 0 0;white-space:pre-wrap}
+.state{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}
+.state.running{background:#e3eefb;color:#1f5c9f}.state.done{background:var(--mint);color:#24663e}.state.failed{background:#fbe5e2;color:#9b3328}
+.replay{cursor:pointer}.replay:hover{border-color:#9fb4c6}.replay.active{border-color:var(--blue);background:#f3f8fd}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.empty code{background:#eef2f6;padding:2px 6px;border-radius:5px;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--nav);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 6px 24px #0003;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;max-width:420px}
+.toast.show{opacity:1;transform:none}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}.stats{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">DRONI<span>.</span></div>
+  <div class="crumb">Saves &amp; replays</div>
+  <span class="pill" id="rootPill" title="Runs folder">runs: …</span>
+  <div class="spacer"></div>
+  <span class="pill" id="guiPill">checking display…</span>
+  <button type="button" id="refresh" title="Reload runs and saves">Refresh</button>
+</header>
+<div class="layout">
+  <aside>
+    <h2>Runs</h2>
+    <div id="runs"></div>
+  </aside>
+  <main>
+    <section class="panel">
+      <div class="toolbar">
+        <label class="grow">Find a save by name, run or id
+          <input id="q" type="search" placeholder="e.g. best of December, field-10x10, g000120">
+        </label>
+        <label>Saved from<input id="from" type="date"></label>
+        <label>Saved to<input id="to" type="date"></label>
+        <label>Sort
+          <select id="sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="score">Best validation first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+        <label class="check"><input id="evaluated" type="checkbox"> Evaluated only</label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Name</th><th id="runCol">Run</th><th>Saved</th><th>Steps</th>
+            <th>Missions done</th><th>Crashes</th><th>Waypoints</th><th></th>
+          </tr></thead>
+          <tbody id="saves"></tbody>
+        </table>
+      </div>
+      <p class="note">Validation numbers come from the run's fixed validation seeds when the save was made. Retention keeps the latest and best saves; older ones are pruned by training. Names are stored in the run's <code>labels.json</code> and never change a checkpoint.</p>
+    </section>
+
+    <section class="grid2">
+      <section class="panel">
+        <div class="viewer-head">
+          <h2>Replay</h2>
+          <span class="title" id="replayTitle">No replay selected</span>
+          <span class="spacer" style="flex:1"></span>
+          <select id="episode" hidden aria-label="Episode"></select>
+        </div>
+        <canvas id="map" width="960" height="720" aria-label="Top-down map of the field, waypoints and flight path"></canvas>
+        <div class="controls">
+          <button type="button" id="play" disabled>Play</button>
+          <input type="range" id="scrub" min="0" max="1000" value="0" disabled aria-label="Timeline">
+          <select id="speed" aria-label="Playback speed">
+            <option value="0.5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option>
+          </select>
+          <span class="num muted" id="clock">0.0 s</span>
+        </div>
+        <canvas id="chart" width="960" height="90" aria-label="Altitude and speed over time"></canvas>
+        <div class="legend">
+          <span><i style="background:#2f8f4e"></i>active waypoint</span>
+          <span><i style="background:#e5a93c"></i>upcoming</span>
+          <span><i style="background:#9aa6b2"></i>reached</span>
+          <span><i style="background:#8a5a3c"></i>obstacle</span>
+          <span><i style="background:#276bba"></i>flight path · altitude</span>
+          <span><i style="background:#c4493d;border-radius:2px"></i>speed</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Outcome</span><b id="sOutcome">–</b></div>
+          <div class="stat"><span>Waypoints</span><b id="sWp">–</b></div>
+          <div class="stat"><span>Path</span><b id="sPath">–</b></div>
+          <div class="stat"><span>Duration</span><b id="sDur">–</b></div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Flights</h2>
+        <div id="jobs"><div class="muted">Press <b>Fly</b> on a save to run it in the simulator.</div></div>
+        <h2 style="margin-top:18px">Saved replays <span id="replayRun" class="muted" style="text-transform:none;letter-spacing:0"></span></h2>
+        <div id="replays"></div>
+      </section>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $ = s => document.querySelector(s);
+const token = new URLSearchParams(location.search).get('token') || '';
+const H = token ? {'X-Droni-Token': token} : {};
+const S = {runs: [], run: '*', status: {}, openFly: null, replay: null, ep: 0, t: 0, playing: false, jobs: [], seen: new Set()};
+
+async function api(path, body) {
+  const opt = body ? {method: 'POST', headers: {...H, 'Content-Type': 'application/json', 'X-Requested-With': 'droni-ui'}, body: JSON.stringify(body)} : {headers: H};
+  const r = await fetch(path, opt);
+  const data = await r.json().catch(() => ({error: r.statusText}));
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3200); }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = v => v == null ? '–' : Math.round(v * 100) + '%';
+const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? '–' : d.toLocaleString([], {year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}); };
+const localDay = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const saveName = s => s.label || 'Generation ' + s.generation;
+const area = m => { if (!m) return 'single target'; const a = m.area; return a.type === 'rectangle' ? `${a.width}×${a.length} m field` : `${a.vertices.length}-corner field`; };
+
+async function load() {
+  try {
+    S.status = await api('/api/status');
+    $('#rootPill').textContent = 'runs: ' + S.status.runs_root;
+    $('#guiPill').textContent = S.status.gui_available ? 'desktop: PyBullet window available' : 'headless: replays only';
+    $('#guiPill').classList.toggle('ok', S.status.gui_available);
+    S.runs = await api('/api/runs');
+  } catch (e) { toast('Could not load saves: ' + e.message); S.runs = []; }
+  if (S.run !== '*' && !S.runs.some(r => r.name === S.run)) S.run = '*';
+  renderRuns(); renderSaves(); await loadReplays();
+}
+
+function renderRuns() {
+  const total = S.runs.reduce((n, r) => n + r.saves.length, 0);
+  let html = `<button class="run ${S.run === '*' ? 'active' : ''}" data-run="*"><b>All runs</b><small>${S.runs.length} run${S.runs.length === 1 ? '' : 's'} · ${total} save${total === 1 ? '' : 's'}</small></button>`;
+  for (const r of S.runs) {
+    const last = r.saves.map(s => s.saved_at).sort().pop();
+    html += `<button class="run ${S.run === r.name ? 'active' : ''}" data-run="${esc(r.name)}"><b>${esc(r.name)}</b>
+      <small><span class="tag ${r.mission ? 'field' : ''}">${esc(area(r.mission))}</span>${r.mission ? `<span class="tag">${r.mission.waypoints} waypoints</span>` : ''}</small>
+      <small>${r.saves.length} saves · ${r.replays} replays${last ? ' · ' + fmtDate(last) : ''}</small></button>`;
+  }
+  if (!S.runs.length) html += `<div class="empty">No runs found in this folder.<br><br>Train one with<br><code>python Brain/src/train.py --config Brain/config/server_field.json --out runs/field</code></div>`;
+  $('#runs').innerHTML = html;
+}
+
+function filtered() {
+  const q = $('#q').value.trim().toLowerCase(), from = $('#from').value, to = $('#to').value;
+  let list = S.runs.filter(r => S.run === '*' || r.name === S.run).flatMap(r => r.saves);
+  list = list.filter(s => {
+    const hay = (saveName(s) + ' ' + s.id + ' ' + s.run + ' ' + s.label).toLowerCase();
+    const day = localDay(s.saved_at);
+    return (!q || hay.includes(q)) && (!from || day >= from) && (!to || day <= to) && (!$('#evaluated').checked || s.validation);
+  });
+  const key = $('#sort').value;
+  const score = s => s.score ? s.score : [-Infinity];
+  const cmp = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (b[i] ?? -Infinity) - (a[i] ?? -Infinity); if (d) return d; } return 0; };
+  list.sort(key === 'old' ? (a, b) => a.saved_at.localeCompare(b.saved_at) || a.generation - b.generation
+    : key === 'score' ? (a, b) => cmp(score(a), score(b))
+    : key === 'name' ? (a, b) => saveName(a).localeCompare(saveName(b), undefined, {numeric: true})
+    : (a, b) => b.saved_at.localeCompare(a.saved_at) || b.generation - a.generation);
+  return list;
+}
+
+function bar(v, bad) { return v == null ? '' : `<span class="bar ${bad ? 'bad' : ''}"><i style="width:${Math.round(v*100)}%"></i></span>`; }
+
+function renderSaves() {
+  const all = S.run === '*';
+  $('#runCol').hidden = !all;
+  const list = filtered();
+  if (!list.length) { $('#saves').innerHTML = `<tr><td colspan="8" class="empty">${S.runs.length ? 'No saves match these filters.' : 'Nothing saved yet.'}</td></tr>`; return; }
+  $('#saves').innerHTML = list.map(s => {
+    const v = s.validation || {}, key = s.run + '/' + s.id, open = S.openFly === key;
+    const row = `<tr class="save ${open ? 'selected' : ''}" data-key="${esc(key)}">
+      <td class="name"><b>${esc(saveName(s))}${s.latest ? '<span class="badge latest">LATEST</span>' : ''}${s.best ? '<span class="badge best">BEST</span>' : ''}</b><small>${esc(s.id)}</small></td>
+      ${all ? `<td>${esc(s.run)}</td>` : ''}
+      <td class="num" title="${esc(s.saved_at)} (${esc(s.date_source)})">${fmtDate(s.saved_at)}</td>
+      <td class="num">${s.steps.toLocaleString()}</td>
+      <td class="num">${s.validation ? pct(v.success_rate) + bar(v.success_rate) : '<span class="muted">not evaluated</span>'}</td>
+      <td class="num">${s.validation ? pct(v.crash_rate) + bar(v.crash_rate, true) : ''}</td>
+      <td class="num">${s.validation ? pct(v.waypoint_rate ?? v.success_rate) + bar(v.waypoint_rate ?? v.success_rate) : ''}</td>
+      <td style="white-space:nowrap;text-align:right"><button class="icon" data-rename="${esc(key)}" title="Rename this save">Rename</button> <button class="primary" data-fly="${esc(key)}">Fly</button></td></tr>`;
+    if (!open) return row;
+    return row + `<tr class="fly"><td colspan="${all ? 8 : 7}"><div class="row">
+      <label>Scenario seed<input id="flySeed" type="number" min="0" step="1" placeholder="random" style="width:130px"></label>
+      <label>Episodes<select id="flyEps"><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+      <label class="check" title="${S.status.gui_available ? '' : 'No desktop session where the server runs'}"><input id="flyGui" type="checkbox" ${S.status.gui_available ? '' : 'disabled'}> Open PyBullet window</label>
+      <button class="primary" id="flyGo" data-key="${esc(key)}">Start flight</button>
+      <button id="flyCancel">Close</button></div>
+      <div class="cmd">python Brain/src/play.py --run ${esc(S.status.runs_root ? S.status.runs_root.split('/').pop() : 'runs')}/${esc(s.run)} --checkpoint ${esc(s.id)}</div></td></tr>`;
+  }).join('');
+}
+
+function findSave(key) { const [run, id] = key.split('/'); return S.runs.find(r => r.name === run)?.saves.find(s => s.id === id); }
+
+$('#runs').onclick = e => { const b = e.target.closest('[data-run]'); if (!b) return; S.run = b.dataset.run; S.openFly = null; renderRuns(); renderSaves(); loadReplays(); };
+['#q', '#from', '#to', '#sort', '#evaluated'].forEach(id => $(id).addEventListener('input', renderSaves));
+$('#refresh').onclick = load;
+$('#saves').onclick = async e => {
+  const fly = e.target.closest('[data-fly]'), ren = e.target.closest('[data-rename]');
+  if (fly) { S.openFly = S.openFly === fly.dataset.fly ? null : fly.dataset.fly; renderSaves(); document.querySelector('tr.fly')?.scrollIntoView({block: 'nearest'}); return; }
+  if (ren) {
+    const s = findSave(ren.dataset.rename);
+    const name = prompt('Name for this save (empty to reset):', s.label || '');
+    if (name === null) return;
+    try { s.label = (await api('/api/label', {run: s.run, generation: s.id, label: name})).label; renderSaves(); toast('Renamed'); }
+    catch (err) { toast(err.message); }
+    return;
+  }
+  if (e.target.id === 'flyCancel') { S.openFly = null; renderSaves(); return; }
+  if (e.target.id === 'flyGo') {
+    const s = findSave(e.target.dataset.key), seedText = $('#flySeed').value.trim();
+    const body = {run: s.run, generation: s.id, episodes: Number($('#flyEps').value), gui: $('#flyGui').checked, seed: seedText === '' ? null : Number(seedText)};
+    e.target.disabled = true;
+    try { await api('/api/play', body); toast(`Flying ${saveName(s)}…`); S.openFly = null; renderSaves(); pollJobs(); }
+    catch (err) { toast(err.message); e.target.disabled = false; }
+  }
+};
+
+async function pollJobs(initial) {
+  try { S.jobs = await api('/api/jobs'); } catch { return; }
+  if (initial) S.jobs.forEach(j => j.status !== 'running' && S.seen.add(j.id));
+  renderJobs();
+  for (const j of S.jobs) if (j.status !== 'running' && !S.seen.has(j.id)) {
+    S.seen.add(j.id);
+    if (j.status === 'done' && j.result?.file) { if (S.run === '*' || S.run === j.run) await loadReplays(); openReplay(j.run, j.result.file); load(); }
+  }
+  if (S.jobs.some(j => j.status === 'running')) setTimeout(pollJobs, 1200);
+}
+function renderJobs() {
+  if (!S.jobs.length) return;
+  $('#jobs').innerHTML = S.jobs.slice(0, 6).map(j => {
+    const s = findSave(j.run + '/' + j.generation), r = j.result?.summary;
+    return `<div class="job"><div class="top"><b>${esc(s ? saveName(s) : j.generation)}</b><span class="state ${j.status}">${j.status}</span></div>
+      <div class="muted" style="font-size:12px">${esc(j.run)} · ${j.seed ?? 'random seed'}${j.gui ? ' · window' : ''}</div>
+      ${r ? `<div style="font-size:13px;margin-top:4px">missions ${pct(r.success_rate)} · crashes ${pct(r.crash_rate)} · waypoints ${pct(r.waypoint_rate)}</div>` : ''}
+      ${j.status !== 'done' && j.log.length ? `<pre>${esc(j.log.slice(-12).join('\n'))}</pre>` : ''}</div>`;
+  }).join('');
+}
+
+async function loadReplays() {
+  const runs = S.run === '*' ? S.runs.map(r => r.name) : [S.run];
+  $('#replayRun').textContent = S.run === '*' ? '· all runs' : '· ' + S.run;
+  let items = [];
+  for (const run of runs) { try { items = items.concat((await api('/api/replays?run=' + encodeURIComponent(run))).map(x => ({...x, run}))); } catch {} }
+  items.sort((a, b) => b.created_at.localeCompare(a.created_at));
+  S.replayList = items;
+  $('#replays').innerHTML = items.length ? items.slice(0, 40).map(x => {
+    const s = findSave(x.run + '/' + x.generation), sm = x.summary || {};
+    const active = S.replay && S.replay.file === x.file && S.replay.run === x.run;
+    return `<div class="replay ${active ? 'active' : ''}" data-run="${esc(x.run)}" data-file="${esc(x.file)}"><div class="top"><b>${esc(s ? saveName(s) : x.generation)}</b><span class="muted num" style="font-size:12px">${fmtDate(x.created_at)}</span></div>
+      <div class="muted" style="font-size:12px">${esc(x.run)} · seed ${x.seed} · missions ${pct(sm.success_rate)} · waypoints ${pct(sm.waypoint_rate)}</div></div>`;
+  }).join('') : '<div class="muted">No replays yet. Each training run saves one when it finishes, and every flight from this page adds one.</div>';
+}
+$('#replays').onclick = e => { const r = e.target.closest('[data-file]'); if (r) openReplay(r.dataset.run, r.dataset.file); };
+
+async function openReplay(run, file) {
+  try {
+    const doc = await api(`/api/replay?run=${encodeURIComponent(run)}&file=${encodeURIComponent(file)}`);
+    doc.run = run; doc.file = file; S.replay = doc; S.ep = 0; S.t = 0; S.playing = true;
+    const s = findSave(run + '/' + doc.generation);
+    $('#replayTitle').textContent = `${s ? saveName(s) : doc.generation} · ${run} · seed ${doc.seed}`;
+    const sel = $('#episode'); sel.hidden = doc.episodes.length < 2;
+    sel.innerHTML = doc.episodes.map((e, i) => `<option value="${i}">Episode ${i + 1} (seed ${e.seed})</option>`).join('');
+    ['#play', '#scrub'].forEach(id => $(id).disabled = false);
+    loadReplays(); prepare();
+  } catch (e) { toast('Could not open replay: ' + e.message); }
+}
+$('#episode').onchange = e => { S.ep = Number(e.target.value); S.t = 0; S.playing = true; prepare(); };
+$('#play').onclick = () => { const ep = S.replay?.episodes[S.ep]; if (!ep) return; if (S.t >= ep.duration_s) S.t = 0; S.playing = !S.playing; };
+$('#scrub').oninput = e => { const ep = S.replay?.episodes[S.ep]; if (ep) { S.t = e.target.value / 1000 * ep.duration_s; S.playing = false; } };
+
+// ---------- replay rendering
+let view = null;
+function prepare() {
+  const ep = S.replay.episodes[S.ep], sc = ep.replay.scenario, fr = ep.replay.frames;
+  const pts = [...sc.area, ...fr.map(f => [f[1], f[2]]), ...sc.waypoints, sc.start, ...sc.obstacles.map(o => [o[0], o[1]])];
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const box = {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys)};
+  const zs = fr.map(f => f[3]), vs = fr.map(f => f[5]);
+  view = {ep, sc, fr, box, zmin: Math.min(...zs, ...sc.waypoints.map(w => w[2])), zmax: Math.max(...zs, ...sc.waypoints.map(w => w[2])), vmax: Math.max(0.5, ...vs)};
+  const o = ep.success ? 'success' : ep.crashed ? 'crash' : 'timeout';
+  const why = ep.collision ? ' (obstacle)' : ep.out_of_bounds ? ' (geofence)' : ep.flipped ? ' (flipped)' : '';
+  $('#sOutcome').innerHTML = `<span class="outcome ${o}">${o}${why}</span>`;
+  $('#sWp').textContent = `${ep.waypoints_reached} / ${ep.waypoints_total}`;
+  $('#sPath').textContent = ep.path_m.toFixed(1) + ' m';
+  $('#sDur').textContent = ep.duration_s.toFixed(1) + ' s';
+}
+function frameAt(t) {
+  const fr = view.fr; if (!fr.length) return null;
+  if (t <= fr[0][0]) return fr[0];
+  for (let i = 1; i < fr.length; i++) if (fr[i][0] >= t) { const a = fr[i-1], b = fr[i], k = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return a.map((v, j) => v + (b[j] - v) * k); }
+  return fr[fr.length - 1];
+}
+function draw() {
+  const c = $('#map'), g = c.getContext('2d'), W = c.width, Hh = c.height;
+  g.clearRect(0, 0, W, Hh);
+  if (!view) {
+    g.fillStyle = '#7a8d9c'; g.font = '26px system-ui'; g.textAlign = 'center';
+    g.fillText('Pick a replay, or press Fly on a save.', W / 2, Hh / 2); drawChart(); return;
+  }
+  const {box, sc, fr, ep} = view, pad = 50;
+  const s = Math.min((W - 2*pad) / Math.max(1, box.x1 - box.x0), (Hh - 2*pad) / Math.max(1, box.y1 - box.y0));
+  const ox = (W - s * (box.x1 - box.x0)) / 2, oy = (Hh - s * (box.y1 - box.y0)) / 2;
+  const X = x => ox + (x - box.x0) * s, Y = y => Hh - (oy + (y - box.y0) * s);
+  // metre grid
+  const step = (box.x1 - box.x0) > 25 ? 5 : 1;
+  g.strokeStyle = '#e7eee3'; g.lineWidth = 1;
+  for (let x = Math.ceil(box.x0 - 2); x <= box.x1 + 2; x += step) { g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), Hh); g.stroke(); }
+  for (let y = Math.ceil(box.y0 - 2); y <= box.y1 + 2; y += step) { g.beginPath(); g.moveTo(0, Y(y)); g.lineTo(W, Y(y)); g.stroke(); }
+  // field
+  g.beginPath(); sc.area.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.closePath();
+  g.fillStyle = '#e3f1dc'; g.fill(); g.strokeStyle = '#4d9a52'; g.lineWidth = 3; g.stroke();
+  // scale bar
+  g.fillStyle = '#4d6070'; g.font = '18px system-ui'; g.textAlign = 'left';
+  g.fillRect(20, Hh - 24, step * s, 4); g.fillText(step + ' m', 20, Hh - 32);
+  // obstacles
+  for (const [x, y, r] of sc.obstacles) { g.beginPath(); g.arc(X(x), Y(y), Math.max(4, r * s), 0, 7); g.fillStyle = '#8a5a3c'; g.fill(); }
+  // planned route
+  g.setLineDash([8, 7]); g.strokeStyle = '#d9a13a'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(sc.start[0]), Y(sc.start[1]));
+  sc.waypoints.forEach(w => g.lineTo(X(w[0]), Y(w[1]))); g.stroke(); g.setLineDash([]);
+  // reached so far
+  const reached = ep.replay.events.filter(e => e.t <= S.t).length + (ep.success && S.t >= ep.duration_s - 1e-6 ? 1 : 0);
+  const done = Math.min(reached, sc.waypoints.length);
+  // flight path coloured by altitude
+  const cur = frameAt(S.t);
+  for (let i = 1; i < fr.length && fr[i][0] <= S.t + 1e-6; i++) {
+    const k = (fr[i][3] - view.zmin) / Math.max(0.1, view.zmax - view.zmin);
+    g.strokeStyle = `hsl(${212 - 40 * k},65%,${58 - 22 * k}%)`; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(X(fr[i-1][1]), Y(fr[i-1][2])); g.lineTo(X(fr[i][1]), Y(fr[i][2])); g.stroke();
+  }
+  // waypoints
+  sc.waypoints.forEach((w, i) => {
+    const rr = Math.max(14, sc.reach_radius * s);
+    g.beginPath(); g.arc(X(w[0]), Y(w[1]), rr, 0, 7);
+    g.fillStyle = i < done ? '#9aa6b2' : i === done ? '#2f8f4e' : '#e5a93c'; g.fill();
+    g.fillStyle = '#fff'; g.font = 'bold 18px system-ui'; g.textAlign = 'center'; g.fillText(i + 1, X(w[0]), Y(w[1]) + 6);
+    g.fillStyle = '#4d6070'; g.font = '16px system-ui'; g.fillText(w[2].toFixed(1) + ' m', X(w[0]), Y(w[1]) - rr - 5);
+  });
+  // home
+  g.fillStyle = '#10283c'; g.fillRect(X(sc.start[0]) - 12, Y(sc.start[1]) - 12, 24, 24);
+  g.fillStyle = '#fff'; g.font = 'bold 15px system-ui'; g.textAlign = 'center'; g.fillText('H', X(sc.start[0]), Y(sc.start[1]) + 4);
+  // drone
+  if (cur) {
+    const [t, x, y, z, yaw] = cur, dx = X(x), dy = Y(y);
+    g.save(); g.translate(dx, dy); g.rotate(-yaw);
+    g.strokeStyle = '#10283c'; g.lineWidth = 3;
+    for (const a of [Math.PI/4, 3*Math.PI/4]) { g.beginPath(); g.moveTo(-13*Math.cos(a), -13*Math.sin(a)); g.lineTo(13*Math.cos(a), 13*Math.sin(a)); g.stroke(); }
+    for (const a of [Math.PI/4, 3*Math.PI/4, 5*Math.PI/4, 7*Math.PI/4]) { g.beginPath(); g.arc(13*Math.cos(a), 13*Math.sin(a), 6, 0, 7); g.fillStyle = '#ffffffcc'; g.fill(); g.stroke(); }
+    g.restore();
+    g.fillStyle = '#10283c'; g.font = '20px system-ui'; g.textAlign = 'left';
+    g.fillText(`alt ${z.toFixed(2)} m · ${cur[5].toFixed(2)} m/s · waypoint ${Math.min(done + 1, sc.waypoints.length)}/${sc.waypoints.length}`, 20, 32);
+  }
+  if (S.t >= ep.duration_s - 1e-6 && (ep.crashed)) { const l = fr[fr.length - 1]; g.strokeStyle = '#c4493d'; g.lineWidth = 4; const X0 = X(l[1]), Y0 = Y(l[2]); g.beginPath(); g.moveTo(X0-12,Y0-12); g.lineTo(X0+12,Y0+12); g.moveTo(X0+12,Y0-12); g.lineTo(X0-12,Y0+12); g.stroke(); }
+  drawChart();
+}
+function drawChart() {
+  const c = $('#chart'), g = c.getContext('2d'), W = c.width, Hh = c.height;
+  g.clearRect(0, 0, W, Hh);
+  if (!view) return;
+  const {fr, ep} = view, T = Math.max(0.1, ep.duration_s), zmax = Math.max(3, view.zmax);
+  const X = t => 40 + (W - 50) * t / T;
+  g.strokeStyle = '#e1e8ee'; g.beginPath(); g.moveTo(40, Hh - 14); g.lineTo(W - 10, Hh - 14); g.stroke();
+  g.fillStyle = '#6b7f90'; g.font = '15px system-ui'; g.textAlign = 'left'; g.fillText(zmax.toFixed(0) + ' m', 4, 14); g.fillText('0', 4, Hh - 12);
+  const line = (k, col, scale) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); fr.forEach((f, i) => { const y = Hh - 14 - (Hh - 24) * f[k] / scale; i ? g.lineTo(X(f[0]), y) : g.moveTo(X(f[0]), y); }); g.stroke(); };
+  line(3, '#276bba', zmax); line(5, '#c4493d', view.vmax * 1.1);
+  for (const e of ep.replay.events) { g.fillStyle = '#2f8f4e'; g.fillRect(X(e.t) - 1, 6, 2, Hh - 20); }
+  g.strokeStyle = '#10283c'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(S.t), 2); g.lineTo(X(S.t), Hh - 10); g.stroke();
+}
+let last = performance.now();
+function tick(now) {
+  const dt = (now - last) / 1000; last = now;
+  if (view && S.playing) { S.t = Math.min(view.ep.duration_s, S.t + dt * Number($('#speed').value)); if (S.t >= view.ep.duration_s) S.playing = false; }
+  if (view) { $('#scrub').value = Math.round(1000 * S.t / Math.max(0.1, view.ep.duration_s)); $('#clock').textContent = S.t.toFixed(1) + ' / ' + view.ep.duration_s.toFixed(1) + ' s'; $('#play').textContent = S.playing ? 'Pause' : 'Play'; }
+  draw(); requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+load().then(async () => {
+  pollJobs(true);
+  const first = S.replayList?.[0]; if (first) openReplay(first.run, first.file);
+});
+</script>
+</body>
+</html>

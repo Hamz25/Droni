@@ -20,3 +20,16 @@ Checked 1 December 2026. Project-specific behavior is grounded in the delivered 
 Internal primary references: original docs/software/0-framing/roadmap.md, use-cases.md, nfr.md, off-the-shelf hardware ADR and ENGINEERING-ROADMAP.pdf. The delivered architecture applies separation of concerns and traceability; it does not claim certification against ISO standards.
 
 M4 server setup references: [Ubuntu NVIDIA drivers](https://documentation.ubuntu.com/server/how-to/graphics/install-nvidia-drivers/), [TensorFlow GPU installation](https://www.tensorflow.org/install/pip), [TensorFlow tested build combinations](https://www.tensorflow.org/install/source#gpu), [uv installation](https://docs.astral.sh/uv/getting-started/installation/) and [isolated Python management](https://docs.astral.sh/uv/guides/install-python/). These describe installation mechanisms; they are not evidence of a test on the user's actual server.
+
+M5 algorithm sources (checked 15 December 2026); the comparison tables and measured data are in [ALGORITHMS.md](ALGORITHMS.md):
+
+| Source | What it supports |
+|---|---|
+| [TD3, Fujimoto et al. 2018](https://arxiv.org/abs/1802.09477) | Published MuJoCo returns of TD3, DDPG, PPO, TRPO, ACKTR, SAC |
+| [What matters in on-policy RL, Andrychowicz et al. 2021](https://arxiv.org/abs/2006.05990) | PPO loss, normalization, initialization, tanh and Adam findings |
+| [GAE, Schulman et al. 2016](https://arxiv.org/abs/1506.02438) | λ trade-off and best intermediate values |
+| [Learned control benchmark, Kaufmann et al. 2022](https://arxiv.org/abs/2202.10796) | Velocity vs body-rate vs rotor-thrust action spaces |
+| [Swift, Nature 2023](https://doi.org/10.1038/s41586-023-06419-4) and [Song et al. 2023](https://arxiv.org/abs/2310.10943) | RL (PPO family) in state-of-the-art drone flight |
+| [Johnson & McGeoch TSP case study](https://redmine.iam.upr.si/attachments/download/242/TSPchapter.pdf) | Tour heuristic quality (NN, greedy, Christofides, 2-opt, 3-opt) |
+| [Brown, Cai & DasGupta 2001](https://doi.org/10.1214/ss/1009213286) | Wald vs Wilson interval coverage |
+| [UGA Extension C1297](https://fieldreport.caes.uga.edu/publications/C1297/) | Soil-sampling grid size vs application accuracy |

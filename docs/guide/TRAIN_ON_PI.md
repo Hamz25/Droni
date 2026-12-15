@@ -79,3 +79,6 @@ The supplied full profile has 10 validation worlds and 100 final test worlds. Tr
 
 ## What counts as improvement
 Best ranking is fewer crashed episodes first, then higher success rate, then higher mean return. This prevents a risky high-return policy from winning on reward alone. It can favor cautious timeouts: inspect success, timeout and collision metrics too. Success is reaching within 0.25m without a simultaneous crash. Crashes include contact, fence breach or excessive tilt. Collision density counts obstacle-contact episodes divided by total distance; it is not the same as crash rate. CI95 expresses sampling uncertainty. None of these measures prove real flight readiness.
+
+## Field missions on the Pi (M5)
+`Brain/config/pi5_field.json` is the Pi profile of the 10 × 10 m field mission (rollout 512, two threads, 60 s episodes). Missions take much longer to learn than single targets; prefer training them on the server and use the Pi for inference. See [FIELD_MISSIONS.md](FIELD_MISSIONS.md).
